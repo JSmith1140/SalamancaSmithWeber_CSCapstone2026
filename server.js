@@ -1,18 +1,41 @@
 const express = require('express');
+const mysql = require('mysql2');
+const path = require('path');
+
 const app = express();
 const port = 3000;
 
-// Middleware to parse JSON bodies
+
 app.use(express.json());
 
-// Placeholder for storing users (in-memory)
-let users = [ { firstName: 'first', lastName: 'last',username: 'user1', password: 'password' } ];
+app.use(express.static(path.join(__dirname, 'public')));
+
+//mysql connect
+
+const db = mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: 'password', //idk yet
+    database: 'PLATE'
+});
+
+//database connection error handling 
+
+db.connect((err) => {
+    if(err){
+        console.error('connection to database failed', err);
+ return;
+    }
+    console.log('connected to database');
+})
+//login 
+let users = [ { firstName: 'first', lastName: 'last',email: 'user1', password: 'password' } ];
 
 app.post('/login', (req, res) => {
-    const { firstName, lastName, username, password } = req.body;
+    const { firstName, lastName, email, password } = req.body;
 
-    // Simulate user authentication
-    const user = users.find(u => u.username === username && u.password === password && u.firstName === firstName && u.lastName === lastName);
+   
+    const user = users.find(u => u.email === email && u.password === password && u.firstName === firstName && u.lastName === lastName);
     if (user) {
         res.send('Login successful');
     } else {
