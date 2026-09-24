@@ -1,48 +1,40 @@
-const express = require('express');
-const mysql = require('mysql2');
-const path = require('path');
+require("dotenv").config();
+const express = require("express");
+const mysql = require("mysql2/promise");
+const bcrypt = require("bcrypt");
+const path = require("path");
 
 const app = express();
-const port = 3000;
-
+const port = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
-app.use(express.static(path.join(__dirname, 'public')));
-
-//mysql connect
-
-const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'password', //idk yet
-    database: 'PLATE'
+// MySQL connection pool
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "password",
+  database: process.env.DB_NAME || "PLATE",
+  waitForConnections: true,
+  connectionLimit: 10,
 });
 
-//database connection error handling 
-
-db.connect((err) => {
-    if(err){
-        console.error('connection to database failed', err);
- return;
-    }
-    console.log('connected to database');
-})
-//login 
-let users = [ { firstName: 'first', lastName: 'last',email: 'user1', password: 'password' } ];
-
-app.post('/login', (req, res) => {
-    const { firstName, lastName, email, password } = req.body;
-
-   
-    const user = users.find(u => u.email === email && u.password === password && u.firstName === firstName && u.lastName === lastName);
-    if (user) {
-        res.send('Login successful');
-    } else {
-        res.status(401).send('Login failed');
-    }
-});
+// Check on startup that the DB is reachable
+pool
+  .getConnection()
+  .then((conn) => {
+    console.log("Connected to database");
+    conn.release();
+  })
+  .catch((err) => {
+    console.error("Connection to database failed:", err.message);
+  });
 
 app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+  console.log(`Server is running on http://localhost:${port}`);
+});
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "login.html"));
 });
