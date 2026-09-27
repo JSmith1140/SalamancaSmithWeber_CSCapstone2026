@@ -4,6 +4,7 @@ const lastNameInput = document.getElementById("lastName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 
+// Event listener for the registration form submission
 loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
@@ -16,12 +17,13 @@ loginForm.addEventListener("submit", async function (event) {
     alert("Please fill in all fields");
     return;
   }
-  loginUser(email, password, firstName, lastName);
+  registerUser(email, password, firstName, lastName);
 });
 
-async function loginUser(email, password, firstName, lastName) {
+// Function to register a new user with the server
+async function registerUser(email, password, firstName, lastName) {
   try {
-    const response = await fetch("/login", {
+    const response = await fetch("/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -31,7 +33,7 @@ async function loginUser(email, password, firstName, lastName) {
     const data = await response.json();
 
     if (response.ok) {
-      alert("Login successful");
+      alert("Registration successful!");
     } else {
       alert(data.message);
     }
