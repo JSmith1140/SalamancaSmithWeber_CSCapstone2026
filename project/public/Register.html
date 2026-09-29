@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css"/>
+    <link rel="stylesheet" href="styles/styles.css"/>
+
+</head>
+<body>
+    <div class = "w3-container w3-center w3-card w3-padding-small" style = "margin: 86px;">
+    <h1 class = "w3-center">Please create an account</h1>
+    <div class = "main">  
+       
+
+<form id="loginForm">
+    <div class = "w3-grid" style = "grid-template-columns:repeat(2,1fr); gap:32px">
+<div class = "w3-container">
+    <label for="firstName">
+            First Name:
+            </label>
+            <input 
+            type="firstName" 
+            id="firstName" 
+            name="firstName" 
+            placeholder="Enter your First Name" required>
+</div>            
+
+<div class = "w3-container">
+           <label for ="lastName">
+             Last Name:
+            </label>
+            <input 
+            type="lastName" 
+            id="lastName" 
+            name="lastName" 
+            placeholder="Enter your Last Name" required>
+</div>           
+
+<div class = "w3-container">
+            <label for="Email">
+                Email:
+            </label>
+            <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Enter yourEmail" required>
+</div>
+
+<div class = "w3-container">
+            <label for="password">
+                Password:
+            </label>
+            <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            placeholder="Enter your Password" required>
+</div>
+</div>
+    <div class = "w3-center w3-padding-24">
+            <div class="wrap">
+                <button type="submit">
+                    Submit
+                </button>
+            </div>
+    
+           </div> 
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html" style="text-decoration: none;">
+                Log in here 
+            </a>
+        </p>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
