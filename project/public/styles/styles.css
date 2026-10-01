@@ -1,0 +1,83 @@
+
+
+form {
+  border: 3px solid #f1f1f1;
+}
+
+/* Full-width inputs */
+.loginForm {
+  width: 100%;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+.grid-container input[type="text"] {
+  justify-self: stretch; /* Fills the grid cell horizontally */
+  align-self: stretch;   /* Fills the grid cell vertically */
+}
+
+
+
+/* Set a style for all buttons */
+Button {
+  background-color: #04AA6D;
+  color: white;
+  
+  border: none;
+  cursor: pointer;
+  width: 40%;
+  justify-self: stretch;
+  padding: 14px 20px;
+  margin: 8px 30px;
+}
+
+/* Add a hover effect for buttons */
+button:hover {
+  opacity: 0.8;
+}
+
+
+/* Center the avatar image inside this container */
+.imgcontainer {
+  text-align: center;
+  margin: 24px 0 12px 0;
+ 
+}
+
+/* Avatar image */
+.PLATECHlogo {
+  width: 70%;
+  max-width: 300px;
+  height: auto;
+
+}
+
+/* Add padding to containers */
+.W3-container{
+  padding: 5px;
+grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); 
+}
+
+/* The "Forgot password" text */
+span.psw {
+  float: right;
+  padding-top: 16px;
+}
+input[type="email"], 
+input[type="password"] {
+  justify-self: stretch;
+  width: 100%;             
+  padding: 12px 16px;     
+  font-size: 1.5rem;     
+  margin-top: 10px;      
+  border: 1px solid #ccc;  
+   
+}
+
+.w3-grid label {
+  display: block;
+  text-align: left;     
+  font-weight: bold;
+  font-size: 1rem;
+}
