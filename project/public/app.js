@@ -1,24 +1,27 @@
 const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
 const firstNameInput = document.getElementById("firstName");
 const lastNameInput = document.getElementById("lastName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 
 // Event listener for the registration form submission
-loginForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
+if (registerForm) {
+  registerForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-  const email = emailInput.value;
-  const password = passwordInput.value;
-  const firstName = firstNameInput.value;
-  const lastName = lastNameInput.value;
+    const email = emailInput.value;
+    const password = passwordInput.value;
+    const firstName = firstNameInput.value;
+    const lastName = lastNameInput.value;
 
-  if (!email || !password || !firstName || !lastName) {
-    alert("Please fill in all fields");
-    return;
-  }
-  registerUser(email, password, firstName, lastName);
-});
+    if (!email || !password || !firstName || !lastName) {
+      alert("Please fill in all fields");
+      return;
+    }
+    registerUser(email, password, firstName, lastName);
+  });
+}
 
 // Function to register a new user with the server
 async function registerUser(email, password, firstName, lastName) {
@@ -34,6 +37,45 @@ async function registerUser(email, password, firstName, lastName) {
 
     if (response.ok) {
       alert("Registration successful!");
+    } else {
+      alert(data.message);
+    }
+  } catch (error) {
+    console.error("error logging in:", error);
+    alert("could not log in to server");
+  }
+}
+
+// Event listener for the login form submission
+if (loginForm) {
+  loginForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const email = emailInput.value;
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+      alert("Please fill in all fields");
+      return;
+    }
+    loginUser(email, password);
+  });
+}
+
+// Function to login a user
+async function loginUser(email, password) {
+  try {
+    const response = await fetch("/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      alert("Login successful!");
     } else {
       alert(data.message);
     }
