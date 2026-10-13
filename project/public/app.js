@@ -4,6 +4,19 @@ const firstNameInput = document.getElementById("firstName");
 const lastNameInput = document.getElementById("lastName");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
+const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+const eyeIcon = document.getElementById("eyeIcon");
+
+// Eye Icon toggle ON/OFF
+if (togglePasswordBtn && passwordInput && eyeIcon) {
+  togglePasswordBtn.addEventListener("click", function () {
+    const isPassword = passwordInput.getAttribute("type") === "password";
+
+    passwordInput.setAttribute("type", isPassword ? "text" : "password");
+
+    eyeIcon.textContent = isPassword ? "visibility" : "visibility_off";
+  });
+}
 
 // Event listener for the registration form submission
 if (registerForm) {
@@ -19,6 +32,7 @@ if (registerForm) {
       alert("Please fill in all fields");
       return;
     }
+
     registerUser(email, password, firstName, lastName);
   });
 }

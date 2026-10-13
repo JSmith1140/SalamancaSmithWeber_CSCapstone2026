@@ -1,5 +1,3 @@
-
-
 form {
   border: 3px solid #f1f1f1;
 }
@@ -14,16 +12,14 @@ form {
 }
 .grid-container input[type="text"] {
   justify-self: stretch; /* Fills the grid cell horizontally */
-  align-self: stretch;   /* Fills the grid cell vertically */
+  align-self: stretch; /* Fills the grid cell vertically */
 }
-
-
 
 /* Set a style for all buttons */
 Button {
-  background-color: #04AA6D;
+  background-color: #04aa6d;
   color: white;
-  font-size: 1.5rem;     
+  font-size: 1.5rem;
   border: none;
   cursor: pointer;
   width: 40%;
@@ -37,12 +33,10 @@ button:hover {
   opacity: 0.8;
 }
 
-
 /* Center the avatar image inside this container */
 .imgcontainer {
   text-align: center;
   margin: 24px 0 12px 0;
- 
 }
 
 /* Avatar image */
@@ -51,13 +45,12 @@ button:hover {
   width: 80%;
   max-width: 300px;
   height: auto;
-
 }
 
 /* Add padding to containers */
-.W3-container{
+.W3-container {
   padding: 10px;
-grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); 
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
 }
 
 /* The "Forgot password" text */
@@ -65,21 +58,170 @@ span.psw {
   float: right;
   padding-top: 16px;
 }
-input[type="email"], 
-input[type="password"] {
+input[type="text"],
+input[type="email"],
+input[type="password"],
+.password-wrapper input[type="text"],
+.password-wrapper input[type="password"] {
   display: inline-block;
   justify-self: stretch;
-  width: 100%;             
-  padding: 12px 16px;     
-  font-size: 1.5rem;     
-  margin-top: 10px;      
-  border: 1px solid #ccc;  
-   
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1.5rem;
+  margin-top: 10px;
+  border: 1px solid #ccc;
 }
 
 .w3-grid label {
   display: block;
-  text-align: left;     
+  text-align: left;
   font-weight: bold;
   font-size: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
+
+input[type="submit"] {
+  background-color: #04aa6d;
+  color: white;
+}
+
+.container {
+  background-color: #f1f1f1;
+  padding: 20px;
+}
+
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-password-btn .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.toggle-password-btn:hover {
+  opacity: 0.7;
+  background: transparent;
+}
+
+/* Password Info CSS */
+.password-info-btn {
+  background-color: transparent;
+  color: #666;
+  border: none;
+  box-shadow: none;
+}
+
+.password-label-row {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.password-info-btn {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2 !important;
+}
+
+.password-info-btn .material-symbols-outlined {
+  font-size: 24px !important;
+  color: #666;
+  line-height: 1 !important;
+}
+
+.password-info-btn:hover .material-symbols-outlined {
+  color: #212121;
+}
+
+.password-tooltip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 280px;
+  max-width: calc(100vw - 40px);
+  padding: 16px;
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  line-height: 1.5;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.password-info-btn:hover + .password-tooltip,
+.password-tooltip:hover,
+.password-info-btn:focus-visible + .password-tooltip {
+  display: block;
+}
+
+.password-tooltip strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.password-tooltip ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.password-tooltip li {
+  margin-bottom: 5px;
+}
+
+.password-tooltip li:last-child {
+  margin-bottom: 0;
+}
+
+.password-info-btn:hover .material-symbols-outlined {
+  color: #2196f3;
 }
