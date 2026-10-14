@@ -6,6 +6,10 @@
     <title>Login</title>
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
     <link rel="stylesheet" href="styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
   </head>
   <body>
     <!-- creates the container -->
@@ -47,14 +51,25 @@
             </div>
 
             <div class="w3-container">
-              <label for="password"> Password: </label>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your Password"
-                required
-              />
+              <div class="password-wrapper">
+                <label for="password"> Password: </label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your Password"
+                  required
+                />
+                <button
+                  type="button"
+                  id="togglePasswordBtn"
+                  class="toggle-loginPassword-btn"
+                >
+                  <span id="eyeIcon" class="material-symbols-outlined"
+                    >visibility_off</span
+                  >
+                </button>
+              </div>
             </div>
           </div>
           <div id="errorMessage" class="error-message" hidden></div>
