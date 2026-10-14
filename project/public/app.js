@@ -53,7 +53,9 @@ async function registerUser(email, password, firstName, lastName) {
     if (response.ok) {
       alert("Registration successful!");
     } else {
-      alert(data.message);
+      const errorMessage = document.getElementById("errorMessage");
+      errorMessage.textContent = data.message;
+      errorMessage.hidden = false;
     }
   } catch (error) {
     console.error("error logging in:", error);
