@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 /* Full-width inputs */
 .loginForm {
   width: 100%;
@@ -68,20 +67,25 @@ input[type="password"],
   font-size: 1rem;
 }
 
+
 input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
   box-sizing: border-box;
+  font-size: 1rem;
   margin-top: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  background-color: #fff;
 }
 
-input[type="submit"] {
-  background-color: #04aa6d;
-  color: white;
+input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
+
 
 .container {
   background-color: #f1f1f1;

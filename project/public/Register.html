@@ -4,8 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
-    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/output.css" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
@@ -14,11 +13,11 @@
   </head>
   <body>
     <div
-      class= "flex-justify-center items-center h-screen bg gray-100"
+      class= "flex justify-center items-center min-h-screen w-full bg-gray-100 p-6"
      
     >
 
-      <div class="w-96 p-6 shadow-lg bg-white rounded-lg">    
+      <div class="w-full max-w-md p-8 shadow-lg bg-white rounded-lg">    
         <h1 class="text-3xl block text-center font-semibold">Please create an account</h1>
         <form id="registerForm">
           <hr class="mt-3">
@@ -26,31 +25,31 @@
           <div class="mt-3">
               <label for="firstName" class = "block text-base mb-2"> First Name: </label>
               <input
-                type="firstName"
+                type="text"
                 id="firstName"
                 name="firstName"
                 placeholder="Enter your First Name"
                 required
-                class="border w-full text-base px-2 py-1"
+                class="border w-full box-border rounded-md text-base px-3 py-2"
               />
           </div>
 
     <div class="mt-3">
               <label for="lastName" class = "block text-base mb-2"> Last Name: </label>
               <input
-                type="lastName"
+                type="text"
                 id="lastName"
                 name="lastName"
                 placeholder="Enter your Last Name"
                 required
-                class="border w-full text-base px-2 py-1"
+                class="border w-full box-border rounded-md text-base px-3 py-2"
               />
           </div>
 
     <div class="mt-3">
               <label for="Email" class = "block text-base mb-2"> Email: </label>
               <input
-                type="email"
+                type="text"
                 id="email"
                 name="email"
                 pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
@@ -87,7 +86,7 @@
               </div>
               <div class="password-wrapper">
                 <input
-                  type="password"
+                  type="text"
                   id="password"
                   name="password"
                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
@@ -103,12 +102,11 @@
                     >visibility_off</span
                   >
                 </button>
-              </div>
-           </div>
+           
             </div>
           </div>
           <div id="errorMessage" class="error-message" hidden></div>
-          <div class="w3-center w3-padding-24">
+          <div class="text-center py-6">
             <div class="wrap">
               <button type="submit">Submit</button>
             </div>
@@ -121,7 +119,6 @@
         </p>
       </div>
     </div>
- <script type="module" src="/src/main.jsx"></script>
     <script src="app.js"></script>
   </body>
 </html>
