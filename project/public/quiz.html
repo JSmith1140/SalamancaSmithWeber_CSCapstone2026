@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
+
+    <title>PLATE - Quizzes</title>
+  </head>
+
+  <body>
+    <div class="w3-bar w3-border w3-card-4">
+      <a href="#" class="w3-bar-item w3-button">Home</a>
+      <a href="#" class="w3-bar-item w3-button">Study materials</a>
+      <a href="#" class="w3-bar-item w3-button">Quizzes</a>
+      <a href="#" class="w3-bar-item w3-button">Contact Us</a>
+    </div>
+
+    <main class="w3-container w3-content" style="max-width: 900px">
+      <h1>Practice Quiz</h1>
+      <p>Test your knowledge with 20 randomly selected questions.</p>
+
+      <button id="startQuiz" class="w3-button w3-green w3-round">
+        Start Quiz
+      </button>
+
+      <div id="quizArea" class="w3-margin-top" hidden>
+        <p id="questionProgress"></p>
+        <div id="questionContainer"></div>
+
+        <button id="nextQuestion" class="w3-button w3-green">Next</button>
+      </div>
+
+      <p id="quizMessage" role="status"></p>
+    </main>
+
+    <script src="quiz.js"></script>
+  </body>
+</html>
