@@ -1,6 +1,5 @@
-form {
-  border: 3px solid #f1f1f1;
-}
+@import "tailwindcss";
+
 
 /* Full-width inputs */
 .loginForm {
@@ -10,10 +9,6 @@ form {
   border: 1px solid #b3b2b2;
   box-sizing: border-box;
 }
-.grid-container input[type="text"] {
-  justify-self: stretch; /* Fills the grid cell horizontally */
-  align-self: stretch; /* Fills the grid cell vertically */
-}
 
 /* Set a style for all buttons */
 Button {
@@ -22,10 +17,7 @@ Button {
   font-size: 1.5rem;
   border: none;
   cursor: pointer;
-  width: 40%;
-  justify-self: stretch;
-  padding: 14px 20px;
-  margin: 8px 30px;
+ 
 }
 
 /* Add a hover effect for buttons */
@@ -48,10 +40,7 @@ button:hover {
 }
 
 /* Add padding to containers */
-.W3-container {
-  padding: 10px;
-  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-}
+
 
 /* The "Forgot password" text */
 span.psw {
