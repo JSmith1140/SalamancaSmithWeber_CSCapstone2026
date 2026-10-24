@@ -4,62 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
-    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/output.css" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
     />
+  
   </head>
   <body>
     <div
-      class="w3-container w3-center w3-card w3-padding-small"
-      style="margin: 86px"
+      class= "register-page"
+     
     >
-      <h1 class="w3-center">Please create an account</h1>
-      <div class="main">
+
+      <div class="register-card">    
+        <h1 class="text-3xl block text-center font-semibold">Please create an account</h1>
         <form id="registerForm">
-          <div
-            class="w3-grid"
-            style="grid-template-columns: repeat(2, 1fr); gap: 32px"
-          >
-            <div class="w3-container">
-              <label for="firstName"> First Name: </label>
+          <hr class="mt-3">
+
+          <div class="mt-3">
+              <label for="firstName" class = "block text-base mb-2"> First Name: </label>
               <input
-                type="firstName"
+                type="text"
                 id="firstName"
                 name="firstName"
                 placeholder="Enter your First Name"
                 required
+                class="border w-full box-border rounded-md text-base px-3 py-2"
               />
-            </div>
+          </div>
 
-            <div class="w3-container">
-              <label for="lastName"> Last Name: </label>
+    <div class="mt-3">
+              <label for="lastName" class = "block text-base mb-2"> Last Name: </label>
               <input
-                type="lastName"
+                type="text"
                 id="lastName"
                 name="lastName"
                 placeholder="Enter your Last Name"
                 required
+                class="border w-full box-border rounded-md text-base px-2 py-1"
               />
-            </div>
+          </div>
 
-            <div class="w3-container">
-              <label for="Email"> Email: </label>
+    <div class="mt-3">
+              <label for="Email" class = "block text-base mb-2"> Email: </label>
               <input
-                type="email"
+                type="text"
                 id="email"
                 name="email"
                 pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
                 placeholder="Enter your Email"
                 required
+                class= "block w-full box-border rounded-md border px-3 py-2 text-base"
               />
-            </div>
+    </div>
 
-            <div class="w3-container">
+           <div class="mt-3">
               <div class="password-label-row">
-                <label for="password">Password:</label>
+                <label for="password" class = "block text-base mb-2">Password:</label>
                 <button
                   type="button"
                   id="passwordInfoBtn"
@@ -85,12 +87,13 @@
               </div>
               <div class="password-wrapper">
                 <input
-                  type="password"
+                  type="text"
                   id="password"
                   name="password"
                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
                   placeholder="Enter your Password"
                   required
+                  class="border w-full box-border rounded-md text-base px-3 py-2"
                 />
                 <button
                   type="button"
@@ -101,11 +104,11 @@
                     >visibility_off</span
                   >
                 </button>
-              </div>
+           
             </div>
           </div>
           <div id="errorMessage" class="error-message" hidden></div>
-          <div class="w3-center w3-padding-24">
+          <div class="text-center py-6">
             <div class="wrap">
               <button type="submit">Submit</button>
             </div>
@@ -118,7 +121,6 @@
         </p>
       </div>
     </div>
-
     <script src="app.js"></script>
   </body>
 </html>

@@ -4,6 +4,7 @@ CREATE DATABASE PLATE;
 
 USE PLATE;
 
+-- User Account Info
 CREATE TABLE IF NOT EXISTS Users (
 userId int auto_increment not null,
 firstName varchar(200) not null,
@@ -27,12 +28,13 @@ INSERT INTO Domains(domainName) VALUES
 ('Human Nutrition and Medical Nutrition Therapy'),
 ('Food Science and Food Systems');
 
-
 -- Questions 
 CREATE TABLE IF NOT EXISTS Questions(
 questionId int auto_increment not null,
 questionText varchar(500) not null,
 questionAnswer varchar(500) not null,
+explanation varchar(500) not null,
+possibleAnswers varchar(1000) not null,
 domainId int not null,
 PRIMARY KEY (questionId),
 FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete cascade
