@@ -1,75 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css"/>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
     <link rel="stylesheet" href="styles/output.css" />
+  </head>
+  <body>
+    <!-- creates the container -->
 
-</head>
-<body>
+    <div class="register-page">
+      <div class="register-card">
+        <h1 class="w3-center">Enter your login information</h1>
 
-    
-<!-- creates the container -->
+        <form id="loginForm">
+          <div>
+            <img
+              src="images/PLATECHLOGO.png"
+              alt="placeholder logo"
+              class="PLATECHlogo"
+            />
+          </div>
 
-    <div class = register-page> 
-        
-    <div class = "register-card">  
-       
-    <h1 class = "w3-center">Enter your login information</h1>
-  
-
-<form id="loginForm">
-<div>
- <img src="images/PLATECHLOGO.png" alt="placeholder logo" class="PLATECHlogo">         
+          <div
+            class="w3-grid w3-center"
+            style="
+              display: grid;
+              grid-template-columns: 1fr;
+              gap: 16px;
+              padding: 20px;
+              max-width: 400px;
+            "
+          >
+            <div>
+              <label for="Email"> Email: </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your Email"
+                required
+              />
             </div>
- 
-    <div class = "w3-grid w3-center" style = "display: grid; grid-template-columns: 1fr; gap: 16px; padding: 20px;max-width: 400px;">
 
-  
-
-
-<div>
-            <label for="Email">
-                Email:
-            </label>
-            <input 
-            type="email" 
-            id="email" 
-            name="email" 
-            placeholder="Enter your Email" required>
-</div>
-
-<div>
-            <label for="password">
-                Password:
-            </label>
-            <input 
-            type="password" 
-            id="password" 
-            name="password" 
-            placeholder="Enter your Password" required>
-</div>
-</div>
-    <div>
+            <div>
+              <label for="password"> Password: </label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your Password"
+                required
+              />
+            </div>
+          </div>
+          <div>
             <div class="wrap">
-                <button type="LoginButton">
-                    Login
-                </button>
+              <button type="LoginButton">Login</button>
             </div>
-    
-           </div> 
+          </div>
         </form>
 
-        <p>Don't have an account?
-            <a href="Register.html" style="text-decoration: none;">
-                Create an account
-            </a>
-        </p> 
+        <p>
+          Don't have an account?
+          <a href="Register.html" style="text-decoration: none">
+            Create an account
+          </a>
+        </p>
+      </div>
     </div>
-</div>
 
-<script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
