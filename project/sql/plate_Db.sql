@@ -41,12 +41,15 @@ FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete 
 );
 
 -- Resource Library
-CREATE TABLE IF NOT EXISTS ResourceLibrary(
-resourceId int auto_increment not null,
-title varchar(200) not null,
-resourceDescription varchar(500) not null,
-mediaType varchar(200) not null,
-domainId int not null,
-PRIMARY KEY(resourceId),
-FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete cascade
+CREATE TABLE IF NOT EXISTS ResourceLibrary (
+    resourceId INT AUTO_INCREMENT NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    resourceDescription VARCHAR(500) NOT NULL,
+    mediaType ENUM('video', 'pdf', 'animation', 'guide') NOT NULL,
+    contentUrl VARCHAR(500) NOT NULL, -- Relative path (e.g. /assets/pdfs/doc.pdf) or video URL
+    domainId INT NOT NULL,
+    PRIMARY KEY (resourceId),
+    FOREIGN KEY (domainId) REFERENCES Domains(domainId) 
+        ON UPDATE CASCADE 
+        ON DELETE CASCADE
 );
