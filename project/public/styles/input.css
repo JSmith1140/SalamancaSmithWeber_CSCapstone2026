@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 /* Registration page layout */
 body {
   margin: 0;
@@ -40,8 +39,6 @@ body {
 }
 
 
-
-
 /* Center the avatar image inside this container */
 .imgcontainer {
   text-align: center;
@@ -55,7 +52,6 @@ body {
   max-width: 300px;
   height: auto;
 }
-
 
 
 /* The "Forgot password" text */
@@ -77,9 +73,6 @@ input[type="password"],
   border: 1px solid #ccc;
 }
 
-
-
-
 input {
   width: 100%;
   padding: 10px 12px;
@@ -97,7 +90,6 @@ input:focus {
   border-color: #6366f1;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
-
 
 .container {
   background-color: #f1f1f1;
@@ -231,146 +223,146 @@ input:focus {
 /* Registration page */
 html,
 body {
-    min-height: 100%;
-    margin: 0;
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #1f2937;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
 }
 
 /* Registration form */
 #registerForm {
-    width: 100%;
-    max-width: 100%;
-    margin-top: 20px;
-    box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 20px;
+  box-sizing: border-box;
 }
 
 #registerForm input {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    margin: 6px 0 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    background: white;
-    color: #111827;
-    font-family: Arial, sans-serif;
-    font-size: 1rem;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin: 6px 0 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  color: #111827;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
 }
 
 #registerForm input:focus {
-    outline: none;
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
 #registerForm hr {
-    border: 0;
-    border-top: 1px solid #e5e7eb;
+  border: 0;
+  border-top: 1px solid #e5e7eb;
 }
 
 /* Normal buttons only */
 #registerForm button[type="submit"] {
-    background-color: #04aa6d;
-    color: white;
-    font-size: 1rem;
-    padding: 10px 24px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+  background-color: #04aa6d;
+  color: white;
+  font-size: 1rem;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 #registerForm button[type="submit"]:hover {
-    opacity: 0.8;
+  opacity: 0.8;
 }
 
 /* Password field */
 .password-wrapper {
-    position: relative;
-    display: block;
-    width: 100%;
+  position: relative;
+  display: block;
+  width: 100%;
 }
 
 #registerForm .password-wrapper input {
-    padding-right: 50px;
+  padding-right: 50px;
 }
 
 /* Password eye and information buttons */
 #registerForm .toggle-registerPassword-btn,
 #registerForm .password-info-btn {
-    background: transparent;
-    color: #666;
-    border: none;
-    padding: 0;
-    font-size: 1rem;
-    cursor: pointer;
+  background: transparent;
+  color: #666;
+  border: none;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
 }
 
 #registerForm .toggle-registerPassword-btn {
-    position: absolute;
-    top: 50%;
-    right: 8px;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #registerForm .password-label-row {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 
 #registerForm .password-info-btn {
-    position: absolute;
-    right: 8px;
-    top: 0;
+  position: absolute;
+  right: 8px;
+  top: 0;
 }
 
 #registerForm .password-tooltip {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: 280px;
-    max-width: calc(100vw - 40px);
-    padding: 16px;
-    background: white;
-    color: #333;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    font-size: 14px;
-    line-height: 1.5;
-    z-index: 1000;
-    box-sizing: border-box;
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 40px);
+  padding: 16px;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  line-height: 1.5;
+  z-index: 1000;
+  box-sizing: border-box;
 }
 
 #registerForm .password-info-btn:hover + .password-tooltip,
 #registerForm .password-tooltip:hover,
 #registerForm .password-info-btn:focus-visible + .password-tooltip {
-    display: block;
+  display: block;
 }
 
 #registerForm .error-message {
-    box-sizing: border-box;
-    background: #fff0f0;
-    color: #d32f2f;
-    border: 1px solid #ffcaca;
-    border-left: 4px solid #d32f2f;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    margin-top: 12px;
+  box-sizing: border-box;
+  background: #fff0f0;
+  color: #d32f2f;
+  border: 1px solid #ffcaca;
+  border-left: 4px solid #d32f2f;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 12px;
 }
 
 .password-info-btn:hover + .password-tooltip,

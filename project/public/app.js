@@ -103,3 +103,247 @@ async function loginUser(email, password) {
     alert("could not log in to server");
   }
 }
+
+let currentPage = 1;
+const limit = 8; // how many resources can spawn before having to load more
+let isLoading = false;
+
+// Currently applied filters
+let selectedDomainIds = [];
+let selectedMediaTypes = [];
+
+// Get resources
+async function getResources(resetGrid = false) {
+  if (isLoading) return;
+
+  const grid = document.getElementById("resourceGrid");
+  if (!grid) return;
+
+  isLoading = true;
+
+  if (resetGrid) {
+    currentPage = 1;
+    grid.replaceChildren();
+  }
+
+  const search = document.getElementById("searchInput")?.value.trim() || "";
+
+  const query = new URLSearchParams({
+    page: currentPage,
+    limit: limit,
+    search: search,
+  });
+
+  // Send multiple selected domains and media types
+  if (selectedDomainIds.length > 0) {
+    query.set("domainIds", selectedDomainIds.join(","));
+  }
+
+  if (selectedMediaTypes.length > 0) {
+    query.set("mediaTypes", selectedMediaTypes.join(","));
+  }
+
+  try {
+    const response = await fetch(`/resources?${query.toString()}`);
+
+    if (!response.ok) {
+      throw new Error(`Server returned status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    renderGrids(data.resources || []);
+    toggleLoadMoreButton(data.hasMore || false);
+
+    currentPage++;
+  } catch (error) {
+    console.error("Failed to load resources:", error);
+
+    if (currentPage === 1) {
+      grid.replaceChildren();
+
+      const message = document.createElement("p");
+      message.className = "error-msg";
+      message.textContent = "Failed to load resources.";
+
+      grid.appendChild(message);
+    }
+  } finally {
+    isLoading = false;
+  }
+}
+
+// Render resource grids
+function renderGrids(resources) {
+  const grid = document.getElementById("resourceGrid");
+
+  // no resources to load
+  if (resources.length === 0 && currentPage === 1) {
+    const message = document.createElement("p");
+    message.className = "no-results";
+    message.textContent = "No resources found.";
+    grid.appendChild(message);
+    return;
+  }
+
+  // load the resources onto the page
+  resources.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "resource-card";
+
+    // seperate grid style for video
+    if (item.mediaType === "video") {
+      const wrapper = document.createElement("div");
+      wrapper.className = "video-wrapper";
+
+      const iframe = document.createElement("iframe");
+      iframe.src = item.contentUrl;
+      iframe.title = item.title || "Resource video";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+
+      wrapper.appendChild(iframe);
+      card.appendChild(wrapper);
+    }
+    // seperate grid style for PDF
+    else if (item.mediaType === "pdf") {
+      const preview = document.createElement("div");
+      preview.className = "pdf-preview";
+
+      const heading = document.createElement("strong");
+      heading.textContent = "Worksheet";
+
+      const link = document.createElement("a");
+      link.href = item.contentUrl;
+      link.className = "view-btn";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View PDF";
+
+      preview.append(
+        heading,
+        document.createElement("br"),
+        document.createElement("br"),
+        link,
+      );
+
+      card.appendChild(preview);
+    }
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = item.domainName || "General";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title || "";
+
+    const description = document.createElement("p");
+    description.textContent = item.resourceDescription || "";
+
+    body.append(badge, title, description);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function toggleLoadMoreButton(hasMore) {
+  const button = document.getElementById("loadMoreBtn");
+
+  if (button) {
+    button.style.display = hasMore ? "inline-block" : "none";
+  }
+}
+
+const filterModal = document.getElementById("filterModal");
+const filterBtn = document.getElementById("filterBtn");
+
+function openFilterModal() {
+  if (!filterModal) return;
+
+  // Show the currently applied selections
+  document.querySelectorAll('input[name="domainOption"]').forEach((input) => {
+    input.checked = selectedDomainIds.includes(input.value);
+  });
+
+  document.querySelectorAll('input[name="mediaOption"]').forEach((input) => {
+    input.checked = selectedMediaTypes.includes(input.value);
+  });
+
+  filterModal.hidden = false;
+  document.body.classList.add("filter-open");
+
+  document.getElementById("closeFilterBtn")?.focus();
+}
+
+function closeFilterModal() {
+  if (!filterModal) return;
+
+  filterModal.hidden = true;
+  document.body.classList.remove("filter-open");
+  filterBtn?.focus();
+}
+
+filterBtn?.addEventListener("click", openFilterModal);
+
+document
+  .getElementById("closeFilterBtn")
+  ?.addEventListener("click", closeFilterModal);
+
+// Close when clicking outside the filter overlay
+filterModal?.addEventListener("click", (event) => {
+  if (event.target === filterModal) {
+    closeFilterModal();
+  }
+});
+
+// Clear all selections in the modal
+document.getElementById("clearFiltersBtn")?.addEventListener("click", () => {
+  document
+    .querySelectorAll('input[name="domainOption"], input[name="mediaOption"]')
+    .forEach((input) => {
+      input.checked = false;
+    });
+});
+
+// Apply selected filters
+document
+  .getElementById("applyFiltersBtn")
+  ?.addEventListener("click", async () => {
+    selectedDomainIds = Array.from(
+      document.querySelectorAll('input[name="domainOption"]:checked'),
+    ).map((input) => input.value);
+
+    selectedMediaTypes = Array.from(
+      document.querySelectorAll('input[name="mediaOption"]:checked'),
+    ).map((input) => input.value);
+
+    closeFilterModal();
+    await getResources(true);
+  });
+
+// Search only when the Search button is clicked
+document
+  .getElementById("searchBtn")
+  ?.addEventListener("click", () => getResources(true));
+
+// Allow Enter to submit the search
+document.getElementById("searchInput")?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    getResources(true);
+  }
+});
+
+// Load more resources
+document
+  .getElementById("loadMoreBtn")
+  ?.addEventListener("click", () => getResources(false));
+
+// Initial load
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => getResources(true));
+} else {
+  getResources(true);
+}

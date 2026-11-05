@@ -91,37 +91,173 @@ app.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // check if all fields are filled in
     if (!email || !password) {
-      return res.status(400).json({ message: "Please fill in all fields" });
+      return res.status(400).json({
+        message: "Please fill in all fields",
+      });
     }
 
-    // check if email and password given are in the database
     const [rows] = await pool.query(
       "SELECT email, passwordHash FROM Users WHERE email = ?",
       [email],
     );
 
-    // if email and password are not in the database then give error message
     if (rows.length === 0) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
     }
 
     const user = rows[0];
-
-    // compare entered password with hashed password
     const passwordMatch = await bcrypt.compare(password, user.passwordHash);
 
-    // if passwords do not match then give error message
     if (!passwordMatch) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
     }
 
-    return res.status(201).json({ message: "Login successful" });
+    return res.status(200).json({
+      message: "Login successful",
+    });
   } catch (err) {
     console.error("Error logging user:", err);
-    return res
-      .status(500)
-      .json({ message: "Something went wrong. Please try again." });
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- RANDOM QUIZ ----
+app.get("/api/randomQuiz", async (req, res) => {
+  try {
+    const [questions] = await pool.query(`
+      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer
+      FROM questions
+      ORDER BY RAND()
+      LIMIT 20
+    `);
+
+    return res.json(questions);
+  } catch (err) {
+    console.error("Error fetching quiz questions:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- RESOURCE LIBRARY ----
+app.get("/resources", async (req, res) => {
+  try {
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 8);
+
+    if (
+      !Number.isSafeInteger(page) ||
+      page < 1 ||
+      !Number.isSafeInteger(limit) ||
+      limit < 1 ||
+      limit > 100
+    ) {
+      return res.status(400).json({
+        error: "Invalid pagination parameters",
+      });
+    }
+
+    const offset = (page - 1) * limit;
+
+    const search =
+      typeof req.query.search === "string" ? `%${req.query.search}%` : "%";
+
+    // Parse comma-separated domain IDs
+    const domainIds =
+      typeof req.query.domainIds === "string" && req.query.domainIds.length > 0
+        ? req.query.domainIds.split(",")
+        : [];
+
+    // Only allow valid positive integer domain IDs
+    if (
+      domainIds.some(
+        (id) => !/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)),
+      )
+    ) {
+      return res.status(400).json({
+        error: "Invalid domain selection",
+      });
+    }
+
+    // Parse and validate media types
+    const mediaTypes =
+      typeof req.query.mediaTypes === "string" &&
+      req.query.mediaTypes.length > 0
+        ? req.query.mediaTypes.split(",")
+        : [];
+
+    const allowedMediaTypes = ["pdf", "video", "animation", "guide"];
+
+    if (
+      mediaTypes.some((type) => !allowedMediaTypes.includes(type)) ||
+      new Set(mediaTypes).size !== mediaTypes.length
+    ) {
+      return res.status(400).json({
+        error: "Invalid media type selection",
+      });
+    }
+
+    let query = `
+      SELECT
+        r.resourceId,
+        r.title,
+        r.resourceDescription,
+        r.mediaType,
+        r.contentUrl,
+        d.domainName
+      FROM ResourceLibrary r
+      INNER JOIN Domains d
+        ON r.domainId = d.domainId
+      WHERE (
+        r.title LIKE ?
+      )
+    `;
+
+    const queryParams = [search];
+
+    // Filter by any selected domains
+    if (domainIds.length > 0) {
+      const placeholders = domainIds.map(() => "?").join(", ");
+
+      query += ` AND r.domainId IN (${placeholders})`;
+      queryParams.push(...domainIds);
+    }
+
+    // Filter by any selected media types
+    if (mediaTypes.length > 0) {
+      const placeholders = mediaTypes.map(() => "?").join(", ");
+
+      query += ` AND r.mediaType IN (${placeholders})`;
+      queryParams.push(...mediaTypes);
+    }
+
+    // Fetch one extra row to determine whether another page exists
+    const fetchLimit = limit + 1;
+
+    query += `
+      ORDER BY r.title ASC, r.resourceId ASC
+      LIMIT ${fetchLimit} OFFSET ${offset}
+    `;
+
+    const [rows] = await pool.query(query, queryParams);
+
+    const hasMore = rows.length > limit;
+    const resources = rows.slice(0, limit);
+
+    res.json({ resources, hasMore });
+  } catch (err) {
+    console.error("Resource query failed:", err);
+
+    res.status(500).json({
+      error: "Failed to retrieve resources",
+    });
   }
 });
