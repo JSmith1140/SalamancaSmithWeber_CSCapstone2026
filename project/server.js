@@ -91,38 +91,59 @@ app.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // check if all fields are filled in
     if (!email || !password) {
-      return res.status(400).json({ message: "Please fill in all fields" });
+      return res.status(400).json({
+        message: "Please fill in all fields",
+      });
     }
 
-    // check if email and password given are in the database
     const [rows] = await pool.query(
       "SELECT email, passwordHash FROM Users WHERE email = ?",
       [email],
     );
 
-    // if email and password are not in the database then give error message
     if (rows.length === 0) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
     }
 
     const user = rows[0];
-
-    // compare entered password with hashed password
     const passwordMatch = await bcrypt.compare(password, user.passwordHash);
 
-    // if passwords do not match then give error message
     if (!passwordMatch) {
-      return res.status(401).json({ message: "Invalid email or password" });
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
     }
 
-    return res.status(201).json({ message: "Login successful" });
+    return res.status(200).json({
+      message: "Login successful",
+    });
   } catch (err) {
     console.error("Error logging user:", err);
-    return res
-      .status(500)
-      .json({ message: "Something went wrong. Please try again." });
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- RANDOM QUIZ ----
+app.get("/api/randomQuiz", async (req, res) => {
+  try {
+    const [questions] = await pool.query(`
+      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer
+      FROM questions
+      ORDER BY RAND()
+      LIMIT 20
+    `);
+
+    return res.json(questions);
+  } catch (err) {
+    console.error("Error fetching quiz questions:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
   }
 });
 
