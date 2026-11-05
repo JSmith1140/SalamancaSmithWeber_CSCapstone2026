@@ -51,94 +51,126 @@
           Choose a quiz type, then test your knowledge with 20 questions.
         </p>
 
-        <div
-          role="group"
-          aria-label="Quiz type"
-          class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3"
-        >
-          <button
-            type="button"
-            data-quiz-type="random"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-green-600 p-4 text-center text-white transition hover:bg-green-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+        <!-- Quiz type selection -->
+        <div role="group" aria-label="Quiz type" class="mt-6">
+          <!-- Featured Practice Exam -->
+          <div
+            class="flex min-h-[230px] w-full flex-col items-center justify-center gap-5 rounded-3xl bg-sky-100 p-8 text-center"
           >
-            <span class="text-lg font-semibold">Random</span>
-            <span class="text-sm text-white/80">All topics</span>
-          </button>
+            <div>
+              <h2 class="text-2xl font-bold text-gray-900">
+                Timed Practice Exam
+              </h2>
 
-          <button
-            type="button"
-            data-quiz-type="domain1"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-blue-600 p-4 text-center text-white transition hover:bg-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Fundamentals of Dietetics Practice</span
-            >
-            <span class="text-sm text-white/80"
-              >Review key concepts in dietetics practice, including management
-              and leadership, marketing and public relations, research
-              applications, and professional practice.</span
-            >
-          </button>
+              <p class="mt-2 text-gray-600">
+                Challenge yourself with a full-length 150-question practice
+                exam.
+              </p>
+            </div>
 
-          <button
-            type="button"
-            data-quiz-type="domain2"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-purple-600 p-4 text-center text-white transition hover:bg-purple-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Community and Public Health Nutrition</span
+            <button
+              type="button"
+              data-quiz-type="domain5"
+              aria-pressed="false"
+              class="rounded-2xl bg-green-500 px-10 py-3 text-base font-semibold text-white transition hover:bg-green-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-700 aria-pressed:ring-4 aria-pressed:ring-green-700"
             >
-            <span class="text-sm text-white/80"
-              >Explore community nutrition guidelines and policies, needs
-              assessments, and nutrition programs and services designed to
-              support individuals and groups.</span
-            >
-          </button>
+              Take Practice Exam
+            </button>
+          </div>
 
-          <button
-            type="button"
-            data-quiz-type="domain3"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-orange-600 p-4 text-center text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Human Nutrition and Medical Nutrition Therapy</span
-            >
-            <span class="text-sm text-white/80"
-              >Practice concepts in human nutrition and physiology, nutrition
-              screening and assessment, diagnosis, planning and intervention,
-              and monitoring and evaluation.</span
-            >
-          </button>
+          <!-- Domain quiz heading -->
+          <div class="mb-5 mt-10">
+            <h2 class="text-xl font-semibold text-gray-900">
+              Practice by Topic
+            </h2>
+            <p class="mt-1 text-sm text-gray-600">
+              Select a quiz to test your knowledge in a specific area.
+            </p>
+          </div>
 
-          <button
-            type="button"
-            data-quiz-type="domain4"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 p-4 text-center text-white transition hover:bg-rose-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Food Science and Food Systems</span
+          <!-- Five quiz cards -->
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <!-- Random Quiz -->
+            <button
+              type="button"
+              data-quiz-type="random"
+              aria-pressed="false"
+              class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-green-600 p-4 text-center text-white transition hover:bg-green-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
             >
-            <span class="text-sm text-white/80"
-              >Review food science fundamentals, menu development, and the flow
-              of food through procurement, production, distribution, and
-              service.</span
-            >
-          </button>
+              <span class="text-lg font-semibold">Random</span>
+              <span class="text-sm text-white/80">All topics</span>
+            </button>
 
-          <button
-            type="button"
-            data-quiz-type="domain5"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-teal-600 p-4 text-center text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold">Timed Practice Exam</span>
-            <span class="text-sm text-white/80">150 questions</span>
-          </button>
+            <!-- Domain 1 -->
+
+            <!-- Domain 1 -->
+            <button
+              type="button"
+              data-quiz-type="domain1"
+              aria-pressed="false"
+              class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#F1D6FF] p-4 text-center text-gray-900 transition hover:bg-[#E7C2FA] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+            >
+              <span class="text-lg font-semibold">
+                Fundamentals of Dietetics Practice
+              </span>
+              <span class="text-sm text-gray-700">
+                Review key concepts in dietetics practice, including management
+                and leadership, marketing and public relations, research
+                applications, and professional practice.
+              </span>
+            </button>
+
+            <!-- Domain 2 -->
+            <button
+              type="button"
+              data-quiz-type="domain2"
+              aria-pressed="false"
+              class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-purple-600 p-4 text-center text-white transition hover:bg-purple-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+            >
+              <span class="text-lg font-semibold">
+                Community and Public Health Nutrition
+              </span>
+              <span class="text-sm text-white/80">
+                Explore community nutrition guidelines and policies, needs
+                assessments, and nutrition programs and services designed to
+                support individuals and groups.
+              </span>
+            </button>
+
+            <!-- Domain 3 -->
+            <button
+              type="button"
+              data-quiz-type="domain3"
+              aria-pressed="false"
+              class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-orange-600 p-4 text-center text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+            >
+              <span class="text-lg font-semibold">
+                Human Nutrition and Medical Nutrition Therapy
+              </span>
+              <span class="text-sm text-white/80">
+                Practice concepts in human nutrition and physiology, nutrition
+                screening and assessment, diagnosis, planning and intervention,
+                and monitoring and evaluation.
+              </span>
+            </button>
+
+            <!-- Domain 4 -->
+            <button
+              type="button"
+              data-quiz-type="domain4"
+              aria-pressed="false"
+              class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 p-4 text-center text-white transition hover:bg-rose-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+            >
+              <span class="text-lg font-semibold">
+                Food Science and Food Systems
+              </span>
+              <span class="text-sm text-white/80">
+                Review food science fundamentals, menu development, and the flow
+                of food through procurement, production, distribution, and
+                service.
+              </span>
+            </button>
+          </div>
         </div>
 
         <button

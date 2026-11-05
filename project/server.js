@@ -132,7 +132,7 @@ app.post("/login", async (req, res) => {
 app.get("/api/randomQuiz", async (req, res) => {
   try {
     const [questions] = await pool.query(`
-      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer
+      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer, explanation
       FROM questions
       ORDER BY RAND()
       LIMIT 20

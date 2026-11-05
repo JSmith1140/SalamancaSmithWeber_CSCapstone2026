@@ -83,7 +83,7 @@ async function startQuiz() {
     questions.forEach((question) => {
       question.possibleAnswers =
         typeof question.possibleAnswers === "string"
-          ? question.possibleAnswers.split(",").map((answer) => answer.trim())
+          ? question.possibleAnswers.split("|").map((answer) => answer.trim())
           : [];
     });
 
@@ -202,7 +202,11 @@ function showResults() {
       correct.className = "text-sm text-green-700";
       correct.textContent = `Correct answer: ${question.questionAnswer}`;
 
-      card.append(text, yours, correct);
+      const explanation = document.createElement("p");
+      correct.className = "text-sm text-green-700";
+      correct.textContent = `Explanation: ${question.explanation}`;
+
+      card.append(text, yours, correct, explanation);
       questionContainer.appendChild(card);
     });
   }
