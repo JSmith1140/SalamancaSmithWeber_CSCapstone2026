@@ -73,6 +73,114 @@ body {
   padding: 32px;
 }
 
+.sidebar{
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 65px;
+  min-height: 100%;
+  padding: 15px 10px;
+  box-sizing: border-box;
+  background-color: #f3f4f6;
+  border-radius : 25px;
+  box-shadow: 0 4px 12px rgba(0, 0,
+  0, 0.12);
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+
+.sidebar.expanded {
+  width: 200px;
+}
+
+
+.menu-toggle{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: #e5e7eb;
+}
+
+.menu-toggle span{
+  width: 20px;
+  height: 2px;
+  border-radius: 3px;
+  background-color: #1f2937;
+
+}
+.nav-links{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+.nav-links a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 10px;
+box-sizing: border-box;
+border-radius: 8px;
+  color: #1f2937;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  background-color: #6366f1;
+  color: white;
+
+}
+.nav-label{
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.sidebar.expanded .nav-label{
+  opacity: 1;
+  visibility: visible;
+}
+
+
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 3px;
+  border-radius: 5px;
+  background-color: white;
+}
+
 
 /* The "Forgot password" text */
 span.psw {
