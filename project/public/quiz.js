@@ -55,6 +55,8 @@ async function startQuiz() {
     return;
   }
 
+  quizArea.hidden = true;
+
   startButton.disabled = true;
   quizMessage.textContent = "Loading questions...";
 
@@ -64,6 +66,8 @@ async function startQuiz() {
         ? "/api/randomQuiz"
         : `/api/domainQuiz?domain=${encodeURIComponent(quizType)}`;
 
+    console.log("Selected quiz type:", quizType);
+    console.log("Fetching URL:", url);
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -203,8 +207,8 @@ function showResults() {
       correct.textContent = `Correct answer: ${question.questionAnswer}`;
 
       const explanation = document.createElement("p");
-      correct.className = "text-sm text-green-700";
-      correct.textContent = `Explanation: ${question.explanation}`;
+      explanation.className = "text-sm text-green-700";
+      explanation.textContent = `Explanation: ${question.explanation}`;
 
       card.append(text, yours, correct, explanation);
       questionContainer.appendChild(card);
