@@ -26,7 +26,8 @@ INSERT INTO Domains(domainName) VALUES
 ('Fundamentals of Dietetics Practice'),
 ('Community and Public Health Nutrition'),
 ('Human Nutrition and Medical Nutrition Therapy'),
-('Food Science and Food Systems');
+('Food Science and Food Systems'),
+('All Domains');
 
 -- Questions 
 CREATE TABLE IF NOT EXISTS Questions(
@@ -45,11 +46,17 @@ CREATE TABLE IF NOT EXISTS ResourceLibrary (
     resourceId INT AUTO_INCREMENT NOT NULL,
     title VARCHAR(200) NOT NULL,
     resourceDescription VARCHAR(500) NOT NULL,
-    mediaType ENUM('video', 'pdf', 'animation', 'guide') NOT NULL,
+    mediaType ENUM('video', 'worksheet', 'animation', 'guide', 'other') NOT NULL,
     contentUrl VARCHAR(500) NOT NULL, -- Relative path (e.g. /assets/pdfs/doc.pdf) or video URL
+    PRIMARY KEY (resourceId)
+);
+
+CREATE TABLE IF NOT EXISTS ResourceDomains (
+    resourceId INT NOT NULL,
     domainId INT NOT NULL,
-    PRIMARY KEY (resourceId),
+    PRIMARY KEY (resourceId, domainId),
+    FOREIGN KEY (resourceId) REFERENCES ResourceLibrary(resourceId) 
+        ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (domainId) REFERENCES Domains(domainId) 
-        ON UPDATE CASCADE 
-        ON DELETE CASCADE
+        ON UPDATE CASCADE ON DELETE CASCADE
 );
