@@ -10,66 +10,85 @@
   </head>
 
   <body>
-    <!-- Navigation bar -->
-    <nav class="border-b border-gray-200 bg-white shadow-sm">
-      <div
-        class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-4 sm:gap-6"
-      >
-        <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
-
-        <div class="flex flex-wrap items-center gap-1 sm:gap-2">
-          <a
-            href="home.html"
-            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+    <div class="home-page">
+      <div class="page-card">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
           >
-            Home
-          </a>
-          <a
-            href="resourcelibrary.html"
-            aria-current="page"
-            class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+            <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
+
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                aria-current="page"
+                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+              >
+                Study materials
+              </a>
+              <a
+                href="quiz.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </nav>
+        <main class="w-full px-6 py-8" id="container">
+          <section
+            class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
           >
-            Study materials
-          </a>
-          <a
-            href="quiz.html"
-            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-          >
-            Quizzes
-          </a>
-          <a href="#" class="rounded-md px-3 py-2 text-sm hover:bg-gray-100">
-            Contact Us
-          </a>
-        </div>
-      </div>
-    </nav>
+            <div class="search-container">
+              <div class="search-bar">
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search resources..."
+                  aria-label="Search resources"
+                />
 
-    <div class="search-container">
-      <div class="search-bar">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search resources..."
-          aria-label="Search resources"
-        />
+                <button
+                  type="button"
+                  id="searchBtn"
+                  class="bg-green-700 hover:bg-green-800 text-white font-semibold rounded-lg border border-green-700 transition focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 px-6 py-3"
+                >
+                  Search
+                </button>
 
-        <button
-          type="button"
-          id="searchBtn"
-          class="bg-green-700 hover:bg-green-800 text-white font-semibold rounded-lg border border-green-700 transition focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 px-6 py-3"
-        >
-          Search
-        </button>
+                <button
+                  type="button"
+                  id="filterBtn"
+                  class="filter-button"
+                  aria-haspopup="dialog"
+                  aria-controls="filterModal"
+                >
+                  Filter
+                </button>
+              </div>
+            </div>
+            <div id="resourceGrid" class="resource-grid"></div>
 
-        <button
-          type="button"
-          id="filterBtn"
-          class="filter-button"
-          aria-haspopup="dialog"
-          aria-controls="filterModal"
-        >
-          Filter
-        </button>
+            <div class="load-more-container">
+              <button id="loadMoreBtn" style="display: none">
+                Load More Resources
+              </button>
+            </div>
+          </section>
+        </main>
       </div>
     </div>
 
@@ -151,17 +170,6 @@
         </div>
       </section>
     </div>
-
-    <main id="container">
-      <div id="resourceGrid" class="resource-grid"></div>
-
-      <div class="load-more-container">
-        <button id="loadMoreBtn" style="display: none">
-          Load More Resources
-        </button>
-      </div>
-    </main>
-
     <script src="app.js"></script>
   </body>
 </html>
