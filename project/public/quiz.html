@@ -99,32 +99,21 @@
                 </p>
               </div>
 
-              <!-- Five quiz cards -->
-              <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                <!-- Random Quiz -->
-                <button
-                  type="button"
-                  data-quiz-type="random"
-                  aria-pressed="false"
-                  class="flex w-80 aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#7ED957] p-4 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-                >
-                  <span class="text-lg font-semibold">Random</span>
-                  <span class="text-sm text-gray-700">All topics</span>
-                </button>
-
-                <!-- Domain 1 -->
-
+              <!-- Four domain cards -->
+              <div
+                class="mx-auto grid w-full max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4"
+              >
                 <!-- Domain 1 -->
                 <button
                   type="button"
                   data-quiz-type="1"
                   aria-pressed="false"
-                  class="flex w-80 aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#FFEA93] p-4 text-center text-gray-900 transition hover:bg-[#F5DA70] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#FFEA93] p-6 text-center text-gray-900 transition hover:bg-[#F5DA70] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
                 >
                   <span class="text-lg font-semibold">
                     Fundamentals of Dietetics Practice
                   </span>
-                  <span class="text-sm text-gray-700">
+                  <span class="text-sm leading-6 text-gray-700">
                     Review key concepts in dietetics practice, including
                     management and leadership, marketing and public relations,
                     research applications, and professional practice.
@@ -136,12 +125,12 @@
                   type="button"
                   data-quiz-type="2"
                   aria-pressed="false"
-                  class="flex w-80 aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-[#F1D6FF] p-4 text-center text-gray-900 transition hover:bg-[#E7C2FA] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#F1D6FF] p-6 text-center text-gray-900 transition hover:bg-[#E7C2FA] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
                 >
                   <span class="text-lg font-semibold">
                     Community and Public Health Nutrition
                   </span>
-                  <span class="text-sm text-gray-700">
+                  <span class="text-sm leading-6 text-gray-700">
                     Explore community nutrition guidelines and policies, needs
                     assessments, and nutrition programs and services designed to
                     support individuals and groups.
@@ -153,12 +142,12 @@
                   type="button"
                   data-quiz-type="3"
                   aria-pressed="false"
-                  class="flex w-80 aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-orange-600 p-4 text-center text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#7ED957] p-6 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
                 >
                   <span class="text-lg font-semibold">
                     Human Nutrition and Medical Nutrition Therapy
                   </span>
-                  <span class="text-sm text-white/80">
+                  <span class="text-sm leading-6 text-gray-700">
                     Practice concepts in human nutrition and physiology,
                     nutrition screening and assessment, diagnosis, planning and
                     intervention, and monitoring and evaluation.
@@ -170,18 +159,40 @@
                   type="button"
                   data-quiz-type="4"
                   aria-pressed="false"
-                  class="flex w-80 aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 p-4 text-center text-white transition hover:bg-rose-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#FFEA93] p-6 text-center text-gray-900 transition hover:bg-[#F5DA70] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
                 >
                   <span class="text-lg font-semibold">
                     Food Science and Food Systems
                   </span>
-                  <span class="text-sm text-white/80">
+                  <span class="text-sm leading-6 text-gray-700">
                     Review food science fundamentals, menu development, and the
                     flow of food through procurement, production, distribution,
                     and service.
                   </span>
                 </button>
               </div>
+
+              <!-- Random quiz heading -->
+              <div class="mb-5 mt-10">
+                <h2 class="text-xl font-semibold text-gray-900">Random Quiz</h2>
+                <p class="mt-1 text-sm text-gray-600">
+                  Test your knowledge across all four domains.
+                </p>
+              </div>
+
+              <!-- Random quiz card -->
+              <button
+                type="button"
+                data-quiz-type="random"
+                aria-pressed="false"
+                class="flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-[#7ED957] p-7 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+              >
+                <span class="text-lg font-semibold"> Random Quiz </span>
+                <span class="text-sm text-gray-700">
+                  Challenge yourself with 20 randomly selected questions
+                  covering all four domains.
+                </span>
+              </button>
             </div>
 
             <button
