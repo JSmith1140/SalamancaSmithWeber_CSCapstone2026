@@ -236,8 +236,6 @@ function renderGrids(resources) {
 
     const link = document.createElement("a");
     link.href = item.contentUrl;
-    link.className =
-      "inline-block w-fit mx-auto mt-auto px-5 py-2.5 bg-green-700 text-white text-center rounded-lg font-semibold no-underline transition hover:bg-green-800";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = item.mediaType === "video" ? "View Video" : "View PDF";
