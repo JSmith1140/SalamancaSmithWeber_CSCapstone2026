@@ -194,7 +194,13 @@ app.get("/resources", async (req, res) => {
         ? req.query.mediaTypes.split(",")
         : [];
 
-    const allowedMediaTypes = ["pdf", "video", "animation", "guide"];
+    const allowedMediaTypes = [
+      "worksheet",
+      "video",
+      "animation",
+      "guide",
+      "other",
+    ];
 
     if (
       mediaTypes.some((type) => !allowedMediaTypes.includes(type)) ||
@@ -206,20 +212,21 @@ app.get("/resources", async (req, res) => {
     }
 
     let query = `
-      SELECT
-        r.resourceId,
-        r.title,
-        r.resourceDescription,
-        r.mediaType,
-        r.contentUrl,
-        d.domainName
-      FROM ResourceLibrary r
-      INNER JOIN Domains d
-        ON r.domainId = d.domainId
-      WHERE (
-        r.title LIKE ?
-      )
-    `;
+    SELECT
+      r.resourceId,
+      r.title,
+      r.resourceDescription,
+      r.mediaType,
+      r.contentUrl,
+      GROUP_CONCAT(DISTINCT d.domainName ORDER BY d.domainId SEPARATOR ', ') AS domainName
+    FROM ResourceLibrary r
+    INNER JOIN ResourceDomains rd
+      ON r.resourceId = rd.resourceId
+    INNER JOIN Domains d
+      ON rd.domainId = d.domainId
+    WHERE
+      r.title LIKE ?
+  `;
 
     const queryParams = [search];
 
@@ -227,7 +234,7 @@ app.get("/resources", async (req, res) => {
     if (domainIds.length > 0) {
       const placeholders = domainIds.map(() => "?").join(", ");
 
-      query += ` AND r.domainId IN (${placeholders})`;
+      query += ` AND rd.domainId IN (${placeholders})`;
       queryParams.push(...domainIds);
     }
 
@@ -243,6 +250,7 @@ app.get("/resources", async (req, res) => {
     const fetchLimit = limit + 1;
 
     query += `
+      GROUP BY r.resourceId
       ORDER BY r.title ASC, r.resourceId ASC
       LIMIT ${fetchLimit} OFFSET ${offset}
     `;
