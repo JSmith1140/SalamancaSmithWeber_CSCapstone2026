@@ -195,7 +195,8 @@ function renderGrids(resources) {
       item.mediaType === "worksheet" ||
       item.mediaType === "guide" ||
       item.mediaType === "other" ||
-      item.mediaType === "video"
+      item.mediaType === "video" ||
+      item.mediaType === "podcast"
     ) {
       const preview = document.createElement("div");
       preview.className = "pdf-preview";
@@ -209,6 +210,8 @@ function renderGrids(resources) {
         badge.textContent = "Study Guide";
       } else if (item.mediaType === "video") {
         badge.textContent = "Video";
+      } else if (item.mediaType === "podcast") {
+        badge.textContent = "Podcast";
       } else if (item.mediaType === "other") {
         badge.textContent = "Other";
       }
@@ -238,7 +241,13 @@ function renderGrids(resources) {
     link.href = item.contentUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = item.mediaType === "video" ? "View Video" : "View PDF";
+    if (item.mediaType === "video") {
+      link.textContent = "View Video";
+    } else if (item.mediaType === "podcast") {
+      link.textContent = "View Podcast";
+    } else {
+      link.textContent = "View PDF";
+    }
 
     body.append(badge, title, description, link);
     card.appendChild(body);

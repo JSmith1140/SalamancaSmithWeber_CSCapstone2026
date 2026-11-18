@@ -199,6 +199,7 @@ app.get("/resources", async (req, res) => {
       "video",
       "animation",
       "guide",
+      "podcast",
       "other",
     ];
 
