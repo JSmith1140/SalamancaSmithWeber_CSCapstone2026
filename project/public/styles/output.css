@@ -2,11 +2,14 @@
 @layer properties;
 @layer theme, base, components, utilities;
 @layer theme {
-  :root, :host {
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+  :root,
+  :host {
+    --font-sans:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
       "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", "Noto Color Emoji";
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    --font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-green-100: oklch(96.2% 0.044 156.743);
     --color-green-500: oklch(72.3% 0.219 149.579);
@@ -59,17 +62,36 @@
   }
 }
 @layer base {
-  *, ::after, ::before, ::backdrop, ::file-selector-button {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     border: 0 solid;
   }
-  html, :host {
+  html,
+  :host {
     line-height: 1.5;
     -webkit-text-size-adjust: 100%;
     tab-size: 4;
-    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-family: var(
+      --default-font-family,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      "Helvetica Neue",
+      "Noto Sans",
+      Arial,
+      sans-serif,
+      "Apple Color Emoji",
+      "Segoe UI Emoji",
+      "Segoe UI Symbol",
+      "Noto Color Emoji"
+    );
     font-feature-settings: var(--default-font-feature-settings, normal);
     font-variation-settings: var(--default-font-variation-settings, normal);
     -webkit-tap-highlight-color: transparent;
@@ -83,7 +105,12 @@
     -webkit-text-decoration: underline dotted;
     text-decoration: underline dotted;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-size: inherit;
     font-weight: inherit;
   }
@@ -92,19 +119,37 @@
     -webkit-text-decoration: inherit;
     text-decoration: inherit;
   }
-  b, strong {
+  b,
+  strong {
     font-weight: bolder;
   }
-  code, kbd, samp, pre {
-    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(
+      --default-mono-font-family,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      "Liberation Mono",
+      "Courier New",
+      monospace
+    );
     font-feature-settings: var(--default-mono-font-feature-settings, normal);
-    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-variation-settings: var(
+      --default-mono-font-variation-settings,
+      normal
+    );
     font-size: 1em;
   }
   small {
     font-size: 80%;
   }
-  sub, sup {
+  sub,
+  sup {
     font-size: 75%;
     line-height: 0;
     position: relative;
@@ -130,18 +175,33 @@
   summary {
     display: list-item;
   }
-  ol, ul, menu {
+  ol,
+  ul,
+  menu {
     list-style: none;
   }
-  img, svg, video, canvas, audio, iframe, embed, object {
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
     display: block;
     vertical-align: middle;
   }
-  img, video {
+  img,
+  video {
     max-width: 100%;
     height: auto;
   }
-  button, input, select, optgroup, textarea, ::file-selector-button {
+  button,
+  input,
+  select,
+  optgroup,
+  textarea,
+  ::file-selector-button {
     font: inherit;
     font-feature-settings: inherit;
     font-variation-settings: inherit;
@@ -163,7 +223,8 @@
   ::placeholder {
     opacity: 1;
   }
-  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+  @supports (not (-webkit-appearance: -apple-pay-button)) or
+    (contain-intrinsic-size: 1px) {
     ::placeholder {
       color: currentcolor;
       @supports (color: color-mix(in lab, red, red)) {
@@ -187,7 +248,15 @@
   ::-webkit-datetime-edit-fields-wrapper {
     padding: 0;
   }
-  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+  ::-webkit-datetime-edit,
+  ::-webkit-datetime-edit-year-field,
+  ::-webkit-datetime-edit-month-field,
+  ::-webkit-datetime-edit-day-field,
+  ::-webkit-datetime-edit-hour-field,
+  ::-webkit-datetime-edit-minute-field,
+  ::-webkit-datetime-edit-second-field,
+  ::-webkit-datetime-edit-millisecond-field,
+  ::-webkit-datetime-edit-meridiem-field {
     padding-block: 0;
   }
   ::-webkit-calendar-picker-indicator {
@@ -196,10 +265,13 @@
   :-moz-ui-invalid {
     box-shadow: none;
   }
-  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+  button,
+  input:where([type="button"], [type="reset"], [type="submit"]),
+  ::file-selector-button {
     appearance: button;
   }
-  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  ::-webkit-inner-spin-button,
+  ::-webkit-outer-spin-button {
     height: auto;
   }
   [hidden]:where(:not([hidden="until-found"])) {
@@ -306,6 +378,10 @@
   .shrink-0 {
     flex-shrink: 0;
   }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,)
+      var(--tw-skew-x,) var(--tw-skew-y,);
+  }
   .cursor-pointer {
     cursor: pointer;
   }
@@ -349,8 +425,12 @@
   }
   :where(.space-y-4 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    margin-block-start: calc(
+      calc(var(--spacing) * 4) * var(--tw-space-y-reverse)
+    );
+    margin-block-end: calc(
+      calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse))
+    );
   }
   .rounded-2xl {
     border-radius: var(--radius-2xl);
@@ -564,15 +644,45 @@
     accent-color: var(--color-green-700);
   }
   .shadow-sm {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-shadow:
+      0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
   .transition {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-property:
+      color,
+      background-color,
+      border-color,
+      outline-color,
+      text-decoration-color,
+      fill,
+      stroke,
+      --tw-gradient-from,
+      --tw-gradient-via,
+      --tw-gradient-to,
+      opacity,
+      box-shadow,
+      transform,
+      translate,
+      scale,
+      rotate,
+      filter,
+      -webkit-backdrop-filter,
+      backdrop-filter,
+      display,
+      content-visibility,
+      overlay,
+      pointer-events;
+    transition-timing-function: var(
+      --tw-ease,
+      var(--default-transition-timing-function)
+    );
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   @media (hover: hover) {
@@ -599,23 +709,30 @@
     }
   }
   .focus\:ring-2:focus {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+      calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .focus\:ring-green-600:focus {
     --tw-ring-color: var(--color-green-600);
   }
   .focus\:ring-offset-2:focus {
     --tw-ring-offset-width: 2px;
-    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0
+      var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   }
   .focus\:outline-none:focus {
     --tw-outline-style: none;
     outline-style: none;
   }
   .focus-visible\:ring-4:focus-visible {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+      calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .focus-visible\:ring-gray-900:focus-visible {
     --tw-ring-color: var(--color-gray-900);
@@ -625,11 +742,15 @@
   }
   .focus-visible\:ring-offset-2:focus-visible {
     --tw-ring-offset-width: 2px;
-    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0
+      var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   }
   .aria-pressed\:ring-4[aria-pressed="true"] {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+      calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .aria-pressed\:ring-gray-900[aria-pressed="true"] {
     --tw-ring-color: var(--color-gray-900);
@@ -639,7 +760,8 @@
   }
   .aria-pressed\:ring-offset-2[aria-pressed="true"] {
     --tw-ring-offset-width: 2px;
-    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0
+      var(--tw-ring-offset-width) var(--tw-ring-offset-color);
   }
   @media (width >= 40rem) {
     .sm\:gap-2 {
@@ -650,6 +772,823 @@
     }
     .sm\:p-10 {
       padding: calc(var(--spacing) * 10);
+    }
+    .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-14 {
+      padding-block: calc(var(--spacing) * 14);
+    }
+    .filter {
+      filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,)
+        var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,)
+        var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+    }
+  }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+  }
+  .register-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 140vh;
+    box-sizing: border-box;
+    padding: 24px 16px;
+    background-color: #f3f4f6;
+  }
+  .register-card {
+    width: 100%;
+    max-width: 550px;
+    min-width: 320px;
+    box-sizing: border-box;
+    padding: 32px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  #registerForm input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  @media (max-width: 600px) {
+    .register-card {
+      width: 100%;
+      min-width: 0;
+      max-width: 460px;
+      padding: 24px;
+    }
+  }
+  .imgcontainer {
+    text-align: center;
+    margin: 24px 0 12px 0;
+  }
+  .PLATECHlogo {
+    padding: 10px;
+    width: 80%;
+    max-width: 300px;
+    height: auto;
+  }
+  span.psw {
+    float: right;
+    padding-top: 16px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  .password-wrapper input[type="text"],
+  .password-wrapper input[type="password"] {
+    display: inline-block;
+    justify-self: stretch;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1.5rem;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+  }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    background-color: #fff;
+  }
+  input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  .container {
+    background-color: #f1f1f1;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .password-wrapper {
+    position: relative !important;
+    display: block;
+    width: 100%;
+  }
+  .password-wrapper input {
+    width: 100%;
+    padding-right: 50px !important;
+    box-sizing: border-box;
+  }
+  .toggle-registerPassword-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-55%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .toggle-loginPassword-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-25%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .toggle-password-btn .material-symbols-outlined {
+    font-size: 24px;
+  }
+  .toggle-password-btn:hover {
+    opacity: 0.7;
+    background: transparent;
+  }
+  .password-info-btn {
+    background-color: transparent;
+    color: #666;
+    border: none;
+    box-shadow: none;
+  }
+  .password-label-row {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  .password-info-btn {
+    position: absolute !important;
+    right: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2 !important;
+  }
+  .password-info-btn .material-symbols-outlined {
+    font-size: 24px !important;
+    color: #666;
+    line-height: 1 !important;
+  }
+  .password-info-btn:hover .material-symbols-outlined {
+    color: #212121;
+  }
+  .password-tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    width: 280px;
+    max-width: calc(100vw - 40px);
+    padding: 16px;
+    background-color: #ffffff;
+    color: #333333;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    line-height: 1.5;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+  }
+  body {
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+  }
+  #registerForm {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+  }
+  #registerForm input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    margin: 6px 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+  }
+  #registerForm input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+  #registerForm hr {
+    border: 0;
+    border-top: 1px solid #e5e7eb;
+  }
+  #registerForm button[type="submit"] {
+    background-color: #04aa6d;
+    color: white;
+    font-size: 1rem;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #registerForm button[type="submit"]:hover {
+    opacity: 0.8;
+  }
+  .password-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  #registerForm .password-wrapper input {
+    padding-right: 50px;
+  }
+  #registerForm .toggle-registerPassword-btn,
+  #registerForm .password-info-btn {
+    background: transparent;
+    color: #666;
+    border: none;
+    padding: 0;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  #registerForm .toggle-registerPassword-btn {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #registerForm .password-label-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  #registerForm .password-info-btn {
+    position: absolute;
+    right: 8px;
+    top: 0;
+  }
+  #registerForm .password-tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    max-width: calc(100vw - 40px);
+    padding: 16px;
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    line-height: 1.5;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
+  #registerForm .password-info-btn:hover + .password-tooltip,
+  #registerForm .password-tooltip:hover,
+  #registerForm .password-info-btn:focus-visible + .password-tooltip {
+    display: block;
+  }
+  #registerForm .error-message {
+    box-sizing: border-box;
+    background: #fff0f0;
+    color: #d32f2f;
+    border: 1px solid #ffcaca;
+    border-left: 4px solid #d32f2f;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .password-info-btn:hover + .password-tooltip,
+  .password-tooltip:hover,
+  .password-info-btn:focus-visible + .password-tooltip {
+    display: block;
+  }
+  .password-tooltip strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .password-tooltip ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .password-tooltip li {
+    margin-bottom: 5px;
+  }
+  .password-tooltip li:last-child {
+    margin-bottom: 0;
+  }
+  .password-info-btn:hover .material-symbols-outlined {
+    color: #2196f3;
+  }
+  .error-message {
+    background-color: #fff0f0;
+    color: #d32f2f;
+    border: 1px solid #ffcaca;
+    border-left: 4px solid #d32f2f;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 12px;
+  }
+  @property --tw-rotate-x {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-rotate-y {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-rotate-z {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-skew-x {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-skew-y {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-space-y-reverse {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0;
+  }
+  @property --tw-border-style {
+    syntax: "*";
+    inherits: false;
+    initial-value: solid;
+  }
+  @property --tw-leading {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-font-weight {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-tracking {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-shadow {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0 0 #0000;
+  }
+  @property --tw-shadow-color {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-shadow-alpha {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 100%;
+  }
+  @property --tw-inset-shadow {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0 0 #0000;
+  }
+  @property --tw-inset-shadow-color {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-inset-shadow-alpha {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 100%;
+  }
+  @property --tw-ring-color {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-ring-shadow {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0 0 #0000;
+  }
+  @property --tw-inset-ring-color {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-inset-ring-shadow {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0 0 #0000;
+  }
+  @property --tw-ring-inset {
+    syntax: "*";
+    inherits: false;
+  }
+  @property --tw-ring-offset-width {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --tw-ring-offset-color {
+    syntax: "*";
+    inherits: false;
+    initial-value: #fff;
+  }
+  @property --tw-ring-offset-shadow {
+    syntax: "*";
+    inherits: false;
+    initial-value: 0 0 #0000;
+  }
+  @property --tw-outline-style {
+    syntax: "*";
+    inherits: false;
+    initial-value: solid;
+  }
+  @layer properties {
+    @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or
+      ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+      *,
+      ::before,
+      ::after,
+      ::backdrop {
+        --tw-rotate-x: initial;
+        --tw-rotate-y: initial;
+        --tw-rotate-z: initial;
+        --tw-skew-x: initial;
+        --tw-skew-y: initial;
+        --tw-space-y-reverse: 0;
+        --tw-border-style: solid;
+        --tw-leading: initial;
+        --tw-font-weight: initial;
+        --tw-tracking: initial;
+        --tw-shadow: 0 0 #0000;
+        --tw-shadow-color: initial;
+        --tw-shadow-alpha: 100%;
+        --tw-inset-shadow: 0 0 #0000;
+        --tw-inset-shadow-color: initial;
+        --tw-inset-shadow-alpha: 100%;
+        --tw-ring-color: initial;
+        --tw-ring-shadow: 0 0 #0000;
+        --tw-inset-ring-color: initial;
+        --tw-inset-ring-shadow: 0 0 #0000;
+        --tw-ring-inset: initial;
+        --tw-ring-offset-width: 0px;
+        --tw-ring-offset-color: #fff;
+        --tw-ring-offset-shadow: 0 0 #0000;
+        --tw-outline-style: solid;
+      }
+    }
+  }
+
+  /* resource library search and filter css */
+  .search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .search-bar input,
+  .search-button,
+  .filter-button {
+    box-sizing: border-box !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    margin: 0 !important;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 8px;
+    margin: 0;
+  }
+
+  .search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    border: 1px solid #ccc;
+  }
+
+  .search-button,
+  .filter-button {
+    padding: 0 20px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-button {
+    background-color: #15803d;
+    color: white;
+    border: 1px solid #15803d;
+  }
+
+  .search-button:hover {
+    background-color: #166534;
+    border-color: #166534;
+  }
+
+  .filter-button {
+    background-color: white;
+    border: 1px solid #ccc;
+  }
+
+  .filter-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .resource-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  .resource-card a {
+    display: inline-block;
+    align-self: center;
+    margin-top: auto;
+    padding: 10px 20px;
+    background-color: #15803d;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .resource-card a:hover {
+    background-color: #166534;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-body h3 {
+    min-height: 58px;
+    margin-bottom: 0px;
+  }
+
+  .card-body p {
+    min-height: 48px;
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .pdf-preview {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 8px 12px 8px 16px;
+    background-color: #e6f4ea;
+
+    border-radius: 8px 12px 12px 0;
+
+    margin-bottom: 16px;
+    margin-left: -16px;
+    margin-top: -16px;
+  }
+
+  .type-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #137333;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .load-more-container {
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  #loadMoreBtn {
+    padding: 12px 28px;
+    font-size: 16px;
+    background-color: #15803d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  #loadMoreBtn:hover {
+    background-color: #166534;
+  }
+
+  #loadMoreBtn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 600px) {
+    .resource-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .filter-overlay[hidden] {
+    display: none !important;
+  }
+
+  .filter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .filter-modal {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: #fff;
+    color: #222;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .filter-modal h2 {
+    margin: 0 35px 8px 0;
+  }
+
+  .filter-modal p {
+    color: #666;
+    margin-bottom: 22px;
+  }
+
+  .filter-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+  }
+
+  .filter-modal fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 18px 0;
+  }
+
+  .filter-modal legend {
+    font-weight: 600;
+    padding: 0 6px;
+  }
+
+  .filter-modal fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 2px;
+    cursor: pointer;
+  }
+
+  .filter-modal fieldset input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+  }
+
+  .filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .filter-actions button {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .filter-actions .search-button {
+    background-color: #15803d;
+    color: #fff;
+    border-color: #15803d;
+  }
+
+  .filter-actions .search-button:hover {
+    background-color: #166534;
+  }
+
+  .filter-actions .clear-button:hover {
+    background-color: #f3f4f6;
+  }
+
+  body.filter-open {
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .filter-modal {
+      padding: 20px 18px;
+    }
+
+    .filter-actions button {
+      flex: 1 1 auto;
     }
   }
   @media (width >= 64rem) {
@@ -772,16 +1711,21 @@ body {
   box-sizing: border-box;
   border-radius: 8px;
   color: #1f2937;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
-.nav-links a:hover, .nav-links a.active {
+.nav-links a:hover,
+.nav-links a.active {
   background-color: #6366f1;
   color: white;
 }
 .nav-label {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 .sidebar.expanded .nav-label {
   opacity: 1;
@@ -814,7 +1758,11 @@ span.psw {
   float: right;
   padding-top: 16px;
 }
-input[type="text"], input[type="email"], input[type="password"], .password-wrapper input[type="text"], .password-wrapper input[type="password"] {
+input[type="text"],
+input[type="email"],
+input[type="password"],
+.password-wrapper input[type="text"],
+.password-wrapper input[type="password"] {
   display: inline-block;
   justify-self: stretch;
   width: 100%;
@@ -823,7 +1771,7 @@ input[type="text"], input[type="email"], input[type="password"], .password-wrapp
   margin-top: 10px;
   border: 1px solid #ccc;
 }
-input {
+input:not([type="checkbox"]):not([type="radio"]) {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #d1d5db;
@@ -952,7 +1900,8 @@ input:focus {
   z-index: 1000;
   box-sizing: border-box;
 }
-html, body {
+html,
+body {
   min-height: 100%;
   margin: 0;
 }
@@ -1009,7 +1958,8 @@ body {
 #registerForm .password-wrapper input {
   padding-right: 50px;
 }
-#registerForm .toggle-registerPassword-btn, #registerForm .password-info-btn {
+#registerForm .toggle-registerPassword-btn,
+#registerForm .password-info-btn {
   background: transparent;
   color: #666;
   border: none;
@@ -1057,7 +2007,9 @@ body {
   z-index: 1000;
   box-sizing: border-box;
 }
-#registerForm .password-info-btn:hover + .password-tooltip, #registerForm .password-tooltip:hover, #registerForm .password-info-btn:focus-visible + .password-tooltip {
+#registerForm .password-info-btn:hover + .password-tooltip,
+#registerForm .password-tooltip:hover,
+#registerForm .password-info-btn:focus-visible + .password-tooltip {
   display: block;
 }
 #registerForm .error-message {
@@ -1071,7 +2023,9 @@ body {
   font-size: 14px;
   margin-top: 12px;
 }
-.password-info-btn:hover + .password-tooltip, .password-tooltip:hover, .password-info-btn:focus-visible + .password-tooltip {
+.password-info-btn:hover + .password-tooltip,
+.password-tooltip:hover,
+.password-info-btn:focus-visible + .password-tooltip {
   display: block;
 }
 .password-tooltip strong {
@@ -1244,8 +2198,17 @@ body {
   inherits: false;
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or
+    ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-leading: initial;

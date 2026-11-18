@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="/styles/output.css" />
+
+    <title>PLATE - Resource Library</title>
+  </head>
+
+  <body>
+    <div class="home-page">
+      <div class="page-card">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
+          >
+            <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
+
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                aria-current="page"
+                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+              >
+                Study materials
+              </a>
+              <a
+                href="quiz.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </nav>
+        <main class="w-full px-6 py-8" id="container">
+          <section
+            class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
+          >
+            <div class="search-container">
+              <div class="search-bar">
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search resources..."
+                  aria-label="Search resources"
+                />
+
+                <button
+                  type="button"
+                  id="searchBtn"
+                  class="bg-green-700 hover:bg-green-800 text-white font-semibold rounded-lg border border-green-700 transition focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 px-6 py-3"
+                >
+                  Search
+                </button>
+
+                <button
+                  type="button"
+                  id="filterBtn"
+                  class="filter-button"
+                  aria-haspopup="dialog"
+                  aria-controls="filterModal"
+                >
+                  Filter
+                </button>
+              </div>
+            </div>
+            <div id="resourceGrid" class="resource-grid"></div>
+
+            <div class="load-more-container">
+              <button id="loadMoreBtn" style="display: none">
+                Load More Resources
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="filterModal" class="filter-overlay" hidden>
+      <section
+        class="filter-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="filterTitle"
+      >
+        <button
+          type="button"
+          id="closeFilterBtn"
+          class="filter-close"
+          aria-label="Close filters"
+        >
+          &times;
+        </button>
+
+        <h2 id="filterTitle">Filter Resources</h2>
+        <p>Select any combination of domains and resource types.</p>
+
+        <fieldset>
+          <legend>Domains</legend>
+
+          <label>
+            <input type="checkbox" name="domainOption" value="1" />
+            I. Fundamentals of Dietetics Practice
+          </label>
+
+          <label>
+            <input type="checkbox" name="domainOption" value="2" />
+            II. Community and Public Health Nutrition
+          </label>
+
+          <label>
+            <input type="checkbox" name="domainOption" value="3" />
+            III. Human Nutrition and Medical Nutrition Therapy
+          </label>
+
+          <label>
+            <input type="checkbox" name="domainOption" value="4" />
+            IV. Food Science and Food Systems
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Resource Type</legend>
+
+          <label>
+            <input type="checkbox" name="mediaOption" value="guide" />
+            Study Guide
+          </label>
+
+          <label>
+            <input type="checkbox" name="mediaOption" value="video" />
+            Video
+          </label>
+
+          <label>
+            <input type="checkbox" name="mediaOption" value="worksheet" />
+            Worksheet
+          </label>
+
+          <label>
+            <input type="checkbox" name="mediaOption" value="other" />
+            Other
+          </label>
+        </fieldset>
+
+        <div class="filter-actions">
+          <button type="button" id="clearFiltersBtn" class="clear-button">
+            Clear filters
+          </button>
+
+          <button type="button" id="applyFiltersBtn" class="search-button">
+            Apply filters
+          </button>
+        </div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

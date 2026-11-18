@@ -191,59 +191,56 @@ function renderGrids(resources) {
     const card = document.createElement("div");
     card.className = "resource-card";
 
-    // seperate grid style for video
-    if (item.mediaType === "video") {
-      const wrapper = document.createElement("div");
-      wrapper.className = "video-wrapper";
-
-      const iframe = document.createElement("iframe");
-      iframe.src = item.contentUrl;
-      iframe.title = item.title || "Resource video";
-      iframe.allowFullscreen = true;
-      iframe.loading = "lazy";
-
-      wrapper.appendChild(iframe);
-      card.appendChild(wrapper);
-    }
-    // seperate grid style for PDF
-    else if (item.mediaType === "pdf") {
+    if (
+      item.mediaType === "worksheet" ||
+      item.mediaType === "guide" ||
+      item.mediaType === "other" ||
+      item.mediaType === "video"
+    ) {
       const preview = document.createElement("div");
       preview.className = "pdf-preview";
 
-      const heading = document.createElement("strong");
-      heading.textContent = "Worksheet";
+      const badge = document.createElement("span");
+      badge.className = "type-badge";
 
-      const link = document.createElement("a");
-      link.href = item.contentUrl;
-      link.className = "view-btn";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View PDF";
+      if (item.mediaType === "worksheet") {
+        badge.textContent = "Worksheet";
+      } else if (item.mediaType === "guide") {
+        badge.textContent = "Study Guide";
+      } else if (item.mediaType === "video") {
+        badge.textContent = "Video";
+      } else if (item.mediaType === "other") {
+        badge.textContent = "Other";
+      }
 
-      preview.append(
-        heading,
-        document.createElement("br"),
-        document.createElement("br"),
-        link,
-      );
+      preview.appendChild(badge);
 
       card.appendChild(preview);
     }
 
     const body = document.createElement("div");
-    body.className = "card-body";
+    body.className = "card-body flex flex-col flex-1";
 
     const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = item.domainName || "General";
+    badge.className = "badge text-xs font-medium text-gray-500 mb-1";
+    badge.textContent = item.domainName || "All Domains";
 
     const title = document.createElement("h3");
+    title.className =
+      "text-xl font-bold text-gray-900 mb-2 leading-snug min-h-[58px]";
     title.textContent = item.title || "";
 
     const description = document.createElement("p");
+    description.className = "text-sm text-gray-600 mb-6 min-h-[48px]";
     description.textContent = item.resourceDescription || "";
 
-    body.append(badge, title, description);
+    const link = document.createElement("a");
+    link.href = item.contentUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.mediaType === "video" ? "View Video" : "View PDF";
+
+    body.append(badge, title, description, link);
     card.appendChild(body);
     grid.appendChild(card);
   });
