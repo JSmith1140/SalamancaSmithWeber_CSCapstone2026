@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/output.css" />
+    <title>PLATE - Practice Exam</title>
+  </head>
+
+  <body>
+    <div class="home-page">
+      <div class="page-card">
+        <main class="w-full px-6 py-8">
+          <!-- Countdown Timer -->
+          <div class="timer-container text-center font-bold">
+            <h1>Time Remaining</h1>
+            <div id="timer">03:00:00</div>
+          </div>
+
+          <!-- Exam Questions -->
+          <div id="quizArea" class="mt-8 border-t border-gray-200 pt-6" hidden>
+            <p
+              id="questionProgress"
+              class="mb-4 text-sm font-medium text-gray-500"
+            ></p>
+
+            <div id="questionContainer" class="space-y-4"></div>
+
+            <button
+              id="nextQuestion"
+              type="button"
+              class="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white"
+            >
+              Next
+            </button>
+          </div>
+
+          <p id="quizMessage" class="mt-5 text-sm text-gray-700"></p>
+        </main>
+      </div>
+    </div>
+
+    <script src="exam.js"></script>
+  </body>
+</html>
