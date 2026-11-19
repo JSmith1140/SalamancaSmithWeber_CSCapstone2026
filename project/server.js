@@ -132,7 +132,7 @@ app.post("/login", async (req, res) => {
 app.get("/api/randomQuiz", async (req, res) => {
   try {
     const [questions] = await pool.query(`
-      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer
+      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer, explanation
       FROM questions
       ORDER BY RAND()
       LIMIT 20
@@ -194,7 +194,14 @@ app.get("/resources", async (req, res) => {
         ? req.query.mediaTypes.split(",")
         : [];
 
-    const allowedMediaTypes = ["pdf", "video", "animation", "guide"];
+    const allowedMediaTypes = [
+      "worksheet",
+      "video",
+      "animation",
+      "guide",
+      "podcast",
+      "other",
+    ];
 
     if (
       mediaTypes.some((type) => !allowedMediaTypes.includes(type)) ||
@@ -206,20 +213,21 @@ app.get("/resources", async (req, res) => {
     }
 
     let query = `
-      SELECT
-        r.resourceId,
-        r.title,
-        r.resourceDescription,
-        r.mediaType,
-        r.contentUrl,
-        d.domainName
-      FROM ResourceLibrary r
-      INNER JOIN Domains d
-        ON r.domainId = d.domainId
-      WHERE (
-        r.title LIKE ?
-      )
-    `;
+    SELECT
+      r.resourceId,
+      r.title,
+      r.resourceDescription,
+      r.mediaType,
+      r.contentUrl,
+      GROUP_CONCAT(DISTINCT d.domainName ORDER BY d.domainId SEPARATOR ', ') AS domainName
+    FROM ResourceLibrary r
+    INNER JOIN ResourceDomains rd
+      ON r.resourceId = rd.resourceId
+    INNER JOIN Domains d
+      ON rd.domainId = d.domainId
+    WHERE
+      r.title LIKE ?
+  `;
 
     const queryParams = [search];
 
@@ -227,7 +235,7 @@ app.get("/resources", async (req, res) => {
     if (domainIds.length > 0) {
       const placeholders = domainIds.map(() => "?").join(", ");
 
-      query += ` AND r.domainId IN (${placeholders})`;
+      query += ` AND rd.domainId IN (${placeholders})`;
       queryParams.push(...domainIds);
     }
 
@@ -243,6 +251,7 @@ app.get("/resources", async (req, res) => {
     const fetchLimit = limit + 1;
 
     query += `
+      GROUP BY r.resourceId
       ORDER BY r.title ASC, r.resourceId ASC
       LIMIT ${fetchLimit} OFFSET ${offset}
     `;
@@ -258,6 +267,46 @@ app.get("/resources", async (req, res) => {
 
     res.status(500).json({
       error: "Failed to retrieve resources",
+    });
+  }
+});
+
+// ---- DOMAIN QUIZ ----
+app.get("/api/domainQuiz", async (req, res) => {
+  try {
+    const domainId = Number(req.query.domain);
+
+    // Validate the selected domain
+    if (!Number.isSafeInteger(domainId) || domainId < 1) {
+      return res.status(400).json({
+        message: "Invalid domain selected.",
+      });
+    }
+
+    // Fetch 20 random questions from the selected domain
+    const [questions] = await pool.query(
+      `SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer, explanation
+       FROM questions
+       WHERE domainId = ?
+       ORDER BY RAND()
+       LIMIT 20`,
+      [domainId],
+    );
+
+    // Ensure enough questions are available
+    if (questions.length < 20) {
+      return res.status(400).json({
+        message:
+          `This domain only has ${questions.length} questions available. ` +
+          "At least 20 questions are required to generate a quiz.",
+      });
+    }
+
+    return res.json(questions);
+  } catch (err) {
+    console.error("Error fetching domain quiz questions:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
     });
   }
 });

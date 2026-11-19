@@ -10,173 +10,229 @@
   </head>
 
   <body>
-    <div class = "home-page">
-      <div class = "page-card">
-    <!-- Navigation bar -->
-    <nav class="border-b border-gray-200 bg-white shadow-sm">
-      <div
-        class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
-      >
-        <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
-
-        <div class="flex flex-wrap items-center gap-1 sm:gap-2">
-          <a href="#" class="rounded-md px-3 py-2 text-sm hover:bg-gray-100">
-            Home
-          </a>
-          <a href="#" class="rounded-md px-3 py-2 text-sm hover:bg-gray-100">
-            Study materials
-          </a>
-          <a
-            href="#"
-            aria-current="page"
-            class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+    <div class="home-page">
+      <div class="page-card">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
           >
-            Quizzes
-          </a>
-          <a href="#" class="rounded-md px-3 py-2 text-sm hover:bg-gray-100">
-            Contact Us
-          </a>
-        </div>
-      </div>
-    </nav>
+            <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
 
-    <!-- Main content -->
-    <main class="w-full px-6 py-8">
-      <section
-        class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
-      >
-        <h1 class="text-3xl font-bold tracking-tight text-gray-900">
-          Practice Quiz
-        </h1>
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Study materials
+              </a>
+              <a
+                href="#"
+                aria-current="page"
+                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+              >
+                Quizzes
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </nav>
 
-        <p class="mt-3 text-base leading-7 text-gray-600">
-          Choose a quiz type, then test your knowledge with 20 questions.
-        </p>
-
-        <div
-          role="group"
-          aria-label="Quiz type"
-          class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3"
-        >
-          <button
-            type="button"
-            data-quiz-type="random"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-green-600 p-4 text-center text-white transition hover:bg-green-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+        <!-- Main content -->
+        <main class="w-full px-6 py-8">
+          <section
+            class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
           >
-            <span class="text-lg font-semibold">Random</span>
-            <span class="text-sm text-white/80">All topics</span>
-          </button>
+            <h1 class="text-3xl font-bold tracking-tight text-gray-900">
+              Practice Quiz
+            </h1>
 
-          <button
-            type="button"
-            data-quiz-type="domain1"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-blue-600 p-4 text-center text-white transition hover:bg-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Fundamentals of Dietetics Practice</span
+            <p class="mt-3 text-base leading-7 text-gray-600">
+              Choose a quiz type, then test your knowledge with 20 questions.
+            </p>
+
+            <!-- Quiz type selection -->
+            <div role="group" aria-label="Quiz type" class="mt-6">
+              <!-- Featured Practice Exam -->
+              <div
+                class="flex min-h-[230px] w-full flex-col items-center justify-center gap-5 rounded-3xl bg-sky-100 p-8 text-center"
+              >
+                <div>
+                  <h2 class="text-2xl font-bold text-gray-900">
+                    Timed Practice Exam
+                  </h2>
+
+                  <p class="mt-2 text-gray-600">
+                    Challenge yourself with a full-length 150-question practice
+                    exam.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  data-quiz-type="domain5"
+                  aria-pressed="false"
+                  class="rounded-2xl bg-green-500 px-10 py-3 text-base font-semibold text-white transition hover:bg-green-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-700 aria-pressed:ring-4 aria-pressed:ring-green-700"
+                >
+                  Take Practice Exam
+                </button>
+              </div>
+
+              <!-- Domain quiz heading -->
+              <div class="mb-5 mt-10">
+                <h2 class="text-xl font-semibold text-gray-900">
+                  Practice by Topic
+                </h2>
+                <p class="mt-1 text-sm text-gray-600">
+                  Select a quiz to test your knowledge in a specific area.
+                </p>
+              </div>
+
+              <!-- Four domain cards -->
+              <div
+                class="mx-auto grid w-full max-w-6xl grid-cols-2 gap-4 lg:grid-cols-4"
+              >
+                <!-- Domain 1 -->
+                <button
+                  type="button"
+                  data-quiz-type="1"
+                  aria-pressed="false"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#FFEA93] p-6 text-center text-gray-900 transition hover:bg-[#F5DA70] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                >
+                  <span class="text-lg font-semibold">
+                    Fundamentals of Dietetics Practice
+                  </span>
+                  <span class="text-sm leading-6 text-gray-700">
+                    Review key concepts in dietetics practice, including
+                    management and leadership, marketing and public relations,
+                    research applications, and professional practice.
+                  </span>
+                </button>
+
+                <!-- Domain 2 -->
+                <button
+                  type="button"
+                  data-quiz-type="2"
+                  aria-pressed="false"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#F1D6FF] p-6 text-center text-gray-900 transition hover:bg-[#E7C2FA] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                >
+                  <span class="text-lg font-semibold">
+                    Community and Public Health Nutrition
+                  </span>
+                  <span class="text-sm leading-6 text-gray-700">
+                    Explore community nutrition guidelines and policies, needs
+                    assessments, and nutrition programs and services designed to
+                    support individuals and groups.
+                  </span>
+                </button>
+
+                <!-- Domain 3 -->
+                <button
+                  type="button"
+                  data-quiz-type="3"
+                  aria-pressed="false"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#7ED957] p-6 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                >
+                  <span class="text-lg font-semibold">
+                    Human Nutrition and Medical Nutrition Therapy
+                  </span>
+                  <span class="text-sm leading-6 text-gray-700">
+                    Practice concepts in human nutrition and physiology,
+                    nutrition screening and assessment, diagnosis, planning and
+                    intervention, and monitoring and evaluation.
+                  </span>
+                </button>
+
+                <!-- Domain 4 -->
+                <button
+                  type="button"
+                  data-quiz-type="4"
+                  aria-pressed="false"
+                  class="flex w-full aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#FFEA93] p-6 text-center text-gray-900 transition hover:bg-[#F5DA70] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+                >
+                  <span class="text-lg font-semibold">
+                    Food Science and Food Systems
+                  </span>
+                  <span class="text-sm leading-6 text-gray-700">
+                    Review food science fundamentals, menu development, and the
+                    flow of food through procurement, production, distribution,
+                    and service.
+                  </span>
+                </button>
+              </div>
+
+              <!-- Random quiz heading -->
+              <div class="mb-5 mt-10">
+                <h2 class="text-xl font-semibold text-gray-900">Random Quiz</h2>
+                <p class="mt-1 text-sm text-gray-600">
+                  Test your knowledge across all four domains.
+                </p>
+              </div>
+
+              <!-- Random quiz card -->
+              <button
+                type="button"
+                data-quiz-type="random"
+                aria-pressed="false"
+                class="flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-[#7ED957] p-7 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+              >
+                <span class="text-lg font-semibold"> Random Quiz </span>
+                <span class="text-sm text-gray-700">
+                  Challenge yourself with 20 randomly selected questions
+                  covering all four domains.
+                </span>
+              </button>
+            </div>
+
+            <button
+              id="startQuiz"
+              type="button"
+              class="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
             >
-            <span class="text-sm text-white/80"
-              >Review key concepts in dietetics practice, including management
-              and leadership, marketing and public relations, research
-              applications, and professional practice.</span
+              Start Quiz
+            </button>
+
+            <!-- Quiz content -->
+            <div
+              id="quizArea"
+              class="mt-8 border-t border-gray-200 pt-6"
+              hidden
             >
-          </button>
+              <p
+                id="questionProgress"
+                class="mb-4 text-sm font-medium text-gray-500"
+              ></p>
 
-          <button
-            type="button"
-            data-quiz-type="domain2"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-purple-600 p-4 text-center text-white transition hover:bg-purple-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Community and Public Health Nutrition</span
-            >
-            <span class="text-sm text-white/80"
-              >Explore community nutrition guidelines and policies, needs
-              assessments, and nutrition programs and services designed to
-              support individuals and groups.</span
-            >
-          </button>
+              <div id="questionContainer" class="space-y-4"></div>
 
-          <button
-            type="button"
-            data-quiz-type="domain3"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-orange-600 p-4 text-center text-white transition hover:bg-orange-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Human Nutrition and Medical Nutrition Therapy</span
-            >
-            <span class="text-sm text-white/80"
-              >Practice concepts in human nutrition and physiology, nutrition
-              screening and assessment, diagnosis, planning and intervention,
-              and monitoring and evaluation.</span
-            >
-          </button>
+              <button
+                id="nextQuestion"
+                type="button"
+                class="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
+              >
+                Next
+              </button>
+            </div>
 
-          <button
-            type="button"
-            data-quiz-type="domain4"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-rose-600 p-4 text-center text-white transition hover:bg-rose-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold"
-              >Food Science and Food Systems</span
-            >
-            <span class="text-sm text-white/80"
-              >Review food science fundamentals, menu development, and the flow
-              of food through procurement, production, distribution, and
-              service.</span
-            >
-          </button>
-
-          <button
-            type="button"
-            data-quiz-type="domain5"
-            aria-pressed="false"
-            class="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl bg-teal-600 p-4 text-center text-white transition hover:bg-teal-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-          >
-            <span class="text-lg font-semibold">Timed Practice Exam</span>
-            <span class="text-sm text-white/80">150 questions</span>
-          </button>
-        </div>
-
-        <button
-          id="startQuiz"
-          type="button"
-          class="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
-        >
-          Start Quiz
-        </button>
-
-        <!-- Quiz content -->
-        <div id="quizArea" class="mt-8 border-t border-gray-200 pt-6" hidden>
-          <p
-            id="questionProgress"
-            class="mb-4 text-sm font-medium text-gray-500"
-          ></p>
-
-          <div id="questionContainer" class="space-y-4"></div>
-
-          <button
-            id="nextQuestion"
-            type="button"
-            class="mt-6 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
-          >
-            Next
-          </button>
-        </div>
-
-        <p
-          id="quizMessage"
-          class="mt-5 text-sm font-medium text-gray-700"
-          role="status"
-          aria-live="polite"
-        ></p>
-      </section>
-    </main>
+            <p
+              id="quizMessage"
+              class="mt-5 text-sm font-medium text-gray-700"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+        </main>
       </div>
     </div>
     <script src="/quiz.js"></script>

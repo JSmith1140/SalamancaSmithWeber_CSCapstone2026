@@ -55,6 +55,8 @@ async function startQuiz() {
     return;
   }
 
+  quizArea.hidden = true;
+
   startButton.disabled = true;
   quizMessage.textContent = "Loading questions...";
 
@@ -64,6 +66,8 @@ async function startQuiz() {
         ? "/api/randomQuiz"
         : `/api/domainQuiz?domain=${encodeURIComponent(quizType)}`;
 
+    console.log("Selected quiz type:", quizType);
+    console.log("Fetching URL:", url);
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -83,7 +87,7 @@ async function startQuiz() {
     questions.forEach((question) => {
       question.possibleAnswers =
         typeof question.possibleAnswers === "string"
-          ? question.possibleAnswers.split(",").map((answer) => answer.trim())
+          ? question.possibleAnswers.split("|").map((answer) => answer.trim())
           : [];
     });
 
@@ -151,6 +155,67 @@ function normalize(value) {
     .toLowerCase();
 }
 
+// Helper Method
+// Build a review card for a missed question
+function buildReviewCard(question, chosen, number) {
+  const card = document.createElement("div");
+  card.className = "space-y-2 rounded-lg border border-gray-200 p-4";
+
+  const heading = document.createElement("p");
+  heading.className = "mb-2 font-medium text-gray-900";
+  heading.textContent = `${number}. ${question.questionText}`;
+  card.appendChild(heading);
+
+  question.possibleAnswers.forEach((answer) => {
+    const isCorrect = normalize(answer) === normalize(question.questionAnswer);
+    const isChosen = normalize(answer) === normalize(chosen);
+
+    let style = "border-gray-200 text-gray-700";
+    let badgeText = "";
+
+    if (isCorrect) {
+      style = "border-green-600 bg-green-100 font-medium text-green-900";
+      badgeText = "Correct answer";
+    } else if (isChosen) {
+      style = "border-rose-600 bg-rose-100 font-medium text-rose-900";
+      badgeText = "Your answer";
+    }
+
+    const row = document.createElement("div");
+    row.className = `flex w-full items-center gap-2 rounded-lg border p-3 text-left ${style}`;
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.disabled = true;
+    radio.checked = isChosen;
+    radio.className = "h-4! w-4! p-0! m-0! shrink-0 accent-green-700";
+
+    const text = document.createElement("span");
+    text.textContent = answer;
+
+    row.append(radio, text);
+
+    if (badgeText) {
+      const badge = document.createElement("span");
+      badge.className = "ml-auto shrink-0 text-xs font-semibold uppercase";
+      badge.textContent = badgeText;
+      row.appendChild(badge);
+    }
+
+    card.appendChild(row);
+  });
+
+  if (question.explanation) {
+    const explanation = document.createElement("p");
+    explanation.className = "pt-2 text-md text-gray-600";
+    explanation.textContent = `Explanation: ${question.explanation}`;
+    card.appendChild(explanation);
+  }
+
+  return card;
+}
+
+//Show quiz results and review of missed questions
 function showResults() {
   let score = 0;
   const missed = [];
@@ -183,27 +248,12 @@ function showResults() {
   } else {
     const missedHeading = document.createElement("h4");
     missedHeading.className = "mt-4 text-lg font-semibold text-gray-900";
-    missedHeading.textContent = "Questions you missed";
+    missedHeading.textContent = "Questions You Missed";
     questionContainer.appendChild(missedHeading);
 
     missed.forEach(({ question, chosen }) => {
-      const card = document.createElement("div");
-      card.className = "rounded-lg border border-gray-200 p-4 space-y-1";
-
-      const text = document.createElement("p");
-      text.className = "font-medium text-gray-900";
-      text.textContent = question.questionText;
-
-      const yours = document.createElement("p");
-      yours.className = "text-sm text-rose-700";
-      yours.textContent = `Your answer: ${chosen}`;
-
-      const correct = document.createElement("p");
-      correct.className = "text-sm text-green-700";
-      correct.textContent = `Correct answer: ${question.questionAnswer}`;
-
-      card.append(text, yours, correct);
-      questionContainer.appendChild(card);
+      const number = questions.indexOf(question) + 1;
+      questionContainer.appendChild(buildReviewCard(question, chosen, number));
     });
   }
 
