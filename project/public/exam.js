@@ -1,10 +1,10 @@
 console.log("exam.js loaded");
 
-const quizArea = document.getElementById("quizArea");
+const examArea = document.getElementById("examArea");
 const questionProgress = document.getElementById("questionProgress");
 const questionContainer = document.getElementById("questionContainer");
 const nextButton = document.getElementById("nextQuestion");
-const quizMessage = document.getElementById("quizMessage");
+const examMessage = document.getElementById("examMessage");
 
 let questions = [];
 let currentQuestionIndex = 0;
@@ -42,7 +42,7 @@ updateTimer();
 const timerInterval = setInterval(updateTimer, 1000);
 
 nextButton.addEventListener("click", () => {
-  quizMessage.textContent = "";
+  examMessage.textContent = "";
 
   if (currentQuestionIndex < questions.length - 1) {
     currentQuestionIndex++;
@@ -52,10 +52,10 @@ nextButton.addEventListener("click", () => {
   }
 });
 
-// Generate a random quiz by fetching 20 questions from the question base
-async function startQuiz() {
-  quizArea.hidden = true;
-  quizMessage.textContent = "Loading exam questions...";
+// Generate a random exam by fetching 150 questions from the question base
+async function startExam() {
+  examArea.hidden = true;
+  examMessage.textContent = "Loading exam questions...";
 
   try {
     const response = await fetch("/api/exam");
@@ -67,7 +67,7 @@ async function startQuiz() {
     questions = await response.json();
 
     if (questions.length === 0) {
-      quizMessage.textContent = "No questions are available.";
+      examMessage.textContent = "No questions are available.";
       return;
     }
 
@@ -81,13 +81,13 @@ async function startQuiz() {
     selectedAnswers = new Array(questions.length).fill(null);
     currentQuestionIndex = 0;
 
-    quizArea.hidden = false;
-    quizMessage.textContent = "";
+    examArea.hidden = false;
+    examMessage.textContent = "";
 
     displayQuestion();
   } catch (error) {
     console.error("Error loading exam:", error);
-    quizMessage.textContent = "Unable to load exam questions.";
+    examMessage.textContent = "Unable to load exam questions.";
   }
 }
 
@@ -123,7 +123,7 @@ function displayQuestion() {
 
     radio.addEventListener("change", () => {
       selectedAnswers[currentQuestionIndex] = answer;
-      quizMessage.textContent = "";
+      examMessage.textContent = "";
 
       updateNextButton();
     });
@@ -210,7 +210,7 @@ function buildReviewCard(question, chosen, number) {
   return card;
 }
 
-//Show quiz results and review of missed questions
+//Show exam results and review of missed questions
 function showResults() {
   clearInterval(timerInterval);
   if (timeRemaining) timeRemaining.style.display = "none";
@@ -271,4 +271,4 @@ function showResults() {
   questionContainer.appendChild(exitExam);
 }
 
-startQuiz();
+startExam();
