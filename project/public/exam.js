@@ -58,7 +58,7 @@ async function startQuiz() {
   quizMessage.textContent = "Loading exam questions...";
 
   try {
-    const response = await fetch("/api/randomQuiz");
+    const response = await fetch("/api/exam");
 
     if (!response.ok) {
       throw new Error(`Request failed: ${response.status}`);
