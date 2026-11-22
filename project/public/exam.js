@@ -13,6 +13,7 @@ let selectedAnswers = [];
 // 3-hour countdown timer
 let timeLeft = 3 * 60 * 60;
 
+const timeRemaining = document.getElementById("timeRemaining");
 const timerDisplay = document.getElementById("timer");
 
 function updateTimer() {
@@ -29,8 +30,6 @@ function updateTimer() {
 
   if (timeLeft <= 0) {
     clearInterval(timerInterval);
-    timerDisplay.textContent = "Time's Up!";
-
     showResults();
     return;
   }
@@ -43,12 +42,6 @@ updateTimer();
 const timerInterval = setInterval(updateTimer, 1000);
 
 nextButton.addEventListener("click", () => {
-  // Require an answer to move forward
-  if (selectedAnswers[currentQuestionIndex] === null) {
-    quizMessage.textContent = "Please select an answer before proceeding.";
-    return;
-  }
-
   quizMessage.textContent = "";
 
   if (currentQuestionIndex < questions.length - 1) {
@@ -65,7 +58,7 @@ async function startQuiz() {
   quizMessage.textContent = "Loading exam questions...";
 
   try {
-    const response = await fetch("/api/exam");
+    const response = await fetch("/api/randomQuiz");
 
     if (!response.ok) {
       throw new Error(`Request failed: ${response.status}`);
@@ -98,22 +91,28 @@ async function startQuiz() {
   }
 }
 
+// change next button from gray to green if answer is selected
+function updateNextButton() {
+  const hasAnswer = selectedAnswers[currentQuestionIndex] !== null;
+
+  nextButton.disabled = !hasAnswer;
+
+  nextButton.className = hasAnswer
+    ? "mt-6 rounded-lg bg-green-700 hover:bg-green-800 px-6 py-3 font-semibold text-white cursor-pointer"
+    : "mt-6 rounded-lg bg-gray-300 px-6 py-3 font-semibold text-gray-500 cursor-not-allowed";
+}
+
 // Display the current question and its possible answers
 function displayQuestion() {
   const question = questions[currentQuestionIndex];
-
-  questionProgress.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
-
+  questionProgress.textContent = `${currentQuestionIndex + 1}. ${question.questionText}`;
+  questionProgress.className = "text-base text-xl font-semibold mb-5";
   questionContainer.replaceChildren();
-
-  const questionHeading = document.createElement("h3");
-  questionHeading.textContent = question.questionText;
-  questionContainer.appendChild(questionHeading);
 
   question.possibleAnswers.forEach((answer, index) => {
     const label = document.createElement("label");
     label.className =
-      "flex w-full items-center justify-start gap-1 rounded-lg p-3 text-left hover:bg-gray-50 cursor-pointer";
+      "flex w-full items-center justify-start gap-1 rounded-lg p-3 text-left text-lg hover:bg-gray-50 cursor-pointer";
 
     const radio = document.createElement("input");
     radio.type = "radio";
@@ -125,6 +124,8 @@ function displayQuestion() {
     radio.addEventListener("change", () => {
       selectedAnswers[currentQuestionIndex] = answer;
       quizMessage.textContent = "";
+
+      updateNextButton();
     });
 
     const answerText = document.createElement("span");
@@ -139,6 +140,8 @@ function displayQuestion() {
   nextButton.hidden = false;
   nextButton.textContent =
     currentQuestionIndex === questions.length - 1 ? "Submit Exam" : "Next";
+
+  updateNextButton();
 }
 
 function normalize(value) {
@@ -209,6 +212,14 @@ function buildReviewCard(question, chosen, number) {
 
 //Show quiz results and review of missed questions
 function showResults() {
+  clearInterval(timerInterval);
+  if (timeRemaining) timeRemaining.style.display = "none";
+  if (timerDisplay) timerDisplay.style.display = "none";
+
+  if (timerDisplay) {
+    timerDisplay.classList.add("hidden");
+  }
+
   let score = 0;
   const missed = [];
 
@@ -249,17 +260,15 @@ function showResults() {
     });
   }
 
-  const retake = document.createElement("button");
-  retake.type = "button";
-  retake.className =
+  const exitExam = document.createElement("button");
+  exitExam.type = "button";
+  exitExam.className =
     "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
-  retake.textContent = "Exit Exam";
-  retake.addEventListener("click", () => {
-    quizArea.hidden = true;
-    questionContainer.replaceChildren();
-    quizMessage.textContent = "";
+  exitExam.textContent = "Exit Exam";
+  exitExam.addEventListener("click", () => {
+    window.location.href = "quiz.html";
   });
-  questionContainer.appendChild(retake);
+  questionContainer.appendChild(exitExam);
 }
 
 startQuiz();
