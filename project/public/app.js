@@ -206,14 +206,24 @@ function renderGrids(resources) {
 
       if (item.mediaType === "worksheet") {
         badge.textContent = "Worksheet";
+        preview.style.backgroundColor = "#dcfce7"; // green-100
+        badge.style.color = "#15803d";
       } else if (item.mediaType === "guide") {
         badge.textContent = "Study Guide";
+        preview.style.backgroundColor = "#ffedd5"; // orange-100 (or "#ffe4e6" for rose-100)
+        badge.style.color = "#c2410c";
       } else if (item.mediaType === "video") {
         badge.textContent = "Video";
+        preview.style.backgroundColor = "#e0f2fe"; // light blue
+        badge.style.color = "#0369a1";
       } else if (item.mediaType === "podcast") {
         badge.textContent = "Podcast";
+        preview.style.backgroundColor = "#f3e8ff"; // purple-100
+        badge.style.color = "#7e22ce";
       } else if (item.mediaType === "other") {
         badge.textContent = "Other";
+        preview.style.backgroundColor = "#ffe4e6"; // rose-100
+        badge.style.color = "#be123c";
       }
 
       preview.appendChild(badge);
@@ -224,9 +234,9 @@ function renderGrids(resources) {
     const body = document.createElement("div");
     body.className = "card-body flex flex-col flex-1";
 
-    const badge = document.createElement("span");
-    badge.className = "badge text-xs font-medium text-gray-500 mb-1";
-    badge.textContent = item.domainName || "All Domains";
+    const domain = document.createElement("span");
+    domain.className = "domain-label";
+    domain.textContent = item.domainName || "All Domains";
 
     const title = document.createElement("h3");
     title.className =
@@ -249,7 +259,7 @@ function renderGrids(resources) {
       link.textContent = "View PDF";
     }
 
-    body.append(badge, title, description, link);
+    body.append(domain, title, description, link);
     card.appendChild(body);
     grid.appendChild(card);
   });
