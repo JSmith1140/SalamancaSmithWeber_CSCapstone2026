@@ -16,68 +16,95 @@
 
     <div class="register-page">
       <div class="register-card">
-        <h1 class="text-3xl block text-center font-semibold">
-          Enter your login information
+  <h1 class="text-3xl block text-center font-semibold">
+          Welcome
         </h1>
 
-        <form id="loginForm">
-          <div class="mt-3">
+       <p class="text-center mt-2">
+          Please enter your login information.
+        </p>
+
+ <hr class="mt-4" />
+          <div class="imgcontainer">
             <img
               src="images/PLATECHLOGO.png"
-              alt="placeholder logo"
+              alt="PLATECH Logo"
               class="PLATECHlogo"
             />
           </div>
-
-          <div class="mt-3">
-            <label for="Email"> Email: </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your Email"
-              required
-            />
-          </div>
-
-          <div class="mt-3">
-            <label for="password"> Password: </label>
-            <div class="password-wrapper">
+<form id = "loginForm">
+          
+            <div class= "mt-3">
+              <label for="Email" class = "block text-base mb-2"> Email: </label>
               <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your Password"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
                 required
-                class="border w-full box-border rounded-md text-base px-3 py-2"
+               
               />
+</div>
 
-              <button
-                type="button"
-                id="togglePasswordBtn"
-                class="toggle-registerPassword-btn"
-              >
-                <span id="eyeIcon" class="material-symbols-outlined">
-                  visibility_off
-                </span>
-              </button>
-            </div>
-          </div>
+  <div class="mt-3">
+    <label for="password" class="block text-base mb-2">
+      Password:
+    </label>
 
-          <button type="submit" id="loginButton" class="login-info-btn">
-            Login
-          </button>
+    <div class="password-wrapper">
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your Password"
+        required
+      />
+
+      <button
+        type="button"
+        id="togglePasswordBtn"
+        class="toggle-loginPassword-btn"
+      >
+        <span id="eyeIcon" class="material-symbols-outlined">
+          visibility_off
+        </span>
+      </button>
+    </div>
+  </div>
+
+<div class="text-center py-6">
+                <button type="button"
+                id="loginButton"
+                class="login-submit-btn">
+                    Login
+                </button>
+                </div>
         </form>
 
-        <p>
+        <p class = "text-center">
           Don't have an account?
-          <a href="Register.html" style="text-decoration: none">
+          <a href="Register.html" class = "login-register-link" style="text-decoration: none">
             Create an account
           </a>
         </p>
       </div>
     </div>
 
-    <script src="app.js"></script>
+   
+
+    <footer class="site-footer">
+  <div class="footer-container">
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+</footer>
+</form>
+ <script src="app.js"></script>
   </body>
+
 </html>

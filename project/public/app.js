@@ -191,59 +191,75 @@ function renderGrids(resources) {
     const card = document.createElement("div");
     card.className = "resource-card";
 
-    // seperate grid style for video
-    if (item.mediaType === "video") {
-      const wrapper = document.createElement("div");
-      wrapper.className = "video-wrapper";
-
-      const iframe = document.createElement("iframe");
-      iframe.src = item.contentUrl;
-      iframe.title = item.title || "Resource video";
-      iframe.allowFullscreen = true;
-      iframe.loading = "lazy";
-
-      wrapper.appendChild(iframe);
-      card.appendChild(wrapper);
-    }
-    // seperate grid style for PDF
-    else if (item.mediaType === "pdf") {
+    if (
+      item.mediaType === "worksheet" ||
+      item.mediaType === "guide" ||
+      item.mediaType === "other" ||
+      item.mediaType === "video" ||
+      item.mediaType === "podcast"
+    ) {
       const preview = document.createElement("div");
       preview.className = "pdf-preview";
 
-      const heading = document.createElement("strong");
-      heading.textContent = "Worksheet";
+      const badge = document.createElement("span");
+      badge.className = "type-badge";
 
-      const link = document.createElement("a");
-      link.href = item.contentUrl;
-      link.className = "view-btn";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View PDF";
+      if (item.mediaType === "worksheet") {
+        badge.textContent = "Worksheet";
+        preview.style.backgroundColor = "#dcfce7"; // green-100
+        badge.style.color = "#15803d";
+      } else if (item.mediaType === "guide") {
+        badge.textContent = "Study Guide";
+        preview.style.backgroundColor = "#ffedd5"; // orange-100 (or "#ffe4e6" for rose-100)
+        badge.style.color = "#c2410c";
+      } else if (item.mediaType === "video") {
+        badge.textContent = "Video";
+        preview.style.backgroundColor = "#e0f2fe"; // light blue
+        badge.style.color = "#0369a1";
+      } else if (item.mediaType === "podcast") {
+        badge.textContent = "Podcast";
+        preview.style.backgroundColor = "#f3e8ff"; // purple-100
+        badge.style.color = "#7e22ce";
+      } else if (item.mediaType === "other") {
+        badge.textContent = "Other";
+        preview.style.backgroundColor = "#ffe4e6"; // rose-100
+        badge.style.color = "#be123c";
+      }
 
-      preview.append(
-        heading,
-        document.createElement("br"),
-        document.createElement("br"),
-        link,
-      );
+      preview.appendChild(badge);
 
       card.appendChild(preview);
     }
 
     const body = document.createElement("div");
-    body.className = "card-body";
+    body.className = "card-body flex flex-col flex-1";
 
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = item.domainName || "General";
+    const domain = document.createElement("span");
+    domain.className = "domain-label";
+    domain.textContent = item.domainName || "All Domains";
 
     const title = document.createElement("h3");
+    title.className =
+      "text-xl font-bold text-gray-900 mb-2 leading-snug min-h-[58px]";
     title.textContent = item.title || "";
 
     const description = document.createElement("p");
+    description.className = "text-sm text-gray-600 mb-6 min-h-[48px]";
     description.textContent = item.resourceDescription || "";
 
-    body.append(badge, title, description);
+    const link = document.createElement("a");
+    link.href = item.contentUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (item.mediaType === "video") {
+      link.textContent = "View Video";
+    } else if (item.mediaType === "podcast") {
+      link.textContent = "View Podcast";
+    } else {
+      link.textContent = "View PDF";
+    }
+
+    body.append(domain, title, description, link);
     card.appendChild(body);
     grid.appendChild(card);
   });
