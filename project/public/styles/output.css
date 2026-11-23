@@ -332,6 +332,9 @@
   .w-4\! {
     width: calc(var(--spacing) * 4) !important;
   }
+  .w-\[280px\] {
+    width: 280px;
+  }
   .w-full {
     width: 100%;
   }
@@ -625,9 +628,6 @@
     --tw-tracking: var(--tracking-widest);
     letter-spacing: var(--tracking-widest);
   }
-  .text-blue-700 {
-    color: var(--color-blue-700);
-  }
   .text-gray-500 {
     color: var(--color-gray-500);
   }
@@ -652,9 +652,6 @@
   .text-green-900 {
     color: var(--color-green-900);
   }
-  .text-purple-700 {
-    color: var(--color-purple-700);
-  }
   .text-red-600 {
     color: var(--color-red-600);
   }
@@ -666,9 +663,6 @@
   }
   .text-white {
     color: var(--color-white);
-  }
-  .text-yellow-700 {
-    color: var(--color-yellow-700);
   }
   .lowercase {
     text-transform: lowercase;
