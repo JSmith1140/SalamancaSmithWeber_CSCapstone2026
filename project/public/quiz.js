@@ -8,6 +8,29 @@ const nextButton = document.getElementById("nextQuestion");
 const quizMessage = document.getElementById("quizMessage");
 const quizTypeButtons = document.querySelectorAll("[data-quiz-type]");
 
+// Display welcome message for the logged-in user
+async function loadWelcomeMessage() {
+  const welcomeUser = document.getElementById("welcomeUser");
+
+  if (!welcomeUser) return;
+
+  try {
+    const response = await fetch("/api/me");
+
+    if (!response.ok) {
+      throw new Error("Failed to load user information");
+    }
+
+    const user = await response.json();
+
+    welcomeUser.textContent = `Welcome back, ${user.firstName}!`;
+  } catch (error) {
+    console.error("Error loading welcome message:", error);
+  }
+}
+
+loadWelcomeMessage();
+
 let questions = [];
 let currentQuestionIndex = 0;
 let selectedAnswers = [];
@@ -257,15 +280,45 @@ function showResults() {
     });
   }
 
+  const buttonRow = document.createElement("div");
+  buttonRow.className = "mt-6 flex flex-wrap gap-3 print:hidden";
+
+  buttonRow.style.display = "flex";
+  buttonRow.style.flexWrap = "wrap";
+  buttonRow.style.gap = "12px";
+  buttonRow.style.marginTop = "24px";
+
   const retake = document.createElement("button");
   retake.type = "button";
   retake.className =
-    "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
-  retake.textContent = "Take another quiz";
+    "rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
+  retake.textContent = "Take Another Quiz";
   retake.addEventListener("click", () => {
     quizArea.hidden = true;
     questionContainer.replaceChildren();
     quizMessage.textContent = "";
   });
-  questionContainer.appendChild(retake);
+
+  const pdfBtn = document.createElement("button");
+  pdfBtn.type = "button";
+  pdfBtn.className =
+    "rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
+  pdfBtn.textContent = "Save as PDF";
+  pdfBtn.addEventListener("click", saveResultsAsPdf);
+
+  buttonRow.append(retake, pdfBtn);
+  questionContainer.appendChild(buttonRow);
+}
+
+// Save the quiz results as a PDF using the browser's print functionality
+function saveResultsAsPdf() {
+  const originalTitle = document.title;
+  const date = new Date().toISOString().slice(0, 10);
+
+  // The browser uses the page title as the default PDF filename
+  document.title = `PLATE Quiz Results ${date}`;
+
+  window.print();
+
+  document.title = originalTitle;
 }

@@ -92,6 +92,7 @@ async function loginUser(email, password) {
     const data = await response.json();
 
     if (response.ok) {
+      localStorage.setItem("firstName", data.firstName);
       window.location.replace("home.html"); // if login is successful move the user to the home page
     } else {
       const errorMessage = document.getElementById("errorMessage");

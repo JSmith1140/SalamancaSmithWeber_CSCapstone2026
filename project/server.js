@@ -1,15 +1,50 @@
-require("dotenv").config();
+const path = require("path");
+
+const dotenvResult = require("dotenv").config({
+  path: path.join(__dirname, ".env"),
+});
+
 const express = require("express");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
-const path = require("path");
-
+const session = require("express-session");
 const app = express();
 const port = process.env.PORT || 3000;
 
 const SALT_ROUNDS = 10;
 
 app.use(express.json());
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 8,
+      secure: process.env.NODE_ENV === "production",
+    },
+  }),
+);
+
+function requireAuth(req, res, next) {
+  if (!req.session.userId) {
+    return res.status(401).json({ message: "Please log in." });
+  }
+  next();
+}
+
+// Send logged-out visitors away from private pages
+const protectedPages = ["/home.html", "/quiz.html"];
+app.use((req, res, next) => {
+  if (protectedPages.includes(req.path) && !req.session.userId) {
+    return res.redirect("/login.html");
+  }
+  next();
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 // MySQL connection pool
@@ -98,7 +133,7 @@ app.post("/login", async (req, res) => {
     }
 
     const [rows] = await pool.query(
-      "SELECT email, passwordHash FROM Users WHERE email = ?",
+      "SELECT userId, firstName, lastName, email, passwordHash FROM Users WHERE email = ?",
       [email],
     );
 
@@ -117,8 +152,26 @@ app.post("/login", async (req, res) => {
       });
     }
 
-    return res.status(200).json({
-      message: "Login successful",
+    req.session.regenerate((err) => {
+      if (err) {
+        console.error("Session error:", err);
+        return res
+          .status(500)
+          .json({ message: "Something went wrong. Please try again." });
+      }
+
+      req.session.userId = user.userId;
+      req.session.firstName = user.firstName;
+
+      req.session.save((saveErr) => {
+        if (saveErr) {
+          console.error("Session save error:", saveErr);
+          return res
+            .status(500)
+            .json({ message: "Something went wrong. Please try again." });
+        }
+        return res.status(200).json({ message: "Login successful" });
+      });
     });
   } catch (err) {
     console.error("Error logging user:", err);
@@ -126,6 +179,33 @@ app.post("/login", async (req, res) => {
       message: "Something went wrong. Please try again.",
     });
   }
+});
+
+// ---- CURRENT USER ----
+app.get("/api/me", requireAuth, async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT userId, firstName FROM Users WHERE userId = ?",
+      [req.session.userId],
+    );
+
+    if (rows.length === 0) {
+      return res.status(401).json({ message: "Please log in." });
+    }
+
+    res.json({ userId: rows[0].userId, firstName: rows[0].firstName });
+  } catch (err) {
+    console.error("Error loading current user:", err);
+    res.status(500).json({ message: "Something went wrong." });
+  }
+});
+
+// ---- LOGOUT ----
+app.post("/api/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie("connect.sid");
+    res.json({ message: "Logged out" });
+  });
 });
 
 // ---- RANDOM QUIZ ----
