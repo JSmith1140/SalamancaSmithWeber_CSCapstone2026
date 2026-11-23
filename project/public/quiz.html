@@ -11,7 +11,7 @@
 
   <body>
     <div class="home-page">
-      <div class="page-card">
+      <div class="page-card quiz-page-card">
         <!-- Navigation bar -->
         <nav class="border-b border-gray-200 bg-white shadow-sm">
           <div
@@ -63,7 +63,8 @@
             </h1>
 
             <p class="mt-3 text-base leading-7 text-gray-600">
-              Choose a quiz type, then test your knowledge with 20 questions.
+              Choose a quiz type then test your knowledge with 20 questions. Or, take the full-length 150-question practice exam. Click "Start Quiz" to begin.
+              
             </p>
 
             <!-- Quiz type selection -->
@@ -96,8 +97,8 @@
               </div>
 
               <!-- Domain quiz heading -->
-              <div class="mb-5 mt-10">
-                <h2 class="text-xl font-semibold text-gray-900">
+              <div class="mb-5 mt-10 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">
                   Practice by Topic
                 </h2>
                 <p class="mt-1 text-sm text-gray-600">
@@ -162,28 +163,112 @@
                 </button>
               </div>
 
+
+
+<section class="mx-auto mt-12 max-w-5xl px-4">
+  <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">
+    Explore the Domains
+  </h2>
+
+  <p class="text-gray-600 text-center mb-8">
+    Learn more about the topics covered in each domain.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+    <!-- Domain 1 -->
+    <div class="rounded-xl bg-purple-50 p-6 border border-purple-100">
+      <div class="flex items-center gap-3 mb-3">
+        <img src="images/book.png" alt="book" />
+        <h3 class="font-semibold text-lg text-gray-800">
+          Fundamentals of Dietetics Practice
+        </h3>
+      </div>
+      <p class="text-sm text-gray-600 leading-6">
+       Review key concepts in dietetics practice, including management and leadership, marketing and public relations,
+       research applications, and professional practice.
+
+      </p>
+    </div>
+
+    <!-- Domain 2 -->
+    <div class="rounded-xl bg-green-50 p-6 border border-green-100">
+      <div class="flex items-center gap-3 mb-3">
+        <img src="images/hand-with-heart.png" alt="hand-with-heart" />
+        <h3 class="font-semibold text-lg text-gray-800">
+          Community and Public Health Nutrition
+        </h3>
+      </div>
+      <p class="text-sm text-gray-600 leading-6">
+         Explore community nutrition guidelines and policies, needs
+                    assessments, and nutrition programs and services designed to
+                    support individuals and groups.
+
+      </p>
+    </div>
+
+    <!-- Domain 3 -->
+    <div class="rounded-xl bg-blue-50 p-6 border border-blue-100">
+      <div class="flex items-center gap-3 mb-3">
+       <img src="images/check-up.png" alt="check-up" />
+        <h3 class="font-semibold text-lg text-gray-800">
+        Human Nutrion and Medical Nutrition Therapy
+        </h3>
+      </div>
+      <p class="text-sm text-gray-600 leading-6">
+      Practice concepts in human nutrition and physiology,
+                    nutrition screening and assessment, diagnosis, planning and
+                    intervention, and monitoring and evaluation.
+
+      </p>
+    </div>
+
+    <!-- Domain 4 -->
+    <div class="rounded-xl bg-yellow-50 p-6 border border-yellow-100">
+      <div class="flex items-center gap-3 mb-3">
+        <img src="images/fork.png" alt="fork" />
+        <h3 class="font-semibold text-lg text-gray-800">
+          Food Science and Food Systems
+        </h3>
+      </div>
+      <p class="text-sm text-gray-600 leading-6">
+        Review food science fundamentals, menu development, and the
+                    flow of food through procurement, production, distribution,
+                    and service.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+
               <!-- Random quiz heading -->
-              <div class="mb-5 mt-10">
-                <h2 class="text-xl font-semibold text-gray-900">Random Quiz</h2>
+              < <div class="mb-5 mt-10 text-center">
+                <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">
+                  Random Quiz
                 <p class="mt-1 text-sm text-gray-600">
                   Test your knowledge across all four domains.
                 </p>
               </div>
 
-              <!-- Random quiz card -->
-              <button
-                type="button"
-                data-quiz-type="random"
-                aria-pressed="false"
-                class="flex w-full flex-col items-center justify-center gap-2 rounded-2xl bg-[#7ED957] p-7 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
-              >
-                <span class="text-lg font-semibold"> Random Quiz </span>
-                <span class="text-sm text-gray-700">
-                  Challenge yourself with 20 randomly selected questions
-                  covering all four domains.
-                </span>
-              </button>
-            </div>
+         <!-- Random quiz card -->
+<div class="mx-auto flex w-full max-w-6xl justify-center">
+
+  <button
+    type="button"
+    data-quiz-type="random"
+    aria-pressed="false"
+    class="flex w-200 lg:w-200 aspect-square flex-col items-center justify-center gap-3 rounded-2xl bg-[#7ED957] p-6 text-center text-gray-900 transition hover:bg-[#6BC747] focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-900 focus-visible:ring-offset-2 aria-pressed:ring-4 aria-pressed:ring-gray-900 aria-pressed:ring-offset-2"
+  >
+    <img src="images/squares.png" alt="Squares" />
+
+    <span class="text-lg font-semibold">
+      All Domains
+    </span>
+  </button>
+
+</div>
 
             <button
               id="startQuiz"
