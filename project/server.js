@@ -279,6 +279,7 @@ app.get("/resources", async (req, res) => {
       "video",
       "animation",
       "guide",
+      "podcast",
       "other",
     ];
 
@@ -384,6 +385,25 @@ app.get("/api/domainQuiz", async (req, res) => {
     return res.json(questions);
   } catch (err) {
     console.error("Error fetching domain quiz questions:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- EXAM ----
+app.get("/api/exam", async (req, res) => {
+  try {
+    const [questions] = await pool.query(`
+      SELECT questionId, questionText, possibleAnswers, domainId, questionAnswer, explanation
+      FROM questions
+      ORDER BY RAND()
+      LIMIT 150
+    `);
+
+    return res.json(questions);
+  } catch (err) {
+    console.error("Error fetching exam questions:", err);
     return res.status(500).json({
       message: "Something went wrong. Please try again.",
     });

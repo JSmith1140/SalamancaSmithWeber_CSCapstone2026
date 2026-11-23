@@ -46,11 +46,12 @@ CREATE TABLE IF NOT EXISTS ResourceLibrary (
     resourceId INT AUTO_INCREMENT NOT NULL,
     title VARCHAR(200) NOT NULL,
     resourceDescription VARCHAR(500) NOT NULL,
-    mediaType ENUM('video', 'worksheet', 'animation', 'guide', 'other') NOT NULL,
+    mediaType ENUM('video', 'worksheet', 'animation', 'guide', 'podcast', 'other') NOT NULL,
     contentUrl VARCHAR(500) NOT NULL, -- Relative path (e.g. /assets/pdfs/doc.pdf) or video URL
     PRIMARY KEY (resourceId)
 );
 
+-- Resource Domains
 CREATE TABLE IF NOT EXISTS ResourceDomains (
     resourceId INT NOT NULL,
     domainId INT NOT NULL,
