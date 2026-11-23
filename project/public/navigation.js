@@ -1,3 +1,4 @@
+//handles nav sidebar toggle
 const sidebar = document.getElementById("sidebar");
 const menuToggle = document.getElementById("menuToggle");
 
