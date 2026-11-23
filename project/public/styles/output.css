@@ -853,6 +853,23 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   padding: 32px;
 }
+.home-page-fit {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 30px;
+  background-color: #f3f4f6;
+}
+.page-card-fit {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: white;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 32px;
+}
 .sidebar {
   display: flex;
   flex-direction: column;
