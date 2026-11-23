@@ -51,6 +51,7 @@ CREATE TABLE IF NOT EXISTS ResourceLibrary (
     PRIMARY KEY (resourceId)
 );
 
+-- Resource Domains
 CREATE TABLE IF NOT EXISTS ResourceDomains (
     resourceId INT NOT NULL,
     domainId INT NOT NULL,
