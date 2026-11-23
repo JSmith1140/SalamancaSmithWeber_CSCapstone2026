@@ -1691,6 +1691,23 @@ body {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   padding: 32px;
 }
+.home-page-fit {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 30px;
+  background-color: #f3f4f6;
+}
+.page-card-fit {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: white;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 32px;
+}
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -2159,7 +2176,10 @@ body {
   background-color: #dadada;
   color: #000000;
   padding: 1.25rem 1.5rem;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.9rem;
 }
 .footer-container {
@@ -2189,7 +2209,8 @@ body {
   display: inline-block;
   white-space: nowrap;
 }
-.footer-nav a:hover, .footer-nav a:focus-visible {
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
   text-decoration: underline;
 }
 @media (max-width: 800px) {
