@@ -37,7 +37,7 @@ function requireAuth(req, res, next) {
 }
 
 // Send logged-out visitors away from private pages
-const protectedPages = ["/home.html", "/quiz.html"];
+const protectedPages = ["/home.html", "/quiz-selection.html"];
 app.use((req, res, next) => {
   if (protectedPages.includes(req.path) && !req.session.userId) {
     return res.redirect("/login.html");
