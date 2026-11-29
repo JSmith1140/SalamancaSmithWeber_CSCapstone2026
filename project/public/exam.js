@@ -222,11 +222,31 @@ function showResults() {
 
   let score = 0;
   const missed = [];
+  let domain1Score = 0;
+  let domain1Total = 0;
+  let domain2Score = 0;
+  let domain2Total = 0;
+  let domain3Score = 0;
+  let domain3Total = 0;
+  let domain4Score = 0;
+  let domain4Total = 0;
 
   questions.forEach((question, i) => {
     const chosen = selectedAnswers[i];
-    if (normalize(chosen) === normalize(question.questionAnswer)) {
+    const isCorrect = normalize(chosen) === normalize(question.questionAnswer);
+    const domainId = Number(question.domainId);
+
+    if (domainId === 1) domain1Total++;
+    else if (domainId === 2) domain2Total++;
+    else if (domainId === 3) domain3Total++;
+    else if (domainId === 4) domain4Total++;
+
+    if (isCorrect) {
       score++;
+      if (domainId === 1) domain1Score++;
+      else if (domainId === 2) domain2Score++;
+      else if (domainId === 3) domain3Score++;
+      else if (domainId === 4) domain4Score++;
     } else {
       missed.push({ question, chosen });
     }
@@ -237,11 +257,102 @@ function showResults() {
   questionContainer.replaceChildren();
 
   const percent = Math.round((score / questions.length) * 100);
+  const domain1Percent =
+    domain1Total > 0 ? Math.round((domain1Score / domain1Total) * 100) : 0;
+  const domain2Percent =
+    domain2Total > 0 ? Math.round((domain2Score / domain2Total) * 100) : 0;
+  const domain3Percent =
+    domain3Total > 0 ? Math.round((domain3Score / domain3Total) * 100) : 0;
+  const domain4Percent =
+    domain4Total > 0 ? Math.round((domain4Score / domain4Total) * 100) : 0;
 
   const scoreHeading = document.createElement("h3");
   scoreHeading.className = "text-2xl font-bold text-gray-900";
   scoreHeading.textContent = `You scored ${score} out of ${questions.length} (${percent}%)`;
   questionContainer.appendChild(scoreHeading);
+
+  const domainScoreHeading = document.createElement("h4");
+  domainScoreHeading.className = "mt-4 text-lg font-semibold text-gray-900";
+  domainScoreHeading.textContent = `Score by Domain:`;
+  questionContainer.appendChild(domainScoreHeading);
+
+  const domains = [
+    {
+      label: "Domain 1",
+      score: domain1Score,
+      total: domain1Total,
+      pct: domain1Percent,
+    },
+    {
+      label: "Domain 2",
+      score: domain2Score,
+      total: domain2Total,
+      pct: domain2Percent,
+    },
+    {
+      label: "Domain 3",
+      score: domain3Score,
+      total: domain3Total,
+      pct: domain3Percent,
+    },
+    {
+      label: "Domain 4",
+      score: domain4Score,
+      total: domain4Total,
+      pct: domain4Percent,
+    },
+  ];
+
+  domains.forEach(({ label, score, total, pct }) => {
+    const wrapper = document.createElement("div");
+    wrapper.style.marginTop = "12px";
+
+    // Header row matching the bar's maxWidth
+    const headerRow = document.createElement("div");
+    headerRow.style.display = "flex";
+    headerRow.style.justifyContent = "space-between";
+    headerRow.style.alignItems = "baseline";
+    headerRow.style.width = "100%";
+    headerRow.style.maxWidth = "2000px";
+    headerRow.style.marginBottom = "6px";
+
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "text-lg font-semibold text-gray-800";
+    titleSpan.textContent = `${label}: ${score} out of ${total}`;
+
+    const pctSpan = document.createElement("span");
+    pctSpan.className = "text-lg font-semibold text-gray-800";
+    pctSpan.textContent = `${pct}%`;
+
+    headerRow.append(titleSpan, pctSpan);
+
+    // Gray background track
+    const barTrack = document.createElement("div");
+    barTrack.style.width = "100%";
+    barTrack.style.maxWidth = "2000px";
+    barTrack.style.height = "12px";
+    barTrack.style.backgroundColor = "#e5e7eb";
+    barTrack.style.borderRadius = "9999px";
+    barTrack.style.overflow = "hidden";
+
+    // Colored fill bar
+    const barFill = document.createElement("div");
+    barFill.style.height = "100%";
+    barFill.style.width = `${pct}%`;
+    if (pct < 50) {
+      barFill.style.backgroundColor = "#e11d48";
+    } else if (pct < 80) {
+      barFill.style.backgroundColor = "#eab308";
+    } else {
+      barFill.style.backgroundColor = "#15803d";
+    }
+    barFill.style.borderRadius = "9999px";
+    barFill.style.transition = "width 0.5s ease";
+
+    barTrack.appendChild(barFill);
+    wrapper.append(headerRow, barTrack);
+    questionContainer.appendChild(wrapper);
+  });
 
   if (missed.length === 0) {
     const perfect = document.createElement("p");
