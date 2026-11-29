@@ -1,12 +1,8 @@
-console.log("quiz.js loaded");
-
-const startButton = document.getElementById("startQuiz");
 const quizArea = document.getElementById("quizArea");
 const questionProgress = document.getElementById("questionProgress");
 const questionContainer = document.getElementById("questionContainer");
 const nextButton = document.getElementById("nextQuestion");
 const quizMessage = document.getElementById("quizMessage");
-const quizTypeButtons = document.querySelectorAll("[data-quiz-type]");
 
 // Display welcome message for the logged-in user
 async function loadWelcomeMessage() {
@@ -34,23 +30,6 @@ loadWelcomeMessage();
 let questions = [];
 let currentQuestionIndex = 0;
 let selectedAnswers = [];
-let selectedQuizType = null;
-
-// Quiz type selection
-quizTypeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    selectedQuizType = button.dataset.quizType;
-
-    quizTypeButtons.forEach((quizButton) => {
-      quizButton.setAttribute("aria-pressed", "false");
-    });
-    button.setAttribute("aria-pressed", "true");
-
-    quizMessage.textContent = "";
-  });
-});
-
-startButton.addEventListener("click", startQuiz);
 
 nextButton.addEventListener("click", () => {
   // Require an answer to move forward
@@ -69,18 +48,16 @@ nextButton.addEventListener("click", () => {
   }
 });
 
-// Generate a random quiz by fetching 20 questions from the question base
+// Fetch 20 questions for the quiz type given in the URL (?type=...)
 async function startQuiz() {
-  const quizType = selectedQuizType;
+  const quizType = new URLSearchParams(window.location.search).get("type");
 
   if (!quizType) {
-    quizMessage.textContent = "Please select a quiz type first.";
+    quizMessage.textContent =
+      "No quiz type selected. Close this tab and choose a quiz first.";
     return;
   }
 
-  quizArea.hidden = true;
-
-  startButton.disabled = true;
   quizMessage.textContent = "Loading questions...";
 
   try {
@@ -89,8 +66,6 @@ async function startQuiz() {
         ? "/api/randomQuiz"
         : `/api/domainQuiz?domain=${encodeURIComponent(quizType)}`;
 
-    console.log("Selected quiz type:", quizType);
-    console.log("Fetching URL:", url);
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -98,9 +73,6 @@ async function startQuiz() {
     }
 
     questions = await response.json();
-
-    //log test
-    console.log(questions[0]);
 
     if (questions.length === 0) {
       quizMessage.textContent = "No questions are available.";
@@ -117,15 +89,12 @@ async function startQuiz() {
     selectedAnswers = new Array(questions.length).fill(null);
     currentQuestionIndex = 0;
 
-    quizArea.hidden = false;
     quizMessage.textContent = "";
     displayQuestion();
   } catch (error) {
     console.error("Error loading quiz:", error);
     quizMessage.textContent =
       "Unable to load questions. Check the browser console.";
-  } finally {
-    startButton.disabled = false;
   }
 }
 
@@ -141,7 +110,7 @@ function displayQuestion() {
   questionHeading.textContent = question.questionText;
   questionContainer.appendChild(questionHeading);
 
-  question.possibleAnswers.forEach((answer, index) => {
+  question.possibleAnswers.forEach((answer) => {
     const label = document.createElement("label");
     label.className =
       "flex w-full items-center justify-start gap-1 rounded-lg p-3 text-left hover:bg-gray-50 cursor-pointer";
@@ -178,7 +147,6 @@ function normalize(value) {
     .toLowerCase();
 }
 
-// Helper Method
 // Build a review card for a missed question
 function buildReviewCard(question, chosen, number) {
   const card = document.createElement("div");
@@ -238,7 +206,7 @@ function buildReviewCard(question, chosen, number) {
   return card;
 }
 
-//Show quiz results and review of missed questions
+// Show quiz results and review of missed questions
 function showResults() {
   let score = 0;
   const missed = [];
@@ -288,15 +256,17 @@ function showResults() {
   buttonRow.style.gap = "12px";
   buttonRow.style.marginTop = "24px";
 
-  const retake = document.createElement("button");
-  retake.type = "button";
-  retake.className =
+  // Closes this tab (falls back to the quiz page if the browser won't close it)
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className =
     "rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
-  retake.textContent = "Take Another Quiz";
-  retake.addEventListener("click", () => {
-    quizArea.hidden = true;
-    questionContainer.replaceChildren();
-    quizMessage.textContent = "";
+  closeBtn.textContent = "Take Another Quiz";
+  closeBtn.addEventListener("click", () => {
+    window.close();
+    setTimeout(() => {
+      window.location.href = "quiz-selection.html";
+    }, 200);
   });
 
   const pdfBtn = document.createElement("button");
@@ -306,7 +276,7 @@ function showResults() {
   pdfBtn.textContent = "Save as PDF";
   pdfBtn.addEventListener("click", saveResultsAsPdf);
 
-  buttonRow.append(retake, pdfBtn);
+  buttonRow.append(closeBtn, pdfBtn);
   questionContainer.appendChild(buttonRow);
 }
 
@@ -322,3 +292,5 @@ function saveResultsAsPdf() {
 
   document.title = originalTitle;
 }
+
+startQuiz();
