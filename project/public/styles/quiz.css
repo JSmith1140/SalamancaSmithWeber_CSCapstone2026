@@ -1,0 +1,80 @@
+/* Domain overview section */
+.domain-overview {
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* Domain grid */
+.domain-overview .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Individual domain cards */
+.domain-overview .grid > div {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+/* Domain 1 - Purple */
+.domain-overview .bg-purple-50 {
+  background-color: #faf5ff;
+  border-color: #f3e8ff;
+}
+
+/* Domain 2 - Green */
+.domain-overview .bg-green-50 {
+  background-color: #f0fdf4;
+  border-color: #dcfce7;
+}
+
+/* Domain 3 - Blue */
+.domain-overview .bg-blue-50 {
+  background-color: #eff6ff;
+  border-color: #dbeafe;
+}
+
+/* Domain 4 - Yellow */
+.domain-overview .bg-yellow-50 {
+  background-color: #fefce8;
+  border-color: #fef9c3;
+}
+
+/* Domain card header */
+.domain-overview .grid > div > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Domain icons */
+.domain-overview img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Domain headings */
+.domain-overview h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Domain descriptions */
+.domain-overview p {
+  font-size: 14px;
+  line-height: 24px;
+  color: #4b5563;
+}
+
+/* Responsive layout */
+@media (max-width: 767px) {
+  .domain-overview .grid {
+    grid-template-columns: 1fr;
+  }
+}
