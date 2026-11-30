@@ -11,7 +11,7 @@ let currentQuestionIndex = 0;
 let selectedAnswers = [];
 
 // 3-hour countdown timer
-let timeLeft = 3;
+let timeLeft = 3 * 60 * 60;
 
 const timeRemaining = document.getElementById("timeRemaining");
 const timerDisplay = document.getElementById("timer");
