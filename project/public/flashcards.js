@@ -70,6 +70,7 @@ if (flashcardsInner) {
   const flipFlashcard = document.getElementById("flipFlashcard");
   const nextFlashcard = document.getElementById("nextFlashcard");
   const lastFlashcard = document.getElementById("lastFlashcard");
+  const flashcardsArea = document.getElementById("flashcardsArea");
 
   let flashcards = [];
   let currentFlashcardIndex = 0;
@@ -141,12 +142,22 @@ if (flashcardsInner) {
     flipFlashcard.textContent = isFlipped ? "Show Front" : "Show Back";
   }
 
+  function animateCard(direction) {
+    if (!flashcardsArea) return;
+    flashcardsArea.classList.remove("fadeInRight", "fadeInLeft");
+    void flashcardsArea.offsetWidth; // force browser reflow
+    flashcardsArea.classList.add(
+      direction === "left" ? "fadeInLeft" : "fadeInRight",
+    );
+  }
+
   lastFlashcard.addEventListener("click", () => {
     flashcardsMessage.textContent = "";
 
     if (currentFlashcardIndex > 0) {
       currentFlashcardIndex--;
       displayFlashcards();
+      animateCard("left");
     }
   });
 
@@ -156,6 +167,7 @@ if (flashcardsInner) {
     if (currentFlashcardIndex < flashcards.length - 1) {
       currentFlashcardIndex++;
       displayFlashcards();
+      animateCard("right");
     }
   });
 
