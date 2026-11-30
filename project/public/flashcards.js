@@ -145,7 +145,7 @@ if (flashcardsInner) {
   function animateCard(direction) {
     if (!flashcardsArea) return;
     flashcardsArea.classList.remove("fadeInRight", "fadeInLeft");
-    void flashcardsArea.offsetWidth; // force browser reflow
+    void flashcardsArea.offsetWidth;
     flashcardsArea.classList.add(
       direction === "left" ? "fadeInLeft" : "fadeInRight",
     );

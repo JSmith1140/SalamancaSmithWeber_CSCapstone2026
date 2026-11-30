@@ -605,7 +605,7 @@
     }
   }
   .fadeInRight {
-    animation: fadeInRight 1s ease-out forwards;
+    animation: fadeInRight 0.5s ease-out forwards;
   }
   @keyframes fadeInLeft {
     from {
@@ -619,7 +619,7 @@
   }
 
   .fadeInLeft {
-    animation: fadeInLeft 1s ease-out forwards;
+    animation: fadeInLeft 0.5s ease-out forwards;
   }
   .text-center {
     text-align: center;
