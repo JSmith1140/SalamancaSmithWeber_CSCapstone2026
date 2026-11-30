@@ -11,7 +11,7 @@ let currentQuestionIndex = 0;
 let selectedAnswers = [];
 
 // 3-hour countdown timer
-let timeLeft = 3 * 60 * 60;
+let timeLeft = 3;
 
 const timeRemaining = document.getElementById("timeRemaining");
 const timerDisplay = document.getElementById("timer");
@@ -271,10 +271,16 @@ function showResults() {
   scoreHeading.textContent = `You scored ${score} out of ${questions.length} (${percent}%)`;
   questionContainer.appendChild(scoreHeading);
 
+  const domainCard = document.createElement("div");
+  domainCard.className =
+    "mt-6 space-y-4 rounded-xl border-2 border-gray-300 bg-white p-6 shadow-sm";
+
   const domainScoreHeading = document.createElement("h4");
-  domainScoreHeading.className = "mt-4 text-lg font-semibold text-gray-900";
-  domainScoreHeading.textContent = `Score by Domain:`;
-  questionContainer.appendChild(domainScoreHeading);
+  domainScoreHeading.className =
+    "mb-4 border-b border-gray-200 pb-3 text-xl font-bold text-gray-900";
+  domainScoreHeading.textContent = "Score by Domain:";
+
+  domainCard.appendChild(domainScoreHeading);
 
   const domains = [
     {
@@ -351,8 +357,9 @@ function showResults() {
 
     barTrack.appendChild(barFill);
     wrapper.append(headerRow, barTrack);
-    questionContainer.appendChild(wrapper);
+    domainCard.appendChild(wrapper);
   });
+  questionContainer.appendChild(domainCard);
 
   if (missed.length === 0) {
     const perfect = document.createElement("p");
