@@ -1,3 +1,4 @@
+// flashcards-home.html javascript
 const startFlashcardsButton = document.getElementById("startFlashcardsButton");
 
 if (startFlashcardsButton) {
@@ -58,6 +59,7 @@ if (startFlashcardsButton) {
   });
 }
 
+// flashcards.html javascript
 const flashcardsInner = document.getElementById("flashcardsInner");
 
 if (flashcardsInner) {
@@ -110,6 +112,7 @@ if (flashcardsInner) {
     }
   }
 
+  // display the flashcards on the screen
   function displayFlashcards() {
     const flashcard = flashcards[currentFlashcardIndex];
 
@@ -129,6 +132,7 @@ if (flashcardsInner) {
     flashcardsInner.style.transition = "";
   }
 
+  // flips flashcard from front to back
   function flipFlashcards() {
     if (flashcards.length === 0) return;
 
@@ -152,6 +156,22 @@ if (flashcardsInner) {
     if (currentFlashcardIndex < flashcards.length - 1) {
       currentFlashcardIndex++;
       displayFlashcards();
+    }
+  });
+
+  // keydown listener
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      lastFlashcard.click();
+    }
+
+    if (event.key === "ArrowRight") {
+      nextFlashcard.click();
+    }
+
+    if (event.code === "Space" && event.target.tagName !== "BUTTON") {
+      event.preventDefault();
+      flipFlashcards();
     }
   });
 
