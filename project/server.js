@@ -409,3 +409,79 @@ app.get("/api/exam", async (req, res) => {
     });
   }
 });
+
+// ---- FLASHCARDS ----
+app.get("/api/flashcards", async (req, res) => {
+  try {
+    const [flashcards] = await pool.query(`
+      SELECT flashcardId, flashcardFront, flashcardBack, domainId
+      FROM Flashcards`);
+
+    return res.json(flashcards);
+  } catch (err) {
+    console.error("Error fetching flashcards:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- RANDOM FLASHCARDS ----
+app.get("/api/randomFlashcards", async (req, res) => {
+  try {
+    const limit = Math.min(
+      Math.max(parseInt(req.query.limit, 10) || 10, 1),
+      100,
+    );
+    const [flashcards] = await pool.query(
+      `
+      SELECT flashcardId, flashcardFront, flashcardBack, domainId
+      FROM Flashcards
+      ORDER BY RAND()
+      LIMIT ?`,
+      [limit],
+    );
+
+    return res.json(flashcards);
+  } catch (err) {
+    console.error("Error fetching random flashcards:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- DOMAIN FLASHCARDS ----
+app.get("/api/domainFlashcards", async (req, res) => {
+  try {
+    const domainId = Number(req.query.domain);
+
+    const limit = Math.min(
+      Math.max(parseInt(req.query.limit, 10) || 10, 1),
+      100,
+    );
+
+    // Validate the selected domain
+    if (!Number.isSafeInteger(domainId) || domainId < 1) {
+      return res.status(400).json({
+        message: "Invalid domain selected.",
+      });
+    }
+
+    const [flashcards] = await pool.query(
+      `SELECT flashcardId, flashcardFront, flashcardBack, domainId
+       FROM Flashcards
+       WHERE domainId = ?
+       ORDER BY RAND()
+       LIMIT ?`,
+      [domainId, limit],
+    );
+
+    return res.json(flashcards);
+  } catch (err) {
+    console.error("Error fetching domain flashcards:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
