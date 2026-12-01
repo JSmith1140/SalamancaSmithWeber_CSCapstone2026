@@ -51,7 +51,6 @@ CREATE TABLE IF NOT EXISTS ResourceLibrary (
     PRIMARY KEY (resourceId)
 );
 
--- Resource Domains
 CREATE TABLE IF NOT EXISTS ResourceDomains (
     resourceId INT NOT NULL,
     domainId INT NOT NULL,
@@ -60,4 +59,13 @@ CREATE TABLE IF NOT EXISTS ResourceDomains (
         ON UPDATE CASCADE ON DELETE CASCADE,
     FOREIGN KEY (domainId) REFERENCES Domains(domainId) 
         ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Flashcards (
+	flashcardId INT AUTO_INCREMENT NOT NULL,
+    flashcardFront VARCHAR (500) NOT NULL,
+    flashcardBack VARCHAR (500) NOT NULL,
+    domainId int not null,
+    PRIMARY KEY (flashcardId),
+    FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete cascade
 );

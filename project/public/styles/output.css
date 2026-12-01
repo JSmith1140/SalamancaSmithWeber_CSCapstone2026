@@ -12,6 +12,7 @@
       ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --color-green-100: oklch(96.2% 0.044 156.743);
+    --color-green-300: oklch(87.1% 0.15 154.449);
     --color-green-500: oklch(72.3% 0.219 149.579);
     --color-green-600: oklch(62.7% 0.194 149.214);
     --color-green-700: oklch(52.7% 0.154 150.069);
@@ -355,6 +356,9 @@
   .hidden {
     display: none;
   }
+  .select-none {
+    user-select: none;
+  }
   .inline-block {
     display: inline-block;
   }
@@ -373,6 +377,12 @@
   .min-h-\[230px\] {
     min-height: 230px;
   }
+  .min-h-\[350px\] {
+    min-height: 350px;
+  }
+  .h-\[350px\] {
+    height: 350px;
+  }
   .w-4\! {
     width: calc(var(--spacing) * 4) !important;
   }
@@ -384,6 +394,10 @@
   }
   .max-w-6xl {
     max-width: var(--container-6xl);
+  }
+  .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
   }
   .flex-1 {
     flex: 1;
@@ -402,6 +416,9 @@
   }
   .flex-wrap {
     flex-wrap: wrap;
+  }
+  .relative {
+    position: relative;
   }
   .items-center {
     align-items: center;
@@ -568,6 +585,42 @@
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
+  .top-8 {
+    top: 2rem;
+  }
+  .left-1\/2 {
+    left: 50%;
+  }
+  .-translate-x-1\/2 {
+    transform: translateX(-50%);
+  }
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  .fadeInRight {
+    animation: fadeInRight 0.5s ease-out forwards;
+  }
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .fadeInLeft {
+    animation: fadeInLeft 0.5s ease-out forwards;
+  }
   .text-center {
     text-align: center;
   }
@@ -725,6 +778,9 @@
     }
     .hover\:bg-gray-100:hover {
       background-color: var(--color-gray-100);
+    }
+    .hover\:bg-green-300:hover {
+      background-color: var(--color-green-300);
     }
     .hover\:bg-green-600:hover {
       background-color: var(--color-green-600);
@@ -1156,6 +1212,17 @@
     color: #d32f2f;
     border: 1px solid #ffcaca;
     border-left: 4px solid #d32f2f;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 12px;
+  }
+  .success-message {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-left: 4px solid #059669;
     padding: 12px 16px;
     border-radius: 8px;
     font-size: 14px;
@@ -1651,7 +1718,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 70px);
+  min-height: 100vh;
   box-sizing: border-box;
   padding: 20px;
   background-color: #f3f4f6;
@@ -2241,6 +2308,48 @@ body {
     flex-wrap: wrap;
     justify-content: center;
   }
+}
+.perspective {
+  perspective: 1000px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-label {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.flip-front {
+  transform: rotateY(0deg);
+}
+
+.flip-back {
+  transform: rotateY(180deg);
 }
 @property --tw-rotate-x {
   syntax: "*";
