@@ -11,7 +11,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-    min-height: calc(100vh - 70px);
+  min-height: calc(100vh - 70px);
   box-sizing: border-box;
   padding: 20px;
   background-color: #f3f4f6;
@@ -37,7 +37,6 @@ body {
   box-sizing: border-box;
   font-size: 16px;
 }
-
 
 .imgcontainer {
   display: flex;
@@ -69,8 +68,8 @@ body {
   background-color: #f3f4f6;
 }
 
-.page-card{ 
-   width: 100%;
+.page-card {
+  width: 100%;
   min-height: calc(100vh - 40px);
   box-sizing: border-box;
   background-color: white;
@@ -79,7 +78,7 @@ body {
   padding: 32px;
 }
 
-.sidebar{
+.sidebar {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -88,9 +87,8 @@ body {
   padding: 15px 10px;
   box-sizing: border-box;
   background-color: #f3f4f6;
-  border-radius : 25px;
-  box-shadow: 0 4px 12px rgba(0, 0,
-  0, 0.12);
+  border-radius: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   transition: width 0.3s ease;
 }
@@ -99,8 +97,7 @@ body {
   width: 200px;
 }
 
-
-.menu-toggle{
+.menu-toggle {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -119,58 +116,59 @@ body {
   background-color: #e5e7eb;
 }
 
-.menu-toggle span{
+.menu-toggle span {
   width: 20px;
   height: 2px;
   border-radius: 3px;
   background-color: #1f2937;
-
 }
-.nav-links{
+.nav-links {
   display: flex;
   flex-direction: column;
   gap: 10px;
   margin-top: 20px;
 }
-.nav-links a{
+.nav-links a {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 40px;
   padding: 10px;
-box-sizing: border-box;
-border-radius: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
   color: #1f2937;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .nav-links a:hover,
-.nav-links a.active{
+.nav-links a.active {
   background-color: #6366f1;
   color: white;
-
 }
-.nav-label{
+.nav-label {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
-.sidebar.expanded .nav-label{
+.sidebar.expanded .nav-label {
   opacity: 1;
   visibility: visible;
 }
 
 .page-card {
-    display: flex;
-    gap: 25px;
+  display: flex;
+  gap: 25px;
 }
 
 .sidebar {
-    transition: width 0.3s ease;
+  transition: width 0.3s ease;
 }
 
-
-.main-content{
+.main-content {
   flex: 1;
   visibility: visible;
 }
@@ -528,13 +526,13 @@ body {
 }
 
 .login-page {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 70px);
-    box-sizing: border-box;
-    padding: 20px;
-    background-color: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #f3f4f6;
 }
 
 #loginForm {
@@ -596,7 +594,6 @@ body {
   opacity: 0.7;
 }
 
-
 .login-submit-btn {
   background-color: #04aa6d;
   color: white;
@@ -625,7 +622,10 @@ body {
   background-color: #dadada;
   color: #000000;
   padding: 1.25rem 1.5rem;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.9rem;
 }
 
@@ -659,7 +659,6 @@ body {
 .footer-nav a {
   display: inline-block;
   white-space: nowrap;
-
 }
 
 .footer-nav a:hover,
@@ -672,9 +671,8 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     text-align: center;
-
   }
-    .footer-nav {
+  .footer-nav {
     flex-wrap: wrap;
     justify-content: center;
   }

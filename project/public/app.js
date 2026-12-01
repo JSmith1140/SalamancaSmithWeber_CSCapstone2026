@@ -7,6 +7,7 @@ const passwordInput = document.getElementById("password");
 const togglePasswordBtn = document.getElementById("togglePasswordBtn");
 const eyeIcon = document.getElementById("eyeIcon");
 const errorMessage = document.getElementById("errorMessage");
+const successMessage = document.getElementById("successMessage");
 
 // Eye Icon toggle ON/OFF
 if (togglePasswordBtn && passwordInput && eyeIcon) {
@@ -23,6 +24,11 @@ if (togglePasswordBtn && passwordInput && eyeIcon) {
 if (registerForm) {
   registerForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    errorMessage.textContent = "";
+    errorMessage.hidden = true;
+    successMessage.textContent = "";
+    successMessage.hidden = true;
 
     const email = emailInput.value;
     const password = passwordInput.value;
@@ -51,9 +57,9 @@ async function registerUser(email, password, firstName, lastName) {
     const data = await response.json();
 
     if (response.ok) {
-      alert("Registration successful!");
+      successMessage.textContent = data.message;
+      successMessage.hidden = false;
     } else {
-      const errorMessage = document.getElementById("errorMessage");
       errorMessage.textContent = data.message;
       errorMessage.hidden = false;
     }
@@ -67,6 +73,9 @@ async function registerUser(email, password, firstName, lastName) {
 if (loginForm) {
   loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
+
+    errorMessage.textContent = "";
+    errorMessage.hidden = true;
 
     const email = emailInput.value;
     const password = passwordInput.value;
@@ -95,7 +104,6 @@ async function loginUser(email, password) {
       localStorage.setItem("firstName", data.firstName);
       window.location.replace("home.html"); // if login is successful move the user to the home page
     } else {
-      const errorMessage = document.getElementById("errorMessage");
       errorMessage.textContent = data.message;
       errorMessage.hidden = false;
     }
