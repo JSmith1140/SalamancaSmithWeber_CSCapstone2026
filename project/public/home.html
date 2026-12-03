@@ -3,60 +3,501 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
+
     <link rel="stylesheet" href="styles/output.css" />
 
-    <title>home</title>
-  </head> 
+    <title>PLATE - Home</title>
+  </head>
+
   <body>
-  
-    <div class = "home-page">
-      <div class = "page-card"> 
-      
-           <nav id ="sidebar" class= "sidebar">
-   
-          <button id="menuToggle" class="menu-toggle" 
-                type="button" aria-label="Toggle navigation"
-                aria-expanded="false">
-                <span></span>
-          <span></span>
-          <span></span></button>
+    <div class="home-page">
+      <div class="page-card">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
+          >
+            <a href="home.html" class="text-xl font-bold text-green-800"
+              >PLATE</a
+            >
 
-           <div class="nav-links">
-          <a href="home.html">
-            <span class="nav-icon">⌂</span>
-            <span class="nav-label">Home</span>
-          </a>
-          <a href="quiz-selection.html">
-          <span class = "nav-icon">?</span>
-          <span class = "nav-label">Quizzes</span>
-        </a>
-  
-          <span class = "nav-icon">?</span>
-          <span class = "nav-label">Quizzes</span>
-        </a>
-
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                aria-current="page"
+                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Study materials
+              </a>
+              <a
+                href="quiz-selection.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+             <a
+              href="flashcards.html"
+              class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+              Flashcards
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
         </nav>
-        <main class = "main-content">
-          <h1>Welcome to plate</h1>
-          <p>Content area </p>
+
+        <!-- Main content -->
+        <main class="w-full px-6 py-8">
+          <!-- Welcome banner -->
+          <section
+            aria-labelledby="welcomeHeading"
+            class="flex flex-wrap items-center justify-between gap-6 rounded-xl border border-green-100 p-6 shadow-sm sm:p-10"
+            style="
+              background: linear-gradient(135deg, #e8f8df 0%, #e0f2fe 100%);
+              margin-bottom: 24px;
+            "
+          >
+            <div class="max-w-xl">
+              <p
+                id="welcomeDate"
+                class="text-sm font-medium text-green-800"
+              ></p>
+              <h1
+                id="welcomeHeading"
+                class="mt-1 text-3xl font-bold tracking-tight text-gray-900"
+              >
+                Welcome back!
+              </h1>
+              <p
+                id="welcomeSubtitle"
+                class="mt-3 text-base leading-7 text-gray-700"
+              >
+                Ready to keep building your dietetics knowledge?
+              </p>
+              <a
+                href="quiz-session.html?type=random"
+                target="_blank"
+                class="mt-5 inline-block rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
+                style="text-decoration: none"
+              >
+                Start a quick quiz
+              </a>
+            </div>
+
+            <!-- Plate illustration -->
+            <svg
+              viewBox="0 0 200 200"
+              width="170"
+              height="170"
+              role="img"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- fork -->
+              <g fill="#9ca3af">
+                <rect x="12" y="52" width="3" height="34" rx="1.5" />
+                <rect x="18" y="52" width="3" height="34" rx="1.5" />
+                <rect x="24" y="52" width="3" height="34" rx="1.5" />
+                <rect x="11" y="84" width="17" height="8" rx="4" />
+                <rect x="17" y="90" width="5" height="62" rx="2.5" />
+              </g>
+              <!-- knife -->
+              <path d="M178 52 C194 68 194 100 178 112 Z" fill="#9ca3af" />
+              <rect
+                x="176"
+                y="110"
+                width="5"
+                height="42"
+                rx="2.5"
+                fill="#9ca3af"
+              />
+              <!-- plate -->
+              <circle
+                cx="100"
+                cy="102"
+                r="68"
+                fill="#ffffff"
+                stroke="#7ED957"
+                stroke-width="6"
+              />
+              <circle
+                cx="100"
+                cy="102"
+                r="50"
+                fill="#f0fbe9"
+                stroke="#cfeec0"
+                stroke-width="2"
+              />
+              <!-- food -->
+              <ellipse
+                cx="86"
+                cy="90"
+                rx="20"
+                ry="10"
+                fill="#4ade80"
+                transform="rotate(-30 86 90)"
+              />
+              <ellipse
+                cx="96"
+                cy="86"
+                rx="14"
+                ry="7"
+                fill="#22c55e"
+                transform="rotate(25 96 86)"
+              />
+              <circle cx="116" cy="96" r="12" fill="#f87171" />
+              <circle cx="96" cy="118" r="10" fill="#fdba74" />
+              <circle cx="120" cy="120" r="9" fill="#FFEA93" />
+              <circle cx="82" cy="112" r="7" fill="#F1D6FF" />
+            </svg>
+          </section>
+
+          <section
+            class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
+          >
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <!-- Exam date -->
+              <div class="rounded-xl border border-sky-100 bg-sky-50 p-6">
+                <h2 class="text-xl font-semibold text-gray-900">Exam Date</h2>
+                <p
+                  id="examCountdown"
+                  class="mt-3 text-2xl font-bold text-gray-900"
+                >
+                  No exam date set
+                </p>
+                <p id="examDateLabel" class="mt-1 text-sm text-gray-600">
+                  Pick your exam day to start a countdown.
+                </p>
+
+                <label
+                  for="examDate"
+                  class="mt-5 block text-sm font-medium text-gray-700"
+                >
+                  Choose your exam date
+                </label>
+                <input
+                  type="date"
+                  id="examDate"
+                  class="mt-1 rounded-lg border border-gray-300 bg-white p-2 text-sm"
+                />
+                <button
+                  id="clearExamDate"
+                  type="button"
+                  class="ml-2 rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-sky-100"
+                >
+                  Clear
+                </button>
+                <p
+                  id="examMessage"
+                  class="mt-2 text-sm font-medium text-gray-700"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <!-- Notes -->
+              <div class="rounded-xl border border-yellow-100 bg-yellow-50 p-6">
+                <h2 class="text-xl font-semibold text-gray-900">My Notes</h2>
+                <p class="mt-1 text-sm text-gray-600">
+                  Jot down reminders, topics to review, or study goals.
+                </p>
+                <label for="noteText" class="sr-only">Your notes</label>
+                <textarea
+                  id="noteText"
+                  rows="6"
+                  maxlength="2000"
+                  placeholder="Write a note..."
+                  class="mt-3 w-full rounded-lg border border-gray-300 bg-white p-3 text-sm"
+                ></textarea>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                  <button
+                    id="saveNote"
+                    type="button"
+                    class="rounded-lg bg-green-700 px-5 py-2 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
+                  >
+                    Save note
+                  </button>
+                  <span
+                    id="noteMessage"
+                    class="text-sm font-medium text-gray-700"
+                    role="status"
+                    aria-live="polite"
+                  ></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent activity -->
+            <h2 class="mt-10 text-xl font-semibold text-gray-900">
+              Recent Quizzes
+            </h2>
+            <p
+              id="recentMessage"
+              class="mt-3 text-sm text-gray-600"
+              role="status"
+              aria-live="polite"
+            >
+              Loading your recent quizzes...
+            </p>
+            <ul id="recentList" class="mt-4 space-y-3"></ul>
+          </section>
         </main>
-       
       </div>
     </div>
-    <script src="navigation.js"></script>
-<footer class="site-footer">
-  <div class="footer-container">
 
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms</a>
-    </nav>
-  </div>
-</footer>
+    <footer class="site-footer">
+      <div class="footer-container">
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
 
+    <script>
+      const QUIZ_NAMES = {
+        1: "Fundamentals of Dietetics Practice",
+        2: "Community and Public Health Nutrition",
+        3: "Human Nutrition and Medical Nutrition Therapy",
+        4: "Food Science and Food Systems",
+        random: "Random Quiz",
+      };
+
+      // Welcome message
+      async function loadWelcomeMessage() {
+        const heading = document.getElementById("welcomeHeading");
+        const dateLine = document.getElementById("welcomeDate");
+
+        const now = new Date();
+        dateLine.textContent = now.toLocaleDateString(undefined, {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        });
+
+        const hour = now.getHours();
+        const greeting =
+          hour < 12
+            ? "Good morning"
+            : hour < 18
+              ? "Good afternoon"
+              : "Good evening";
+        heading.textContent = `${greeting}!`;
+
+        try {
+          const response = await fetch("/api/me");
+          if (!response.ok) throw new Error("Failed to load user information");
+          const user = await response.json();
+          heading.textContent = `${greeting}, ${user.firstName}!`;
+        } catch (error) {
+          console.error("Error loading welcome message:", error);
+        }
+      }
+
+      // Recent quiz activity
+      async function loadRecentQuizzes() {
+        const message = document.getElementById("recentMessage");
+        const list = document.getElementById("recentList");
+
+        try {
+          const response = await fetch("/api/quizAttempts/recent");
+          if (!response.ok)
+            throw new Error(`Request failed: ${response.status}`);
+
+          const attempts = await response.json();
+
+          const subtitle = document.getElementById("welcomeSubtitle");
+          if (attempts.length === 0) {
+            subtitle.textContent =
+              "Ready to take your first quiz? Pick one below and your results will show up here.";
+          } else {
+            const last = attempts[0];
+            const lastPercent = Math.round(
+              (last.score / last.totalQuestions) * 100,
+            );
+            subtitle.textContent = `Your last quiz was ${QUIZ_NAMES[last.quizType] || "a quiz"} and you scored ${lastPercent}%. Keep the momentum going!`;
+          }
+
+          if (attempts.length === 0) {
+            message.textContent =
+              "No quizzes yet. Start one above and your results will show up here.";
+            return;
+          }
+
+          message.textContent = "";
+          list.replaceChildren();
+
+          attempts.forEach((attempt) => {
+            const percent = Math.round(
+              (attempt.score / attempt.totalQuestions) * 100,
+            );
+
+            let badgeStyle = "bg-rose-100 text-rose-900";
+            if (percent >= 70) badgeStyle = "bg-green-100 text-green-900";
+            else if (percent >= 50)
+              badgeStyle = "bg-yellow-100 text-yellow-900";
+
+            const item = document.createElement("li");
+            item.className =
+              "flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 p-4";
+
+            const info = document.createElement("div");
+
+            const title = document.createElement("p");
+            title.className = "font-medium text-gray-900";
+            title.textContent = QUIZ_NAMES[attempt.quizType] || "Quiz";
+
+            const date = document.createElement("p");
+            date.className = "text-sm text-gray-500";
+            date.textContent = new Date(attempt.completedAt).toLocaleDateString(
+              undefined,
+              { year: "numeric", month: "short", day: "numeric" },
+            );
+
+            info.append(title, date);
+
+            const score = document.createElement("span");
+            score.className = `ml-auto rounded-full px-3 py-1 text-sm font-semibold ${badgeStyle}`;
+            score.textContent = `${attempt.score}/${attempt.totalQuestions} (${percent}%)`;
+
+            const retake = document.createElement("a");
+            retake.href = `quiz-session.html?type=${encodeURIComponent(attempt.quizType)}`;
+            retake.target = "_blank";
+            retake.className =
+              "rounded-md px-3 py-2 text-sm font-semibold text-green-800 hover:bg-green-100";
+            retake.textContent = "Retake";
+
+            item.append(info, score, retake);
+            list.appendChild(item);
+          });
+        } catch (error) {
+          console.error("Error loading recent quizzes:", error);
+          message.textContent = "Unable to load recent quizzes right now.";
+        }
+      }
+
+      // ---- Exam date + notes ----
+      const examDateInput = document.getElementById("examDate");
+      const examCountdown = document.getElementById("examCountdown");
+      const examDateLabel = document.getElementById("examDateLabel");
+      const examMessage = document.getElementById("examMessage");
+      const clearExamDate = document.getElementById("clearExamDate");
+      const noteText = document.getElementById("noteText");
+      const saveNote = document.getElementById("saveNote");
+      const noteMessage = document.getElementById("noteMessage");
+
+      // Today's date as YYYY-MM-DD in local time (prevents picking past dates)
+      function todayString() {
+        const d = new Date();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${d.getFullYear()}-${month}-${day}`;
+      }
+      examDateInput.min = todayString();
+
+      function renderCountdown(dateString) {
+        if (!dateString) {
+          examCountdown.textContent = "No exam date set";
+          examDateLabel.textContent =
+            "Pick your exam day to start a countdown.";
+          return;
+        }
+
+        const [y, m, d] = dateString.split("-").map(Number);
+        const exam = new Date(y, m - 1, d);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const days = Math.round((exam - today) / 86400000);
+
+        examDateLabel.textContent = exam.toLocaleDateString(undefined, {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        if (days > 1)
+          examCountdown.textContent = `${days} days until your exam`;
+        else if (days === 1)
+          examCountdown.textContent = "Your exam is tomorrow!";
+        else if (days === 0) examCountdown.textContent = "Exam day. Good luck!";
+        else examCountdown.textContent = "Your exam date has passed";
+      }
+
+      async function saveDashboard(changes) {
+        const response = await fetch("/api/dashboard", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(changes),
+        });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      }
+
+      async function loadDashboard() {
+        try {
+          const response = await fetch("/api/dashboard");
+          if (!response.ok)
+            throw new Error(`Request failed: ${response.status}`);
+          const data = await response.json();
+
+          noteText.value = data.note || "";
+          examDateInput.value = data.examDate || "";
+          renderCountdown(data.examDate);
+        } catch (error) {
+          console.error("Error loading dashboard:", error);
+          examMessage.textContent =
+            "Unable to load your saved exam date and note.";
+        }
+      }
+
+      examDateInput.addEventListener("change", async () => {
+        const value = examDateInput.value || null;
+        examMessage.textContent = "Saving...";
+        try {
+          await saveDashboard({ examDate: value });
+          renderCountdown(value);
+          examMessage.textContent = "Saved";
+        } catch (error) {
+          console.error("Error saving exam date:", error);
+          examMessage.textContent = "Could not save. Please try again.";
+        }
+      });
+
+      clearExamDate.addEventListener("click", async () => {
+        examDateInput.value = "";
+        examDateInput.dispatchEvent(new Event("change"));
+      });
+
+      saveNote.addEventListener("click", async () => {
+        saveNote.disabled = true;
+        noteMessage.textContent = "Saving...";
+        try {
+          await saveDashboard({ note: noteText.value });
+          noteMessage.textContent = "Saved";
+        } catch (error) {
+          console.error("Error saving note:", error);
+          noteMessage.textContent = "Could not save. Please try again.";
+        } finally {
+          saveNote.disabled = false;
+        }
+      });
+
+      loadWelcomeMessage();
+      loadDashboard();
+      loadRecentQuizzes();
+    </script>
   </body>
-  
 </html>
