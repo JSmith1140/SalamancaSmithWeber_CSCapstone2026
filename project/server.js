@@ -4,6 +4,7 @@ const dotenvResult = require("dotenv").config({
   path: path.join(__dirname, ".env"),
 });
 
+require("iconv-lite").encodingExists("cesu8");
 const express = require("express");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
@@ -485,3 +486,6 @@ app.get("/api/domainFlashcards", async (req, res) => {
     });
   }
 });
+
+// give to supertest
+module.exports = { app, pool };
