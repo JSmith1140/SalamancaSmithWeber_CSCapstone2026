@@ -258,7 +258,7 @@
                 <textarea
                   id="noteText"
                   aria-label="Your notes"
-                  maxlength="2000"
+                  maxlength="1000"
                   placeholder="Jot down reminders, topics to review, or study goals..."
                 ></textarea>
 
@@ -512,29 +512,22 @@
         }
       }
 
-      async function saveDashboard(changes) {
-        const response = await fetch("/api/dashboard", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(changes),
-        });
-        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      }
-
-      async function loadDashboard() {
+      // Load the user's saved note
+      async function loadNote() {
         try {
-          const response = await fetch("/api/dashboard");
-          if (!response.ok)
+          const response = await fetch("/api/notes");
+
+          if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
+          }
+
           const data = await response.json();
 
-          noteText.value = data.note || "";
-          examDateInput.value = data.examDate || "";
-          renderCountdown(data.examDate);
+          noteText.value = data.noteText || "";
         } catch (error) {
-          console.error("Error loading dashboard:", error);
-          examMessage.textContent =
-            "Unable to load your saved exam date and note.";
+          console.error("Error loading note:", error);
+
+          noteMessage.textContent = "Unable to load your saved note.";
         }
       }
 
@@ -606,14 +599,30 @@
 
       clearExamDate.addEventListener("click", deleteExamDate);
 
+      // Save the user's note
       saveNote.addEventListener("click", async () => {
         saveNote.disabled = true;
         noteMessage.textContent = "Saving...";
+
         try {
-          await saveDashboard({ note: noteText.value });
-          noteMessage.textContent = "Saved";
+          const response = await fetch("/api/notes", {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              noteText: noteText.value,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Request failed: ${response.status}`);
+          }
+
+          noteMessage.textContent = "Note saved!";
         } catch (error) {
           console.error("Error saving note:", error);
+
           noteMessage.textContent = "Could not save. Please try again.";
         } finally {
           saveNote.disabled = false;
@@ -622,8 +631,8 @@
 
       loadWelcomeMessage();
       loadExamDate();
-      //loadDashboard();
-      loadRecentQuizzes();
+      loadNote();
+      //loadRecentQuizzes();
     </script>
   </body>
 </html>

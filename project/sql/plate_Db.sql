@@ -69,3 +69,19 @@ CREATE TABLE IF NOT EXISTS Flashcards (
     PRIMARY KEY (flashcardId),
     FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete cascade
 );
+
+CREATE TABLE IF NOT EXISTS Notes (
+noteId INT AUTO_INCREMENT NOT NULL,
+userId INT NOT NULL UNIQUE,
+noteText varchar(1000),
+PRIMARY KEY (noteId, userId),
+FOREIGN KEY (userId) REFERENCES Users(userId) on update cascade on delete cascade
+);
+
+CREATE TABLE IF NOT EXISTS ExamDate (
+	examDateId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL UNIQUE,
+    dateOfExam DATE NOT NULL,
+    PRIMARY KEY(examDateId, userId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+    );
