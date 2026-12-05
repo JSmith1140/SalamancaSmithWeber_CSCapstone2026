@@ -570,6 +570,70 @@ app.delete("/api/examDate", requireAuth, async (req, res) => {
   }
 });
 
+// ---- RETRIEVE USER NOTE ----
+
+app.get("/api/notes", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  try {
+    const [rows] = await pool.query(
+      "SELECT noteText FROM Notes WHERE userId = ?",
+      [userId],
+    );
+
+    res.json({
+      noteText: rows.length > 0 ? rows[0].noteText || "" : "",
+    });
+  } catch (error) {
+    console.error("Error retrieving note:", error);
+
+    res.status(500).json({
+      message: "Unable to retrieve note.",
+    });
+  }
+});
+
+// ---- SAVE USER NOTE ----
+app.put("/api/notes", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+  const { noteText } = req.body;
+
+  // Validate note
+  if (typeof noteText !== "string" || noteText.length > 1000) {
+    return res.status(400).json({
+      message: "Note must be 1000 characters or less.",
+    });
+  }
+
+  try {
+    await pool.query(
+      `INSERT INTO Notes (userId, noteText)
+       VALUES (?, ?)
+       ON DUPLICATE KEY UPDATE noteText = ?`,
+      [userId, noteText, noteText],
+    );
+
+    res.json({
+      message: "Note saved successfully.",
+    });
+  } catch (error) {
+    console.error("Error saving note:", error);
+
+    res.status(500).json({
+      message: "Unable to save note.",
+    });
+  }
+});
+
+app.put("/api/notes", (req, res) => {
+  console.log("PUT notes endpoint reached");
+  console.log("Received data:", req.body);
+
+  res.json({
+    message: "Note saved successfully.",
+  });
+});
+
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
