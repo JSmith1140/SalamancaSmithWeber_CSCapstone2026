@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="styles/output.css" />
+    <link rel="stylesheet" href="styles/home.css" />
 
     <title>PLATE - Home</title>
   </head>
@@ -166,96 +167,148 @@
           <section
             class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
           >
-            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="dashboard-grid">
               <!-- Exam date -->
-              <div class="rounded-xl border border-sky-100 bg-sky-50 p-6">
-                <h2 class="text-xl font-semibold text-gray-900">Exam Date</h2>
-                <p
-                  id="examCountdown"
-                  class="mt-3 text-2xl font-bold text-gray-900"
-                >
-                  No exam date set
-                </p>
-                <p id="examDateLabel" class="mt-1 text-sm text-gray-600">
-                  Pick your exam day to start a countdown.
-                </p>
+              <div class="exam-date-card">
+                <!-- Card heading -->
+                <div class="exam-card-header">
+                  <div class="exam-calendar-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M16 3v4M8 3v4M3 10h18" />
+                      <path d="M8 14h2M14 14h2M8 17h2" />
+                    </svg>
+                  </div>
 
-                <label
-                  for="examDate"
-                  class="mt-5 block text-sm font-medium text-gray-700"
-                >
-                  Choose your exam date
-                </label>
-                <input
-                  type="date"
-                  id="examDate"
-                  class="mt-1 rounded-lg border border-gray-300 bg-white p-2 text-sm"
-                />
-                <button
-                  id="clearExamDate"
-                  type="button"
-                  class="ml-2 rounded-md px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-sky-100"
-                >
-                  Clear
-                </button>
-                <p
-                  id="examMessage"
-                  class="mt-2 text-sm font-medium text-gray-700"
-                  role="status"
-                  aria-live="polite"
-                ></p>
+                  <div>
+                    <h2 class="text-xl font-semibold text-gray-900">
+                      Exam Date
+                    </h2>
+                    <p class="text-sm text-gray-600">
+                      Stay on track with your study goals.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Countdown display -->
+                <div class="exam-countdown-box">
+                  <p id="examCountdown" class="exam-countdown-text">
+                    No exam date set
+                  </p>
+
+                  <p id="examDateLabel" class="exam-date-label">
+                    Pick your exam day to start a countdown.
+                  </p>
+                </div>
+
+                <!-- Date selection -->
+                <div class="exam-date-selection">
+                  <label for="examDate"> Choose your exam date </label>
+
+                  <input type="date" id="examDate" />
+                </div>
+
+                <!-- Clear date and status message -->
+                <div class="exam-card-footer">
+                  <p id="examMessage" role="status" aria-live="polite"></p>
+
+                  <button id="clearExamDate" type="button">Clear date</button>
+                </div>
               </div>
 
               <!-- Notes -->
-              <div class="rounded-xl border border-yellow-100 bg-yellow-50 p-6">
-                <h2 class="text-xl font-semibold text-gray-900">My Notes</h2>
-                <p class="mt-1 text-sm text-gray-600">
-                  Jot down reminders, topics to review, or study goals.
-                </p>
-                <label for="noteText" class="sr-only">Your notes</label>
+              <div class="notes-card">
+                <!-- Card heading -->
+                <div class="notes-card-header">
+                  <div class="notes-icon">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="4" y="3" width="16" height="18" rx="2" />
+                      <path d="M8 7h8M8 11h8M8 15h5" />
+                      <path d="M2 7h4M2 12h4M2 17h4" />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <h2>My Notes</h2>
+                    <p>Keep track of your study reminders.</p>
+                  </div>
+                </div>
+
+                <!-- Notes text area -->
                 <textarea
                   id="noteText"
-                  rows="6"
+                  aria-label="Your notes"
                   maxlength="2000"
-                  placeholder="Write a note..."
-                  class="mt-3 w-full rounded-lg border border-gray-300 bg-white p-3 text-sm"
+                  placeholder="Jot down reminders, topics to review, or study goals..."
                 ></textarea>
-                <div class="mt-3 flex flex-wrap items-center gap-3">
-                  <button
-                    id="saveNote"
-                    type="button"
-                    class="rounded-lg bg-green-700 px-5 py-2 font-semibold text-white transition hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2"
-                  >
-                    Save note
-                  </button>
+
+                <!-- Notes footer -->
+                <div class="notes-card-footer">
                   <span
                     id="noteMessage"
-                    class="text-sm font-medium text-gray-700"
                     role="status"
                     aria-live="polite"
                   ></span>
+
+                  <button id="saveNote" type="button">Save Note</button>
                 </div>
               </div>
             </div>
 
             <!-- Recent activity -->
-            <h2 class="mt-10 text-xl font-semibold text-gray-900">
-              Recent Quizzes
-            </h2>
-            <p
-              id="recentMessage"
-              class="mt-3 text-sm text-gray-600"
-              role="status"
-              aria-live="polite"
-            >
-              Loading your recent quizzes...
-            </p>
-            <ul id="recentList" class="mt-4 space-y-3"></ul>
+            <div class="recent-quizzes-section">
+              <h2>Recent Quizzes</h2>
+
+              <p class="recent-quizzes-description">
+                Review your recent quiz attempts and track your progress.
+              </p>
+
+              <p id="recentMessage" role="status" aria-live="polite">
+                Loading your recent quizzes...
+              </p>
+
+              <div class="quiz-table-container">
+                <table class="recent-quiz-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Quiz</th>
+                      <th scope="col">Date Completed</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Result</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="recentList"></tbody>
+                </table>
+              </div>
+            </div>
           </section>
         </main>
       </div>
+      <!-- End of page-card -->
     </div>
-
+    <!-- End of home-page -->
     <footer class="site-footer">
       <div class="footer-container">
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -438,6 +491,27 @@
         else examCountdown.textContent = "Your exam date has passed";
       }
 
+      // Load the user's saved exam date
+      async function loadExamDate() {
+        try {
+          const response = await fetch("/api/examDate");
+
+          if (!response.ok) {
+            throw new Error("Failed to retrieve exam date");
+          }
+
+          const data = await response.json();
+
+          examDateInput.value = data.examDate || "";
+
+          renderCountdown(data.examDate);
+        } catch (error) {
+          console.error("Error loading exam date:", error);
+
+          examMessage.textContent = "Unable to load your saved exam date.";
+        }
+      }
+
       async function saveDashboard(changes) {
         const response = await fetch("/api/dashboard", {
           method: "PUT",
@@ -464,23 +538,73 @@
         }
       }
 
+      // Save exam date when the user selects a date
       examDateInput.addEventListener("change", async () => {
-        const value = examDateInput.value || null;
+        const examDate = examDateInput.value;
+
+        if (!examDate) {
+          await deleteExamDate();
+          return;
+        }
+
+        if (!examDateInput.checkValidity()) {
+          examMessage.textContent = "Please select a valid future date.";
+          return;
+        }
+
         examMessage.textContent = "Saving...";
+
         try {
-          await saveDashboard({ examDate: value });
-          renderCountdown(value);
-          examMessage.textContent = "Saved";
+          const response = await fetch("/api/examDate", {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              examDate: examDate,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to save exam date");
+          }
+
+          renderCountdown(examDate);
+
+          examMessage.textContent = "Exam date saved!";
         } catch (error) {
           console.error("Error saving exam date:", error);
-          examMessage.textContent = "Could not save. Please try again.";
+
+          examMessage.textContent =
+            "Could not save exam date. Please try again.";
         }
       });
 
-      clearExamDate.addEventListener("click", async () => {
-        examDateInput.value = "";
-        examDateInput.dispatchEvent(new Event("change"));
-      });
+      // Delete the user's saved exam date
+      async function deleteExamDate() {
+        try {
+          const response = await fetch("/api/examDate", {
+            method: "DELETE",
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to clear exam date");
+          }
+
+          examDateInput.value = "";
+
+          renderCountdown(null);
+
+          examMessage.textContent = "Exam date cleared.";
+        } catch (error) {
+          console.error("Error clearing exam date:", error);
+
+          examMessage.textContent =
+            "Could not clear exam date. Please try again.";
+        }
+      }
+
+      clearExamDate.addEventListener("click", deleteExamDate);
 
       saveNote.addEventListener("click", async () => {
         saveNote.disabled = true;
@@ -497,7 +621,8 @@
       });
 
       loadWelcomeMessage();
-      loadDashboard();
+      loadExamDate();
+      //loadDashboard();
       loadRecentQuizzes();
     </script>
   </body>
