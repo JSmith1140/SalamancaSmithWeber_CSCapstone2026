@@ -224,6 +224,12 @@
   }
 }
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .relative {
+    position: relative;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -241,6 +247,9 @@
     @media (width >= 96rem) {
       max-width: 96rem;
     }
+  }
+  .m-0 {
+    margin: 0px;
   }
   .m-0\! {
     margin: 0px !important;
@@ -308,8 +317,14 @@
   .inline-block {
     display: inline-block;
   }
+  .table {
+    display: table;
+  }
   .aspect-square {
     aspect-ratio: 1 / 1;
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
   }
   .h-4\! {
     height: calc(var(--spacing) * 4) !important;
@@ -328,6 +343,9 @@
   }
   .min-h-\[230px\] {
     min-height: 230px;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
   }
   .w-4\! {
     width: calc(var(--spacing) * 4) !important;
@@ -350,8 +368,20 @@
   .flex-1 {
     flex: 1;
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
   .shrink-0 {
     flex-shrink: 0;
+  }
+  .flex-grow {
+    flex-grow: 1;
+  }
+  .grow {
+    flex-grow: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
   }
   .transform {
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
@@ -361,6 +391,9 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .resize {
+    resize: both;
   }
   .scroll-mt-6 {
     scroll-margin-top: calc(var(--spacing) * 6);
@@ -554,6 +587,9 @@
   .bg-yellow-100 {
     background-color: var(--color-yellow-100);
   }
+  .p-0 {
+    padding: 0px;
+  }
   .p-0\! {
     padding: 0px !important;
   }
@@ -735,6 +771,9 @@
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .underline {
+    text-decoration-line: underline;
   }
   .accent-green-700 {
     accent-color: var(--color-green-700);
@@ -1410,12 +1449,13 @@ section.about h1 {
 section.about p {
   font-size: 2rem;
   color: #323030;
-  padding: 20px;
+  padding-top: 30px;
+  padding-bottom: 5px;
 }
 section.about .about-text {
   font-size: 1.5rem;
   color: #323030;
-  padding: 20px;
+  padding-bottom: 20px;
 }
 @property --tw-rotate-x {
   syntax: "*";

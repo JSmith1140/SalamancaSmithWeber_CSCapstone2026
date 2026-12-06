@@ -641,11 +641,12 @@ section.about h1 {
 section.about p {
     font-size: 2rem;
     color: #323030;
-    padding: 20px;
+    padding-top: 30px;
+    padding-bottom: 5px;
 }
 
 section.about .about-text {
     font-size: 1.5rem;
     color: #323030;
-    padding: 20px;
+    padding-bottom: 20px;
 }
