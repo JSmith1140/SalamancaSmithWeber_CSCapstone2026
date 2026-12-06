@@ -1407,18 +1407,23 @@ section.about {
   display: block;
   width: 100%;
   padding: 30px;
-  background-color: #f9fafb;
   box-sizing: border-box;
 }
 section.about h1 {
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: bold;
   color: #166534;
   margin-bottom: 20px;
 }
 section.about p {
-  font-size: 1rem;
+  font-size: 2rem;
   color: #323030;
+  padding: 20px;
+}
+section.about .about-text {
+  font-size: 1.5rem;
+  color: #323030;
+  padding: 20px;
 }
 @property --tw-rotate-x {
   syntax: "*";
