@@ -295,7 +295,6 @@
                       <th scope="col">Date Completed</th>
                       <th scope="col">Score</th>
                       <th scope="col">Result</th>
-                      <th scope="col">Action</th>
                     </tr>
                   </thead>
 
@@ -361,84 +360,103 @@
         }
       }
 
-      // Recent quiz activity
+      // Determine the display name of a quiz
+      function getQuizName(attempt) {
+        if (attempt.quizType === "domain") {
+          return attempt.domainName || "Domain Quiz";
+        }
+
+        if (attempt.quizType === "practiceExam") {
+          return "Practice Exam";
+        }
+
+        return "Random Quiz";
+      }
+
+      // ---- LOAD RECENT QUIZ HISTORY ----
       async function loadRecentQuizzes() {
         const message = document.getElementById("recentMessage");
         const list = document.getElementById("recentList");
 
         try {
           const response = await fetch("/api/quizAttempts/recent");
-          if (!response.ok)
+
+          if (!response.ok) {
             throw new Error(`Request failed: ${response.status}`);
+          }
 
           const attempts = await response.json();
 
-          const subtitle = document.getElementById("welcomeSubtitle");
-          if (attempts.length === 0) {
-            subtitle.textContent =
-              "Ready to take your first quiz? Pick one below and your results will show up here.";
-          } else {
-            const last = attempts[0];
-            const lastPercent = Math.round(
-              (last.score / last.totalQuestions) * 100,
-            );
-            subtitle.textContent = `Your last quiz was ${QUIZ_NAMES[last.quizType] || "a quiz"} and you scored ${lastPercent}%. Keep the momentum going!`;
-          }
+          list.replaceChildren();
 
           if (attempts.length === 0) {
             message.textContent =
-              "No quizzes yet. Start one above and your results will show up here.";
+              "No quizzes yet. Complete a quiz to see your results here.";
             return;
           }
 
           message.textContent = "";
-          list.replaceChildren();
 
           attempts.forEach((attempt) => {
             const percent = Math.round(
-              (attempt.score / attempt.totalQuestions) * 100,
+              (attempt.correctAnswers / attempt.totalQuestions) * 100,
             );
 
-            let badgeStyle = "bg-rose-100 text-rose-900";
-            if (percent >= 70) badgeStyle = "bg-green-100 text-green-900";
-            else if (percent >= 50)
-              badgeStyle = "bg-yellow-100 text-yellow-900";
+            const row = document.createElement("tr");
 
-            const item = document.createElement("li");
-            item.className =
-              "flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 p-4";
+            // Quiz name
+            const quizCell = document.createElement("td");
+            quizCell.textContent = getQuizName(attempt);
 
-            const info = document.createElement("div");
+            // Date completed
+            const dateCell = document.createElement("td");
+            dateCell.textContent = new Date(
+              attempt.completedAt,
+            ).toLocaleDateString(undefined, {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            });
 
-            const title = document.createElement("p");
-            title.className = "font-medium text-gray-900";
-            title.textContent = QUIZ_NAMES[attempt.quizType] || "Quiz";
+            // Score
+            const scoreCell = document.createElement("td");
+            scoreCell.textContent = `${attempt.correctAnswers}/${attempt.totalQuestions} (${percent}%)`;
 
-            const date = document.createElement("p");
-            date.className = "text-sm text-gray-500";
-            date.textContent = new Date(attempt.completedAt).toLocaleDateString(
-              undefined,
-              { year: "numeric", month: "short", day: "numeric" },
-            );
+            // Result
+            const resultCell = document.createElement("td");
+            const resultBadge = document.createElement("span");
 
-            info.append(title, date);
+            if (percent >= 70) {
+              resultBadge.textContent = "Good";
+              resultBadge.className = "quiz-result result-good";
+            } else if (percent >= 50) {
+              resultBadge.textContent = "Fair";
+              resultBadge.className = "quiz-result result-fair";
+            } else {
+              resultBadge.textContent = "Needs Review";
+              resultBadge.className = "quiz-result result-review";
+            }
 
-            const score = document.createElement("span");
-            score.className = `ml-auto rounded-full px-3 py-1 text-sm font-semibold ${badgeStyle}`;
-            score.textContent = `${attempt.score}/${attempt.totalQuestions} (${percent}%)`;
+            resultCell.appendChild(resultBadge);
 
-            const retake = document.createElement("a");
-            retake.href = `quiz-session.html?type=${encodeURIComponent(attempt.quizType)}`;
-            retake.target = "_blank";
-            retake.className =
-              "rounded-md px-3 py-2 text-sm font-semibold text-green-800 hover:bg-green-100";
-            retake.textContent = "Retake";
+            // Append cells to the row
+            row.append(quizCell, dateCell, scoreCell, resultCell);
 
-            item.append(info, score, retake);
-            list.appendChild(item);
+            list.appendChild(row);
           });
+
+          // Update the welcome banner with the most recent result
+          const last = attempts[0];
+
+          const lastPercent = Math.round(
+            (last.correctAnswers / last.totalQuestions) * 100,
+          );
+
+          document.getElementById("welcomeSubtitle").textContent =
+            `Your last quiz was ${getQuizName(last)} and you scored ${lastPercent}%. Keep the momentum going!`;
         } catch (error) {
           console.error("Error loading recent quizzes:", error);
+
           message.textContent = "Unable to load recent quizzes right now.";
         }
       }
@@ -632,7 +650,7 @@
       loadWelcomeMessage();
       loadExamDate();
       loadNote();
-      //loadRecentQuizzes();
+      loadRecentQuizzes();
     </script>
   </body>
 </html>
