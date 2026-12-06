@@ -971,10 +971,6 @@ body {
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
-.page-card {
-  display: flex;
-  gap: 25px;
-}
 .main-content {
   flex: 1;
   visibility: visible;
