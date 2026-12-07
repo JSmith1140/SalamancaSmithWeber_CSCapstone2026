@@ -4,6 +4,7 @@ const dotenvResult = require("dotenv").config({
   path: path.join(__dirname, ".env"),
 });
 
+require("iconv-lite").encodingExists("cesu8");
 const express = require("express");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcrypt");
@@ -67,10 +68,6 @@ pool
   .catch((err) => {
     console.error("Connection to database failed:", err.message);
   });
-
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "login.html"));
@@ -732,3 +729,160 @@ app.put("/api/updateUserDeck/:deckId", requireAuth, async (req, res) => {
     connection.release();
   }
 });
+// Retrieve the logged-in user's exam date
+app.get("/api/examDate", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT DATE_FORMAT(dateOfExam, '%Y-%m-%d') AS examDate
+       FROM ExamDate
+       WHERE userId = ?`,
+      [userId],
+    );
+
+    res.json({
+      examDate: rows.length > 0 ? rows[0].examDate : null,
+    });
+  } catch (error) {
+    console.error("Error retrieving exam date:", error);
+
+    res.status(500).json({
+      message: "Unable to retrieve exam date.",
+    });
+  }
+});
+
+// Save or update the logged-in user's exam date
+app.put("/api/examDate", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+  const { examDate } = req.body;
+
+  // Validate exam date
+  if (typeof examDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(examDate)) {
+    return res.status(400).json({
+      message: "Please provide a valid exam date.",
+    });
+  }
+
+  const parsedDate = new Date(examDate + "T00:00:00Z");
+
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== examDate
+  ) {
+    return res.status(400).json({
+      message: "Please provide a valid exam date.",
+    });
+  }
+
+  try {
+    await pool.query(
+      `INSERT INTO ExamDate (userId, dateOfExam)
+       VALUES (?, ?)
+       ON DUPLICATE KEY UPDATE dateOfExam = ?`,
+      [userId, examDate, examDate],
+    );
+
+    res.json({
+      message: "Exam date saved successfully.",
+      examDate: examDate,
+    });
+  } catch (error) {
+    console.error("Error saving exam date:", error);
+
+    res.status(500).json({
+      message: "Unable to save exam date.",
+    });
+  }
+});
+
+// Remove the logged-in user's exam date
+app.delete("/api/examDate", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  try {
+    await pool.query("DELETE FROM ExamDate WHERE userId = ?", [userId]);
+
+    res.json({
+      message: "Exam date cleared successfully.",
+    });
+  } catch (error) {
+    console.error("Error clearing exam date:", error);
+
+    res.status(500).json({
+      message: "Unable to clear exam date.",
+    });
+  }
+});
+
+// ---- RETRIEVE USER NOTE ----
+
+app.get("/api/notes", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  try {
+    const [rows] = await pool.query(
+      "SELECT noteText FROM Notes WHERE userId = ?",
+      [userId],
+    );
+
+    res.json({
+      noteText: rows.length > 0 ? rows[0].noteText || "" : "",
+    });
+  } catch (error) {
+    console.error("Error retrieving note:", error);
+
+    res.status(500).json({
+      message: "Unable to retrieve note.",
+    });
+  }
+});
+
+// ---- SAVE USER NOTE ----
+app.put("/api/notes", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+  const { noteText } = req.body;
+
+  // Validate note
+  if (typeof noteText !== "string" || noteText.length > 1000) {
+    return res.status(400).json({
+      message: "Note must be 1000 characters or less.",
+    });
+  }
+
+  try {
+    await pool.query(
+      `INSERT INTO Notes (userId, noteText)
+       VALUES (?, ?)
+       ON DUPLICATE KEY UPDATE noteText = ?`,
+      [userId, noteText, noteText],
+    );
+
+    res.json({
+      message: "Note saved successfully.",
+    });
+  } catch (error) {
+    console.error("Error saving note:", error);
+
+    res.status(500).json({
+      message: "Unable to save note.",
+    });
+  }
+});
+
+app.put("/api/notes", (req, res) => {
+  console.log("PUT notes endpoint reached");
+  console.log("Received data:", req.body);
+
+  res.json({
+    message: "Note saved successfully.",
+  });
+});
+
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`);
+});
+
+// give to supertest
+module.exports = { app, pool };

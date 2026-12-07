@@ -1,0 +1,461 @@
+@import "tailwindcss";
+.exam-date-card {
+  background-color: #f0f9ff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exam-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.exam-calendar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dbeafe;
+  color: #0369a1;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* Countdown display */
+
+.exam-countdown-box {
+  background-color: white;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.exam-countdown-text {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0369a1;
+  line-height: 1.4;
+}
+
+.exam-date-label {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+/* Date input */
+
+.exam-date-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exam-date-selection label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.exam-date-selection input {
+  width: 100%;
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #374151;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.exam-date-selection input:hover {
+  border-color: #7dd3fc;
+}
+
+.exam-date-selection input:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px #e0f2fe;
+}
+
+/* Card footer */
+
+.exam-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#clearExamDate {
+  background-color: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#clearExamDate:hover {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+#examMessage {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* =========================
+   Dashboard Grid Layout
+   ========================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   My Notes Dashboard Card
+   ========================= */
+
+.notes-card {
+  background-color: #fefce8;
+  border: 1px solid #fef3c7;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Card heading */
+
+.notes-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notes-card-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.notes-card-header p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0 0;
+}
+
+/* Notes icon */
+
+.notes-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fef3c7;
+  color: #a16207;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* Notes text area */
+
+#noteText {
+  width: 100%;
+  flex: 1;
+  min-height: 200px;
+  padding: 16px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #374151;
+  resize: vertical;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#noteText::placeholder {
+  color: #9ca3af;
+}
+
+#noteText:hover {
+  border-color: #eab308;
+}
+
+#noteText:focus {
+  outline: none;
+  border-color: #eab308;
+  box-shadow: 0 0 0 3px #fef3c7;
+}
+
+/* Notes footer */
+
+.notes-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* Save note button */
+
+#saveNote {
+  background-color: #15803d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#saveNote:hover {
+  background-color: #166534;
+}
+
+#saveNote:focus-visible {
+  outline: 2px solid #15803d;
+  outline-offset: 3px;
+}
+
+#saveNote:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Notes status message */
+
+#noteMessage {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* =========================
+   Matching Card Alignment
+   ========================= */
+
+.exam-date-card,
+.notes-card {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.exam-card-footer {
+  margin-top: auto;
+}
+
+.exam-card-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.exam-card-header p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 4px 0 0;
+}
+
+/* =========================
+   Recent Quizzes Section
+   ========================= */
+
+.recent-quizzes-section {
+  margin-top: 36px;
+}
+
+.recent-quizzes-section h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.recent-quizzes-description {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+#recentMessage {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+#recentMessage:empty {
+  display: none;
+}
+
+/* =========================
+   Quiz History Table
+   ========================= */
+
+.quiz-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.recent-quiz-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* Table header */
+
+.recent-quiz-table thead {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.recent-quiz-table th {
+  padding: 14px 18px;
+  font-weight: 600;
+  border-bottom: 1px solid #d1d5db;
+  border-right: 1px solid #d1d5db;
+  white-space: nowrap;
+}
+
+/* Table cells */
+
+.recent-quiz-table td {
+  padding: 16px 18px;
+  color: #374151;
+  border-bottom: 1px solid #d1d5db;
+  border-right: 1px solid #d1d5db;
+  vertical-align: middle;
+}
+
+/* Alternating row colors */
+
+.recent-quiz-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.recent-quiz-table tbody tr:nth-child(even) {
+  background-color: #f0fdf4;
+}
+
+/* Row hover effect */
+
+.recent-quiz-table tbody tr:hover {
+  background-color: #e2f5e5;
+}
+
+/* Remove unnecessary outer borders */
+
+.recent-quiz-table th:last-child,
+.recent-quiz-table td:last-child {
+  border-right: none;
+}
+
+.recent-quiz-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Column alignment */
+
+.recent-quiz-table th:nth-child(n + 3),
+.recent-quiz-table td:nth-child(n + 3) {
+  text-align: center;
+}
+
+.recent-quiz-table td:first-child {
+  font-weight: 500;
+  width: 45%;
+}
+
+.recent-quiz-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* =========================
+   Quiz Score Colors
+   ========================= */
+
+.quiz-result {
+  display: inline-block;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.quiz-result-high {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.quiz-result-medium {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.quiz-result-low {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+/* =========================
+   Retake Quiz Button
+   ========================= */
+
+.quiz-retake-button {
+  display: inline-block;
+  background-color: #dcfce7;
+  color: #166534;
+  padding: 7px 14px;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.quiz-retake-button:hover {
+  background-color: #bbf7d0;
+}

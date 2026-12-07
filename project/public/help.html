@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/output.css" />
+    <title>Help</title>
+  </head>
+
+  <body class="bg-gray-50">
+    <div class="home-page-fit">
+      <div class="page-card-fit">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
+          >
+            <a href="home.html" class="text-xl font-bold text-green-800">
+              PLATE
+            </a>
+
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Study materials
+              </a>
+              <a
+                href="quiz-selection.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+              <a
+                href="flashcards-home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Flashcards
+              </a>
+            </div>
+
+            <span
+              id="welcomeUser"
+              class="ml-auto text-sm font-medium text-gray-700"
+            ></span>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="w-full px-6 py-8">
+          <h1 class="mb-3 text-3xl font-bold">PLATE Help Center</h1>
+          <p class="max-w-2xl text-green-50">
+            Welcome to the PLATE Help Center! Find instructions, answers to
+            common questions, and troubleshooting tips to help you get the most
+            out of your RD exam preparation experience.
+          </p>
+
+          <section class="mb-6">
+            <h2 class="mb-4 text-2xl font-bold text-gray-800 mt-10">
+              Help Topics
+            </h2>
+
+            <div
+              class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-4"
+            >
+              <a
+                href="#quizzes"
+                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h3 class="mb-2 font-semibold text-green-800">
+                  Practice Quizzes
+                </h3>
+                <p class="text-sm text-gray-600">
+                  Learn how to select and complete practice quizzes.
+                </p>
+              </a>
+
+              <a
+                href="#exams"
+                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h3 class="mb-2 font-semibold text-green-800">
+                  Practice Exams
+                </h3>
+                <p class="text-sm text-gray-600">
+                  Learn how to take a simulated RD exam.
+                </p>
+              </a>
+
+              <a
+                href="#flashcards"
+                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h3 class="mb-2 font-semibold text-green-800">Flashcards</h3>
+                <p class="text-sm text-gray-600">
+                  Learn how to select and study flashcards.
+                </p>
+              </a>
+
+              <a
+                href="#resources"
+                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h3 class="mb-2 font-semibold text-green-800">
+                  Resource Library
+                </h3>
+                <p class="text-sm text-gray-600">
+                  Learn how to find and filter study materials.
+                </p>
+              </a>
+
+              <a
+                href="#troubleshooting"
+                class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+              >
+                <h3 class="mb-2 font-semibold text-green-800">
+                  Troubleshooting / FAQ
+                </h3>
+                <p class="text-sm text-gray-600">
+                  Find answers to common problems.
+                </p>
+              </a>
+            </div>
+          </section>
+
+          <!-- Practice Quizzes -->
+          <section
+            id="quizzes"
+            class="mb-6 scroll-mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="mb-4 text-xl font-bold text-gray-800">
+              Practice Quizzes
+            </h2>
+
+            <div class="space-y-3">
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I start a practice quiz?
+                </summary>
+                <div class="mt-3 text-sm leading-6 text-gray-600">
+                  <ol class="list-decimal space-y-1 pl-5">
+                    <li>Navigate to the Quizzes page.</li>
+                    <li>
+                      Under Practice by Topic, select one of the four domains,
+                      or select Random Quiz.
+                    </li>
+                    <li>Click Start Quiz.</li>
+                    <li>
+                      Answer each question by selecting one of the available
+                      options.
+                    </li>
+                    <li>Click Next to continue to the next question.</li>
+                    <li>On the final question, click Submit Quiz.</li>
+                  </ol>
+                </div>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  Why can't I move to the next question?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  You must select an answer before moving to the next question.
+                  If you click Next without selecting an answer
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I view my quiz results?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  After submitting your quiz, the results page displays your
+                  score and highlights incorrectly answered questions.
+                  Explanations are provided for missed questions to help you
+                  understand the material.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  Can I save my quiz results?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Yes. At the bottom of the results page, select Save as PDF to
+                  save or print your quiz results. You can also select Take
+                  Another Quiz to return to the quiz selection page.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Practice Exams -->
+          <section
+            id="exams"
+            class="mb-6 scroll-mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="mb-4 text-xl font-bold text-gray-800">Practice Exams</h2>
+
+            <div class="space-y-3">
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I start a practice exam?
+                </summary>
+                <div class="mt-3 text-sm leading-6 text-gray-600">
+                  <ol class="list-decimal space-y-1 pl-5">
+                    <li>Navigate to the Quizzes page.</li>
+                    <li>Click the Take Practice Exam button.</li>
+                    <li>Review the exam rules on the exam start screen.</li>
+                    <li>Click Begin Exam to start.</li>
+                    <li>
+                      Select an answer for each question and click Next to
+                      continue.
+                    </li>
+                    <li>On the final question, click Submit Exam.</li>
+                  </ol>
+                </div>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  What does the practice exam include?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  The PLATE practice exam simulates the RD exam with 150
+                  questions covering all four domains. The exam is designed to
+                  simulate a three-hour testing experience.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I view my exam results?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  After submitting the exam, you will see your overall score,
+                  scores by domain, and incorrectly answered questions.
+                  Explanations are provided for missed questions. Select Exit
+                  Exam at the bottom of the page to return to the quizzes page.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Flashcards -->
+          <section
+            id="flashcards"
+            class="mb-6 scroll-mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="mb-4 text-xl font-bold text-gray-800">Flashcards</h2>
+
+            <div class="space-y-3">
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I select flashcards to study?
+                </summary>
+                <div class="mt-3 text-sm leading-6 text-gray-600">
+                  <ol class="list-decimal space-y-1 pl-5">
+                    <li>Navigate to the Flashcards page.</li>
+                    <li>
+                      Select one of the four domains or choose Random
+                      Flashcards.
+                    </li>
+                    <li>Choose how many flashcards you want to study.</li>
+                    <li>Click Start Flashcards to begin.</li>
+                  </ol>
+                </div>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I flip a flashcard?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Click Show Back to reveal the answer on the back of the
+                  flashcard. Click Show Front to return to the question. You can
+                  also press the space bar to flip a card.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I move between flashcards?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Use the left and right arrow buttons to move between cards.
+                  You can also use the left and right arrow keys on your
+                  keyboard.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Resource Library -->
+          <section
+            id="resources"
+            class="mb-6 scroll-mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="mb-4 text-xl font-bold text-gray-800">
+              Resource Library
+            </h2>
+
+            <div class="space-y-3">
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I view a resource?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Navigate to the Study Materials page and locate the resource
+                  you want to view. Click the View button near the bottom middle
+                  of its resource card to open it.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I search for a resource?
+                </summary>
+                <div class="mt-3 text-sm leading-6 text-gray-600">
+                  <ol class="list-decimal space-y-1 pl-5">
+                    <li>Navigate to the Study Materials page.</li>
+                    <li>Click the search box.</li>
+                    <li>Enter the title or words you are looking for.</li>
+                    <li>Click the green Search button.</li>
+                    <li>Matching resources will appear.</li>
+                  </ol>
+                  To clear a search, click the X inside the search box and press
+                  Search again.
+                </div>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  How do I filter resources?
+                </summary>
+                <div class="mt-3 text-sm leading-6 text-gray-600">
+                  <ol class="list-decimal space-y-1 pl-5">
+                    <li>Navigate to the Study Materials page.</li>
+                    <li>Click the Filter button beside the search button.</li>
+                    <li>
+                      Select any combination of domains and resource types.
+                    </li>
+                    <li>Click Apply Filters to display matching resources.</li>
+                    <li>
+                      To remove filters, uncheck individual selections or click
+                      Clear Filters.
+                    </li>
+                    <li>Click Apply Filters again to update the results.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- Troubleshooting -->
+          <section
+            id="troubleshooting"
+            class="mb-6 scroll-mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+          >
+            <h2 class="mb-4 text-xl font-bold text-gray-800">
+              Troubleshooting / FAQ
+            </h2>
+
+            <div class="space-y-3">
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  I cannot find a resource in the library. What should I do?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Check your search terms and selected filters. The resource may
+                  not appear if its title does not contain your search terms or
+                  if it does not match the selected filters. Try clearing your
+                  search and filters.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  A quiz or flashcard page is not loading. What should I do?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Check that your internet connection is stable and try
+                  refreshing the page. If the problem continues, try reopening
+                  the PLATE application in your browser.
+                </p>
+              </details>
+
+              <details class="rounded-lg border border-gray-200 p-4">
+                <summary class="cursor-pointer font-semibold text-green-800">
+                  What should I do if I receive an error message?
+                </summary>
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                  Read the error message and follow the instructions displayed
+                  on the page. For example, quiz questions require an answer
+                  before you can continue. If the problem persists, try
+                  refreshing the page and repeating the action.
+                </p>
+              </details>
+            </div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="border-t border-gray-200 py-6 text-center">
+            <p class="text-sm text-gray-500">
+              PLATE - Practice. Learn. Apply. Track. Excel.
+            </p>
+            <p class="mt-2 text-sm text-gray-500">
+              Need to return to studying?
+              <a
+                href="home.html"
+                class="font-medium text-green-700 hover:underline"
+              >
+                Return to Home
+              </a>
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <script>
+      // Display welcome message for the logged-in user
+      async function loadWelcomeMessage() {
+        const welcomeUser = document.getElementById("welcomeUser");
+
+        if (!welcomeUser) return;
+
+        try {
+          const response = await fetch("/api/me");
+
+          if (!response.ok) {
+            throw new Error("Failed to load user information");
+          }
+
+          const user = await response.json();
+
+          welcomeUser.textContent = `Welcome back, ${user.firstName}!`;
+        } catch (error) {
+          console.error("Error loading welcome message:", error);
+        }
+      }
+
+      loadWelcomeMessage();
+    </script>
+  </body>
+</html>

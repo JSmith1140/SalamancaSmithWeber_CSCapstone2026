@@ -78,53 +78,9 @@ body {
   padding: 32px;
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  width: 65px;
-  min-height: 100%;
-  padding: 15px 10px;
-  box-sizing: border-box;
-  background-color: #f3f4f6;
-  border-radius: 25px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  transition: width 0.3s ease;
-}
-
-.sidebar.expanded {
-  width: 200px;
-}
-
-.menu-toggle {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.menu-toggle:hover {
-  background-color: #e5e7eb;
-}
-
-.menu-toggle span {
-  width: 20px;
-  height: 2px;
-  border-radius: 3px;
-  background-color: #1f2937;
-}
 .nav-links {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 10px;
   margin-top: 20px;
 }
@@ -154,19 +110,7 @@ body {
     opacity 0.3s ease,
     visibility 0.3s ease;
 }
-.sidebar.expanded .nav-label {
-  opacity: 1;
-  visibility: visible;
-}
 
-.page-card {
-  display: flex;
-  gap: 25px;
-}
-
-.sidebar {
-  transition: width 0.3s ease;
-}
 
 .main-content {
   flex: 1;
@@ -676,4 +620,33 @@ body {
     flex-wrap: wrap;
     justify-content: center;
   }
+}
+
+
+/* About Page CSS */
+section.about {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+section.about h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #166534;
+    margin-bottom: 20px;
+}
+
+section.about p {
+    font-size: 2rem;
+    color: #323030;
+    padding-top: 30px;
+    padding-bottom: 5px;
+}
+
+section.about .about-text {
+    font-size: 1.5rem;
+    color: #323030;
+    padding-bottom: 20px;
 }
