@@ -11,7 +11,7 @@ let currentQuestionIndex = 0;
 let selectedAnswers = [];
 
 // 3-hour countdown timer
-let timeLeft = 3 * 60 * 60;
+let timeLeft = 3;
 
 const timeRemaining = document.getElementById("timeRemaining");
 const timerDisplay = document.getElementById("timer");
@@ -378,6 +378,14 @@ function showResults() {
     });
   }
 
+  const buttonRow = document.createElement("div");
+  buttonRow.className = "mt-6 flex flex-wrap gap-3 print:hidden";
+
+  buttonRow.style.display = "flex";
+  buttonRow.style.flexWrap = "wrap";
+  buttonRow.style.gap = "12px";
+  buttonRow.style.marginTop = "24px";
+
   const exitExam = document.createElement("button");
   exitExam.type = "button";
   exitExam.className =
@@ -386,7 +394,29 @@ function showResults() {
   exitExam.addEventListener("click", () => {
     window.location.href = "quiz.html";
   });
-  questionContainer.appendChild(exitExam);
+
+  const pdfBtn = document.createElement("button");
+  pdfBtn.type = "button";
+  pdfBtn.className =
+    "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
+  pdfBtn.textContent = "Save as PDF";
+  pdfBtn.addEventListener("click", saveResultsAsPdf);
+
+  buttonRow.append(exitExam, pdfBtn);
+  questionContainer.appendChild(buttonRow);
+}
+
+// Save the exam results as a PDF using the browser's print functionality
+function saveResultsAsPdf() {
+  const originalTitle = document.title;
+  const date = new Date().toISOString().slice(0, 10);
+
+  // The browser uses the page title as the default PDF filename
+  document.title = `PLATE Exam Results ${date}`;
+
+  window.print();
+
+  document.title = originalTitle;
 }
 
 startExam();
