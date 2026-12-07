@@ -199,7 +199,15 @@ app.get("/api/me", requireAuth, async (req, res) => {
 
 // ---- LOGOUT ----
 app.post("/api/logout", (req, res) => {
-  req.session.destroy(() => {
+  req.session.destroy((error) => {
+    if (error) {
+      console.error("Error logging out:", error);
+
+      return res.status(500).json({
+        message: "Unable to log out.",
+      });
+    }
+
     res.clearCookie("connect.sid");
     res.json({ message: "Logged out" });
   });

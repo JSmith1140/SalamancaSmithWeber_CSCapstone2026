@@ -2,29 +2,6 @@ const startButton = document.getElementById("startQuiz");
 const quizMessage = document.getElementById("quizMessage");
 const quizTypeButtons = document.querySelectorAll("[data-quiz-type]");
 
-// Display welcome message for the logged-in user
-async function loadWelcomeMessage() {
-  const welcomeUser = document.getElementById("welcomeUser");
-
-  if (!welcomeUser) return;
-
-  try {
-    const response = await fetch("/api/me");
-
-    if (!response.ok) {
-      throw new Error("Failed to load user information");
-    }
-
-    const user = await response.json();
-
-    welcomeUser.textContent = `Welcome back, ${user.firstName}!`;
-  } catch (error) {
-    console.error("Error loading welcome message:", error);
-  }
-}
-
-loadWelcomeMessage();
-
 let selectedQuizType = null;
 
 // Quiz type selection

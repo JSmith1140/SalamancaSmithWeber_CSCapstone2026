@@ -1,89 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About</title>
     <link rel="stylesheet" href="styles/output.css" />
-</head>
-<body>
+  </head>
+  <body>
     <nav class="border-b border-gray-200 bg-white shadow-sm">
-          <div
-            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
-          >
-        
-            <a href="home.html" class="text-xl font-bold text-green-800"
-              >PLATE</a
-            >
+      <div class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6">
+        <a href="home.html" class="text-xl font-bold text-green-800">PLATE</a>
 
-            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
-              <a
-                href="home.html"
-                aria-current="page"
-                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
-              >
-                Home
-              </a>
-              <a
-                href="resourcelibrary.html"
-                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-              >
-                Study materials
-              </a>
-              <a
-                href="quiz-selection.html"
-                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-              >
-                Quizzes
-              </a>
-             <a
-              href="flashcards.html"
-              class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-              >
-              Flashcards
-              </a>
-              <a
-                href="#"
-                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-              >
-                Contact Us
-              </a>
-            </div>
-          </div>
-        </nav>
-          <div class="home-page">
+        <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+          <a
+            href="home.html"
+            aria-current="page"
+            class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+          >
+            Home
+          </a>
+          <a
+            href="resourcelibrary.html"
+            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+          >
+            Study materials
+          </a>
+          <a
+            href="quiz-selection.html"
+            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+          >
+            Quizzes
+          </a>
+          <a
+            href="flashcards.html"
+            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+          >
+            Flashcards
+          </a>
+        </div>
+        <div class="ml-auto flex items-center gap-3">
+          <span
+            id="welcomeUser"
+            class="text-sm font-medium text-gray-700"
+          ></span>
+
+          <button
+            id="logoutButton"
+            type="button"
+            class="flex items-center gap-3 rounded-lg border border-green-700 px-6 py-3 text-sm font-semibold bg-green-700 text-white transition hover:bg-green-800"
+          >
+            <img src="images/logout.png" alt="" class="w-4 h-4" />
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="home-page">
       <div class="page-card">
         <section class="about">
-        <h1>About Us</h1>
-        <p style="font-weight: bold">
-        Our App
+          <h1>About Us</h1>
+          <p style="font-weight: bold">Our App</p>
+          <div>
+            <p class="about-text">
+              Our project, PLATE, is a web application developed by our small
+              team under the name "PLATECH", which is designed to help Merrimack
+              Dietician students prepare for the Registered Dietician Exam.
+              Featuring a variety of different study tools, we hope to help our
+              students increase their knowledge and confidence in preparation
+              for the exam. The main appeal of our application is that it offers
+              an accesible way for students to simulate the RD exam experience,
+              allowing for their confidence and knowledge to grow as they study
+              and recieve feedback on their performance.
+            </p>
+          </div>
+          <p style="font-weight: bold">Our Team</p>
+          <p class="about-text">
+            We are a small team of three Computer Science students at Merrimack
+            College who were proposed to create a web application to help
+            Dietician students prepare for the Registered Dietician Exam as our
+            Capstone Project. Our team consists of three members: Laura
+            Salamanca, Jacob Smith, and Abbigail Weber. All of us were very
+            excited to work on this project and we hope that our application
+            will be be able to benefit our fellow Merrimack students for years
+            to come.
           </p>
-            <div>
-            <p class ="about-text">  
-            Our project, PLATE, is a web application developed by our small team under the name "PLATECH", which is designed to help Merrimack Dietician students 
-            prepare for the Registered Dietician Exam. Featuring a variety of different study tools, we hope to help our students increase their
-             knowledge and confidence in preparation for the exam. The main appeal of our application is that it offers an accesible way for students to simulate
-             the RD exam experience, allowing for their confidence and knowledge to grow as they study and recieve feedback on their performance. 
-            </p>
-    
-            </div>
-            <p style ="font-weight: bold">
-            Our Team
-            </p>
-            <p class ="about-text">
-              We are a small team of three Computer Science students at Merrimack College who were proposed to create a web application to help Dietician students prepare for the Registered Dietician Exam as our
-              Capstone Project. Our team consists of three members: Laura Salamanca, Jacob Smith, and Abbigail Weber. All of us were very excited to work on this project and we hope that our application will be 
-              be able to benefit our fellow Merrimack students for years to come.
-            </p>
-          </section>
-        </div>
-          </div>
-
-
+        </section>
       </div>
-          </div>
+    </div>
 
-     <footer class="site-footer">
+    <footer class="site-footer">
       <div class="footer-container">
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="about.html">About</a>
@@ -93,5 +98,7 @@
       </div>
     </footer>
     <script src="app.js"></script>
-</body>
+    <script src="welcome.js"></script>
+    <script src="logout.js"></script>
+  </body>
 </html>
