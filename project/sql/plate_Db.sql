@@ -69,3 +69,23 @@ CREATE TABLE IF NOT EXISTS Flashcards (
     PRIMARY KEY (flashcardId),
     FOREIGN KEY (domainId) REFERENCES Domains(domainId) on update cascade on delete cascade
 );
+
+CREATE TABLE IF NOT EXISTS UserDecks (
+    deckId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL,
+    deckTitle VARCHAR(200) NOT NULL,
+    PRIMARY KEY (deckId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS UserFlashcards (
+	userFlashcardId INT AUTO_INCREMENT NOT NULL,
+    deckId INT NOT NULL,
+    flashcardFront VARCHAR (500) NOT NULL,
+    flashcardBack VARCHAR (500) NOT NULL,
+    cardOrder INT NOT NULL,
+    PRIMARY KEY (userFlashcardId),
+    FOREIGN KEY (deckId) REFERENCES UserDecks(deckId)
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
