@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+    <title>Create Flashcards</title>
+  </head>
+  <body>
+    <div class="home-page">
+      <div class="page-card">
+        <!-- Navigation bar -->
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
+          >
+            <a href="#" class="text-xl font-bold text-green-800">PLATE</a>
+
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Study materials
+              </a>
+
+              <a
+                href="quiz-selection.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+              <a
+                href="flashcards-home.html"
+                aria-current="page"
+                class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+              >
+                Flashcards
+              </a>
+              <a
+                href="#"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+            <span
+              id="welcomeUser"
+              class="ml-auto text-sm font-medium text-gray-700"
+            ></span>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="w-full px-6 py-8">
+          <section
+            class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10"
+          >
+            <div class="justify-self-start">
+              <a
+                href="flashcards-home.html"
+                style="display: inline-flex; align-items: center; gap: 0.5rem"
+                class="rounded-lg bg-green-100 px-6 py-3 font-semibold text-green-700 transition hover:bg-green-300"
+              >
+                <span class="material-symbols-outlined" style="font-size: 18px"
+                  >arrow_back_ios_new</span
+                >
+                <span>Back</span>
+              </a>
+            </div>
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h1
+                  id="flashcardTextId"
+                  class="text-xl font-semibold text-gray-900 mt-10"
+                >
+                  Create your own Flashcard Deck
+                </h1>
+                <p
+                  id="flashcardsErrorMsg"
+                  class="mt-1 min-h-5 text-sm font-medium text-rose-600"
+                ></p>
+              </div>
+              <button
+                id="createFlashcardDeck"
+                class="mt-6 rounded-3xl bg-green-700 hover:bg-green-800 px-6 py-3 font-semibold text-white cursor-pointer"
+                href="flashcards-home.html"
+              >
+                Create Deck
+              </button>
+            </div>
+            <div class="mx-auto mt-8 w-full max-w-6xl">
+              <input
+                id="deckTitle"
+                type="text"
+                maxlength="200"
+                placeholder="Enter deck title..."
+              />
+              <section id="flashcardSection"></section>
+              <button id="addFlashcard"></button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="/flashcards-create.js"></script>
+  </body>
+</html>

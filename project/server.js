@@ -407,22 +407,6 @@ app.get("/api/exam", async (req, res) => {
   }
 });
 
-// ---- FLASHCARDS ----
-app.get("/api/flashcards", async (req, res) => {
-  try {
-    const [flashcards] = await pool.query(`
-      SELECT flashcardId, flashcardFront, flashcardBack, domainId
-      FROM Flashcards`);
-
-    return res.json(flashcards);
-  } catch (err) {
-    console.error("Error fetching flashcards:", err);
-    return res.status(500).json({
-      message: "Something went wrong. Please try again.",
-    });
-  }
-});
-
 // ---- RANDOM FLASHCARDS ----
 app.get("/api/randomFlashcards", async (req, res) => {
   try {
@@ -483,6 +467,268 @@ app.get("/api/domainFlashcards", async (req, res) => {
   }
 });
 
+// ---- CREATE FLASHCARD DECK ----
+app.post("/api/createFlashcards", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+  const { deckTitle, flashcards } = req.body;
+
+  if (typeof deckTitle !== "string" || !deckTitle.trim()) {
+    return res.status(400).json({ message: "Deck title is required." });
+  }
+
+  if (deckTitle.trim().length > 200) {
+    return res
+      .status(400)
+      .json({ message: "Deck title must be 200 characters or fewer." });
+  }
+
+  if (!Array.isArray(flashcards) || flashcards.length === 0) {
+    return res
+      .status(400)
+      .json({ message: "Please add at least one flashcard." });
+  }
+
+  for (const card of flashcards) {
+    if (
+      typeof card.front !== "string" ||
+      typeof card.back !== "string" ||
+      !card.front.trim() ||
+      !card.back.trim()
+    ) {
+      return res.status(400).json({
+        message: "All flashcards must have both front and back text.",
+      });
+    }
+
+    if (card.front.trim().length > 500 || card.back.trim().length > 500) {
+      return res.status(400).json({
+        message:
+          "Flashcard front and back text must be 500 characters or fewer.",
+      });
+    }
+  }
+
+  let connection;
+  try {
+    connection = await pool.getConnection();
+    await connection.beginTransaction();
+
+    const [deckResult] = await connection.query(
+      "INSERT INTO UserDecks (userId, deckTitle) VALUES (?, ?)",
+      [userId, deckTitle.trim()],
+    );
+    const deckId = deckResult.insertId;
+
+    const cardValues = flashcards.map((card, index) => [
+      deckId,
+      card.front.trim(),
+      card.back.trim(),
+      index + 1,
+    ]);
+
+    await connection.query(
+      "INSERT INTO UserFlashcards (deckId, flashcardFront, flashcardBack, cardOrder) VALUES ?",
+      [cardValues],
+    );
+
+    await connection.commit();
+
+    return res.status(201).json({
+      message: "Flashcard deck created successfully",
+      deckId,
+    });
+  } catch (err) {
+    if (connection) await connection.rollback();
+    console.error("Error creating flashcard deck:", err);
+    return res
+      .status(500)
+      .json({ message: "Something went wrong. Please try again." });
+  } finally {
+    if (connection) connection.release();
+  }
+});
+
+// ---- VIEW USER DECKS ----
+app.get("/api/viewUserDecks", requireAuth, async (req, res) => {
+  try {
+    const [userDecks] = await pool.query(
+      `SELECT ud.deckId, ud.userId, ud.deckTitle, COUNT(uf.userFlashcardId) AS cardCount
+       FROM UserDecks ud
+       LEFT JOIN UserFlashcards uf ON ud.deckId = uf.deckId
+       WHERE ud.userId = ?
+       GROUP BY ud.deckId, ud.userId, ud.deckTitle
+       ORDER BY ud.deckId DESC`,
+      [req.session.userId],
+    );
+
+    return res.json(userDecks);
+  } catch (err) {
+    console.error("Error fetching user decks:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  }
+});
+
+// ---- GET USER DECK ----
+app.get("/api/getUserDecks/:deckId", requireAuth, async (req, res) => {
+  const deckId = Number(req.params.deckId);
+  if (!Number.isSafeInteger(deckId) || deckId < 1) {
+    return res.status(400).json({ message: "Invalid deck ID." });
+  }
+  try {
+    const [decks] = await pool.query(
+      "SELECT deckId, deckTitle FROM UserDecks WHERE deckId = ? AND userId = ?",
+      [deckId, req.session.userId],
+    );
+
+    if (decks.length === 0) {
+      return res.status(404).json({ message: "Deck not found." });
+    }
+
+    const [flashcards] = await pool.query(
+      `SELECT userFlashcardId AS flashcardId, flashcardFront, flashcardBack, cardOrder
+       FROM UserFlashcards
+       WHERE deckId = ?
+       ORDER BY cardOrder ASC`,
+      [deckId],
+    );
+
+    return res.json({ deck: decks[0], flashcards });
+  } catch (err) {
+    console.error("Error fetching user deck flashcards:", err);
+    return res
+      .status(500)
+      .json({ message: "Something went wrong. Please try again." });
+  }
+});
+
+// ---- DELETE USER DECK ----
+app.delete("/api/deleteUserDeck/:deckId", requireAuth, async (req, res) => {
+  const deckId = Number(req.params.deckId);
+  if (!Number.isSafeInteger(deckId) || deckId < 1) {
+    return res.status(400).json({ message: "Invalid deck ID." });
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+
+    const [decks] = await connection.query(
+      "SELECT deckId FROM UserDecks WHERE deckId = ? AND userId = ?",
+      [deckId, req.session.userId],
+    );
+
+    if (decks.length === 0) {
+      await connection.rollback();
+      return res.status(404).json({ message: "Deck not found." });
+    }
+
+    await connection.query("DELETE FROM UserFlashcards WHERE deckId = ?", [
+      deckId,
+    ]);
+
+    await connection.query(
+      "DELETE FROM UserDecks WHERE deckId = ? AND userId = ?",
+      [deckId, req.session.userId],
+    );
+
+    await connection.commit();
+    return res.json({ message: "Deck deleted successfully." });
+  } catch (err) {
+    await connection.rollback();
+    console.error("Error deleting user deck:", err);
+    return res.status(500).json({
+      message: "Something went wrong. Please try again.",
+    });
+  } finally {
+    connection.release();
+  }
+});
+
+// ---- UPDATE EXISTING USER DECK ----
+app.put("/api/updateUserDeck/:deckId", requireAuth, async (req, res) => {
+  const deckId = Number(req.params.deckId);
+  if (!Number.isSafeInteger(deckId) || deckId < 1) {
+    return res.status(400).json({ message: "Invalid deck ID." });
+  }
+
+  const deckTitle =
+    typeof req.body.deckTitle === "string" ? req.body.deckTitle.trim() : "";
+  const flashcards = Array.isArray(req.body.flashcards)
+    ? req.body.flashcards
+    : [];
+
+  if (!deckTitle || deckTitle.length > 255) {
+    return res
+      .status(400)
+      .json({ message: "Deck title is required (max 255 characters)." });
+  }
+
+  if (flashcards.length === 0) {
+    return res
+      .status(400)
+      .json({ message: "At least one flashcard is required." });
+  }
+
+  const validCards = flashcards.map((card) => ({
+    front: typeof card.front === "string" ? card.front.trim() : "",
+    back: typeof card.back === "string" ? card.back.trim() : "",
+  }));
+
+  if (validCards.some((c) => !c.front || !c.back)) {
+    return res
+      .status(400)
+      .json({ message: "All flashcards must have front and back text." });
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+
+    const [decks] = await connection.query(
+      "SELECT deckId FROM UserDecks WHERE deckId = ? AND userId = ?",
+      [deckId, req.session.userId],
+    );
+
+    if (decks.length === 0) {
+      await connection.rollback();
+      return res.status(404).json({ message: "Deck not found." });
+    }
+
+    await connection.query(
+      "UPDATE UserDecks SET deckTitle = ? WHERE deckId = ? AND userId = ?",
+      [deckTitle, deckId, req.session.userId],
+    );
+
+    await connection.query("DELETE FROM UserFlashcards WHERE deckId = ?", [
+      deckId,
+    ]);
+
+    const values = validCards.map((card, index) => [
+      deckId,
+      card.front,
+      card.back,
+      index + 1,
+    ]);
+
+    await connection.query(
+      "INSERT INTO UserFlashcards (deckId, flashcardFront, flashcardBack, cardOrder) VALUES ?",
+      [values],
+    );
+
+    await connection.commit();
+    return res.json({ message: "Deck updated successfully." });
+  } catch (err) {
+    await connection.rollback();
+    console.error("Error updating user deck:", err);
+    return res
+      .status(500)
+      .json({ message: "Something went wrong. Please try again." });
+  } finally {
+    connection.release();
+  }
+});
 // Retrieve the logged-in user's exam date
 app.get("/api/examDate", requireAuth, async (req, res) => {
   const userId = req.session.userId;
