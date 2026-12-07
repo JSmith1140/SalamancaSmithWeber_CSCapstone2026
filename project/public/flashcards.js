@@ -1,64 +1,3 @@
-// flashcards-home.html javascript
-const startFlashcardsButton = document.getElementById("startFlashcardsButton");
-
-if (startFlashcardsButton) {
-  const typeButtons = document.querySelectorAll("[data-flashcards-type]");
-  const limitPills = document.querySelectorAll(".limit-pill");
-  const selectionMessage = document.getElementById("selectionMessage");
-
-  let selectedType = null;
-  let selectedLimit = "10";
-
-  typeButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      typeButtons.forEach((btn) => {
-        btn.setAttribute("aria-pressed", "false");
-        btn.classList.remove("ring-4", "ring-gray-900", "ring-offset-2");
-        btn.style.outline = "none";
-      });
-
-      button.setAttribute("aria-pressed", "true");
-      button.classList.add("ring-4", "ring-gray-900", "ring-offset-2");
-      button.style.outline = "3px solid #111827";
-      button.style.outlineOffset = "3px";
-
-      selectedType = button.dataset.flashcardsType;
-      if (selectionMessage) selectionMessage.textContent = "";
-    });
-  });
-
-  limitPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      limitPills.forEach((p) => {
-        p.setAttribute("aria-pressed", "false");
-        p.classList.remove(
-          "bg-green-100",
-          "text-green-800",
-          "border-green-700",
-        );
-        p.classList.add("bg-white", "text-gray-800", "border-gray-300");
-      });
-
-      pill.setAttribute("aria-pressed", "true");
-      pill.classList.remove("bg-white", "text-gray-800", "border-gray-300");
-      pill.classList.add("bg-green-100", "text-green-800", "border-green-700");
-
-      selectedLimit = pill.dataset.limit;
-    });
-  });
-
-  startFlashcardsButton.addEventListener("click", () => {
-    if (!selectedType) {
-      if (selectionMessage) {
-        selectionMessage.textContent = "Please select all options";
-      }
-      return;
-    }
-
-    window.location.href = `flashcards.html?type=${encodeURIComponent(selectedType)}&limit=${encodeURIComponent(selectedLimit)}`;
-  });
-}
-
 // flashcards.html javascript
 const flashcardsInner = document.getElementById("flashcardsInner");
 
@@ -78,8 +17,13 @@ if (flashcardsInner) {
 
   function getFlashcardsEndpoint() {
     const params = new URLSearchParams(window.location.search);
+    const deckId = params.get("deckId");
     const type = params.get("type");
     const limit = params.get("limit") || "10";
+
+    if (deckId) {
+      return `/api/getUserDecks/${encodeURIComponent(deckId)}`;
+    }
 
     if (type && type !== "random") {
       return `/api/domainFlashcards?domain=${encodeURIComponent(type)}&limit=${encodeURIComponent(limit)}`;
@@ -97,7 +41,8 @@ if (flashcardsInner) {
         throw new Error(`Request failed: ${response.status}`);
       }
 
-      flashcards = await response.json();
+      const data = await response.json();
+      flashcards = Array.isArray(data) ? data : data.flashcards;
 
       if (flashcards.length === 0) {
         flashcardsMessage.textContent = "No flashcards are available.";
