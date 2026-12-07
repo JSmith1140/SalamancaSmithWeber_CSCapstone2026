@@ -46,10 +46,21 @@
               </a>
             </div>
 
-            <span
-              id="welcomeUser"
-              class="ml-auto text-sm font-medium text-gray-700"
-            ></span>
+            <div class="ml-auto flex items-center gap-3">
+              <span
+                id="welcomeUser"
+                class="text-sm font-medium text-gray-700"
+              ></span>
+
+              <button
+                id="logoutButton"
+                type="button"
+                class="flex items-center gap-3 rounded-lg border border-green-700 px-6 py-3 text-sm font-semibold bg-green-700 text-white transition hover:bg-green-800"
+              >
+                <img src="images/logout.png" alt="" class="w-4 h-4" />
+                <span>Sign out</span>
+              </button>
+            </div>
           </div>
         </nav>
 
@@ -425,28 +436,9 @@
       </div>
     </div>
     <script>
-      // Display welcome message for the logged-in user
-      async function loadWelcomeMessage() {
-        const welcomeUser = document.getElementById("welcomeUser");
-
-        if (!welcomeUser) return;
-
-        try {
-          const response = await fetch("/api/me");
-
-          if (!response.ok) {
-            throw new Error("Failed to load user information");
-          }
-
-          const user = await response.json();
-
-          welcomeUser.textContent = `Welcome back, ${user.firstName}!`;
-        } catch (error) {
-          console.error("Error loading welcome message:", error);
-        }
-      }
-
       loadWelcomeMessage();
     </script>
+    <script src="logout.js"></script>
+    <script src="welcome.js"></script>
   </body>
 </html>
