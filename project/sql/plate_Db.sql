@@ -85,3 +85,20 @@ CREATE TABLE IF NOT EXISTS ExamDate (
     PRIMARY KEY(examDateId, userId),
     FOREIGN KEY (userId) REFERENCES Users(userId)
     );
+
+CREATE TABLE IF NOT EXISTS QuizHistory (
+    quizId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL,
+    quizType ENUM('domain', 'random', 'practiceExam') NOT NULL,
+    domainId INT,
+    totalQuestions INT NOT NULL,
+    correctAnswers INT NOT NULL,
+    completedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (quizId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (domainId) REFERENCES Domains(domainId)
+        ON UPDATE CASCADE ON DELETE SET NULL,
+    CHECK (totalQuestions > 0),
+    CHECK (correctAnswers >= 0 AND correctAnswers <= totalQuestions)
+);
