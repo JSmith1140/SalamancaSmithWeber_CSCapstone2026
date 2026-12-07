@@ -985,6 +985,41 @@ app.get("/api/quizAttempts/recent", requireAuth, async (req, res) => {
   }
 });
 
+// ---- CONFIDENCE PULSE ----
+app.post("/api/confidencePulse", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+  const { confidenceRating } = req.body;
+
+  // Validate confidence rating
+  if (
+    !Number.isInteger(confidenceRating) ||
+    confidenceRating < 1 ||
+    confidenceRating > 5
+  ) {
+    return res.status(400).json({
+      message: "Invalid confidence rating.",
+    });
+  }
+
+  try {
+    await pool.query(
+      `INSERT INTO ConfidencePulse (userId, confidenceRating)
+       VALUES (?, ?)`,
+      [userId, confidenceRating],
+    );
+
+    res.status(201).json({
+      message: "Confidence rating saved successfully.",
+    });
+  } catch (error) {
+    console.error("Error saving confidence rating:", error);
+
+    res.status(500).json({
+      message: "Unable to save confidence rating.",
+    });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });

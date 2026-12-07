@@ -121,3 +121,15 @@ CREATE TABLE IF NOT EXISTS QuizHistory (
     CHECK (totalQuestions > 0),
     CHECK (correctAnswers >= 0 AND correctAnswers <= totalQuestions)
 );
+
+CREATE TABLE IF NOT EXISTS ConfidencePulse (
+    pulseId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL,
+    confidenceRating INT NOT NULL,
+    submittedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (pulseId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CHECK (confidenceRating BETWEEN 1 AND 5)
+);
