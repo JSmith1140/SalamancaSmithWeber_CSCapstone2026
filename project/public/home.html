@@ -55,6 +55,22 @@
                 Contact Us
               </a>
             </div>
+
+            <div class="ml-auto flex items-center gap-3">
+              <span
+                id="welcomeUser"
+                class="text-sm font-medium text-gray-700"
+              ></span>
+
+              <button
+                id="logoutButton"
+                type="button"
+                class="flex items-center gap-3 rounded-lg border border-green-700 px-6 py-3 text-sm font-semibold bg-green-700 text-white transition hover:bg-green-800"
+              >
+                <img src="images/logout.png" alt="" class="w-4 h-4" />
+                <span>Sign out</span>
+              </button>
+            </div>
           </div>
         </nav>
 
@@ -650,5 +666,7 @@
       loadNote();
       loadRecentQuizzes();
     </script>
+    <script src="logout.js"></script>
+    <script src="welcome.js"></script>
   </body>
 </html>
