@@ -880,6 +880,103 @@ app.put("/api/notes", (req, res) => {
   });
 });
 
+// ---- SAVE COMPLETED QUIZ ----
+app.post("/api/quizAttempts", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  const { quizType, domainId, totalQuestions, correctAnswers } = req.body;
+
+  // Validate quiz type
+  const validQuizTypes = ["domain", "random", "practiceExam"];
+
+  if (!validQuizTypes.includes(quizType)) {
+    return res.status(400).json({
+      message: "Invalid quiz type.",
+    });
+  }
+
+  // Validate quiz score
+  if (
+    !Number.isInteger(totalQuestions) ||
+    totalQuestions <= 0 ||
+    !Number.isInteger(correctAnswers) ||
+    correctAnswers < 0 ||
+    correctAnswers > totalQuestions
+  ) {
+    return res.status(400).json({
+      message: "Invalid quiz results.",
+    });
+  }
+
+  // Validate domain ID for domain quizzes
+  if (quizType === "domain" && (!Number.isInteger(domainId) || domainId < 1)) {
+    return res.status(400).json({
+      message: "Invalid domain ID.",
+    });
+  }
+
+  try {
+    const [result] = await pool.query(
+      `INSERT INTO QuizHistory
+       (userId, quizType, domainId, totalQuestions, correctAnswers)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        userId,
+        quizType,
+        quizType === "domain" ? domainId : null,
+        totalQuestions,
+        correctAnswers,
+      ],
+    );
+
+    console.log("Quiz saved for user:", userId);
+
+    res.status(201).json({
+      message: "Quiz history saved successfully.",
+      quizId: result.insertId,
+    });
+  } catch (error) {
+    console.error("Error saving quiz history:", error);
+
+    res.status(500).json({
+      message: "Unable to save quiz history.",
+    });
+  }
+});
+
+// ---- RETRIEVE RECENT QUIZ HISTORY ----
+app.get("/api/quizAttempts/recent", requireAuth, async (req, res) => {
+  const userId = req.session.userId;
+
+  try {
+    const [rows] = await pool.query(
+      `SELECT
+         q.quizId,
+         q.quizType,
+         q.domainId,
+         d.domainName,
+         q.totalQuestions,
+         q.correctAnswers,
+         q.completedAt
+       FROM QuizHistory q
+       LEFT JOIN Domains d
+         ON q.domainId = d.domainId
+       WHERE q.userId = ?
+       ORDER BY q.completedAt DESC, q.quizId DESC
+       LIMIT 10`,
+      [userId],
+    );
+
+    res.json(rows);
+  } catch (error) {
+    console.error("Error retrieving quiz history:", error);
+
+    res.status(500).json({
+      message: "Unable to retrieve quiz history.",
+    });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });

@@ -30,6 +30,7 @@ loadWelcomeMessage();
 let questions = [];
 let currentQuestionIndex = 0;
 let selectedAnswers = [];
+quizSubmitted = false;
 
 nextButton.addEventListener("click", () => {
   // Require an answer to move forward
@@ -207,7 +208,13 @@ function buildReviewCard(question, chosen, number) {
 }
 
 // Show quiz results and review of missed questions
-function showResults() {
+async function showResults() {
+  // Prevent duplicate submissions
+  if (quizSubmitted) return;
+
+  quizSubmitted = true;
+  nextButton.disabled = true;
+
   let score = 0;
   const missed = [];
 
@@ -219,6 +226,29 @@ function showResults() {
       missed.push({ question, chosen });
     }
   });
+
+  // Determine the type of quiz completed
+  const selectedType = new URLSearchParams(window.location.search).get("type");
+
+  const quizType = selectedType === "random" ? "random" : "domain";
+
+  const domainId = quizType === "domain" ? Number(selectedType) : null;
+
+  // Save quiz results to the database
+  quizMessage.textContent = "Saving quiz results...";
+
+  const saved = await saveQuizHistory(
+    quizType,
+    domainId,
+    questions.length,
+    score,
+  );
+
+  if (saved) {
+    quizMessage.textContent = "Quiz results saved to your history!";
+  } else {
+    quizMessage.textContent = "Unable to save quiz history.";
+  }
 
   questionProgress.textContent = "Quiz complete";
   nextButton.hidden = true;
@@ -291,6 +321,39 @@ function saveResultsAsPdf() {
   window.print();
 
   document.title = originalTitle;
+}
+
+// Save completed quiz to the user's history
+async function saveQuizHistory(
+  quizType,
+  domainId,
+  totalQuestions,
+  correctAnswers,
+) {
+  try {
+    const response = await fetch("/api/quizAttempts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        quizType,
+        domainId,
+        totalQuestions,
+        correctAnswers,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+
+    console.log("Quiz history saved successfully.");
+    return true;
+  } catch (error) {
+    console.error("Error saving quiz history:", error);
+    return false;
+  }
 }
 
 startQuiz();
