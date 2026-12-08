@@ -371,6 +371,7 @@ function showResults() {
     perfect.className = "text-green-700 font-medium";
     perfect.textContent = "Perfect score! No incorrect answers.";
     questionCard.appendChild(perfect);
+    questionContainer.appendChild(questionCard);
   } else {
     const missedHeading = document.createElement("h4");
     missedHeading.className = "mt-4 text-xl font-semibold text-gray-900";
