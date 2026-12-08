@@ -3,7 +3,7 @@ const flashcardSection = document.getElementById("flashcardSection");
 const flashcardTextId = document.getElementById("flashcardTextId");
 const addFlashcard = document.getElementById("addFlashcard");
 const createFlashcardDeck = document.getElementById("createFlashcardDeck");
-const deckTitleInput = document.getElementById("deckTitle"); // Make sure your title <input> has id="deckTitle"
+const deckTitleInput = document.getElementById("deckTitle");
 const flashcardsErrorMsg = document.getElementById("flashcardsErrorMsg");
 
 let flashcardCount = 0;
@@ -51,13 +51,13 @@ function createFlashcard(frontText = "", backText = "") {
   flashcardBackText.className = "mt-6";
 
   flashcardFront.type = "text";
-  flashcardFront.maxLength = 500;
+  flashcardFront.maxLength = 100;
   flashcardFront.value = frontText;
   flashcardFront.className =
     "flashcard-front rounded-lg border border-gray-300 p-2 w-full";
 
   flashcardBack.type = "text";
-  flashcardBack.maxLength = 500;
+  flashcardBack.maxLength = 100;
   flashcardBack.value = backText;
   flashcardBack.className =
     "flashcard-back rounded-lg border border-gray-300 p-2 w-full";

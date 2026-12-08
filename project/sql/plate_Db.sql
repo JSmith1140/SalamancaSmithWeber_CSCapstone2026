@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS Flashcards (
 CREATE TABLE IF NOT EXISTS UserDecks (
     deckId INT AUTO_INCREMENT NOT NULL,
     userId INT NOT NULL,
-    deckTitle VARCHAR(200) NOT NULL,
+    deckTitle VARCHAR(50) NOT NULL,
     PRIMARY KEY (deckId),
     FOREIGN KEY (userId) REFERENCES Users(userId)
         ON UPDATE CASCADE ON DELETE CASCADE
@@ -82,8 +82,8 @@ CREATE TABLE IF NOT EXISTS UserDecks (
 CREATE TABLE IF NOT EXISTS UserFlashcards (
 	userFlashcardId INT AUTO_INCREMENT NOT NULL,
     deckId INT NOT NULL,
-    flashcardFront VARCHAR (500) NOT NULL,
-    flashcardBack VARCHAR (500) NOT NULL,
+    flashcardFront VARCHAR (100) NOT NULL,
+    flashcardBack VARCHAR (100) NOT NULL,
     cardOrder INT NOT NULL,
     PRIMARY KEY (userFlashcardId),
     FOREIGN KEY (deckId) REFERENCES UserDecks(deckId)
@@ -104,3 +104,32 @@ CREATE TABLE IF NOT EXISTS ExamDate (
     PRIMARY KEY(examDateId, userId),
     FOREIGN KEY (userId) REFERENCES Users(userId)
     );
+
+CREATE TABLE IF NOT EXISTS QuizHistory (
+    quizId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL,
+    quizType ENUM('domain', 'random', 'practiceExam') NOT NULL,
+    domainId INT,
+    totalQuestions INT NOT NULL,
+    correctAnswers INT NOT NULL,
+    completedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (quizId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+        ON UPDATE CASCADE ON DELETE CASCADE,
+    FOREIGN KEY (domainId) REFERENCES Domains(domainId)
+        ON UPDATE CASCADE ON DELETE SET NULL,
+    CHECK (totalQuestions > 0),
+    CHECK (correctAnswers >= 0 AND correctAnswers <= totalQuestions)
+);
+
+CREATE TABLE IF NOT EXISTS ConfidencePulse (
+    pulseId INT AUTO_INCREMENT NOT NULL,
+    userId INT NOT NULL,
+    confidenceRating INT NOT NULL,
+    submittedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (pulseId),
+    FOREIGN KEY (userId) REFERENCES Users(userId)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CHECK (confidenceRating BETWEEN 1 AND 5)
+);
