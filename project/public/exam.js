@@ -252,7 +252,8 @@ function showResults() {
     }
   });
 
-  questionProgress.textContent = "Exam complete";
+  questionProgress.textContent = "Exam Complete";
+  questionProgress.className = "font-semibold text-3xl mb-5";
   nextButton.hidden = true;
   questionContainer.replaceChildren();
 
@@ -273,6 +274,10 @@ function showResults() {
 
   const domainCard = document.createElement("div");
   domainCard.className =
+    "mt-6 space-y-4 rounded-xl border-2 border-gray-300 bg-white p-6 shadow-sm";
+
+  const questionCard = document.createElement("div");
+  questionCard.className =
     "mt-6 space-y-4 rounded-xl border-2 border-gray-300 bg-white p-6 shadow-sm";
 
   const domainScoreHeading = document.createElement("h4");
@@ -365,18 +370,26 @@ function showResults() {
     const perfect = document.createElement("p");
     perfect.className = "text-green-700 font-medium";
     perfect.textContent = "Perfect score! No incorrect answers.";
-    questionContainer.appendChild(perfect);
+    questionCard.appendChild(perfect);
   } else {
     const missedHeading = document.createElement("h4");
-    missedHeading.className = "mt-4 text-lg font-semibold text-gray-900";
+    missedHeading.className = "mt-4 text-xl font-semibold text-gray-900";
     missedHeading.textContent = "Questions You Missed";
-    questionContainer.appendChild(missedHeading);
+    questionCard.appendChild(missedHeading);
 
     missed.forEach(({ question, chosen }) => {
       const number = questions.indexOf(question) + 1;
-      questionContainer.appendChild(buildReviewCard(question, chosen, number));
+      questionCard.appendChild(buildReviewCard(question, chosen, number));
+      questionContainer.appendChild(questionCard);
     });
   }
+  const buttonRow = document.createElement("div");
+  buttonRow.className = "mt-6 flex flex-wrap gap-3 print:hidden";
+
+  buttonRow.style.display = "flex";
+  buttonRow.style.flexWrap = "wrap";
+  buttonRow.style.gap = "12px";
+  buttonRow.style.marginTop = "24px";
 
   const exitExam = document.createElement("button");
   exitExam.type = "button";
@@ -386,7 +399,29 @@ function showResults() {
   exitExam.addEventListener("click", () => {
     window.location.href = "quiz.html";
   });
-  questionContainer.appendChild(exitExam);
+
+  const pdfBtn = document.createElement("button");
+  pdfBtn.type = "button";
+  pdfBtn.className =
+    "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
+  pdfBtn.textContent = "Save as PDF";
+  pdfBtn.addEventListener("click", saveResultsAsPdf);
+
+  buttonRow.append(exitExam, pdfBtn);
+  questionContainer.appendChild(buttonRow);
+}
+
+// Save the exam results as a PDF using the browser's print functionality
+function saveResultsAsPdf() {
+  const originalTitle = document.title;
+  const date = new Date().toISOString().slice(0, 10);
+
+  // The browser uses the page title as the default PDF filename
+  document.title = `PLATE Exam Results ${date}`;
+
+  window.print();
+
+  document.title = originalTitle;
 }
 
 startExam();
