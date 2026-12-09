@@ -133,3 +133,4 @@ CREATE TABLE IF NOT EXISTS ConfidencePulse (
         ON DELETE CASCADE,
     CHECK (confidenceRating BETWEEN 1 AND 5)
 );
+
