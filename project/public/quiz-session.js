@@ -99,6 +99,18 @@ async function startQuiz() {
   }
 }
 
+// Change next button from gray to green if answer is selected
+function updateNextButton() {
+  const hasAnswer =
+    selectedAnswers[currentQuestionIndex] !== null && !quizSubmitted;
+
+  nextButton.disabled = !hasAnswer;
+
+  nextButton.className = hasAnswer
+    ? "mt-6 rounded-lg bg-green-700 hover:bg-green-800 px-6 py-3 font-semibold text-white cursor-pointer"
+    : "mt-6 rounded-lg bg-gray-300 px-6 py-3 font-semibold text-gray-500 cursor-not-allowed";
+}
+
 // Display the current question and its possible answers
 function displayQuestion() {
   const question = questions[currentQuestionIndex];
@@ -126,6 +138,8 @@ function displayQuestion() {
     radio.addEventListener("change", () => {
       selectedAnswers[currentQuestionIndex] = answer;
       quizMessage.textContent = "";
+
+      updateNextButton();
     });
 
     const answerText = document.createElement("span");
@@ -140,6 +154,8 @@ function displayQuestion() {
   nextButton.hidden = false;
   nextButton.textContent =
     currentQuestionIndex === questions.length - 1 ? "Submit Quiz" : "Next";
+
+  updateNextButton();
 }
 
 function normalize(value) {
