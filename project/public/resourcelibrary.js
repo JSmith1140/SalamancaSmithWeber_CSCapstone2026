@@ -220,6 +220,7 @@ function closeFilterModal() {
   filterBtn?.focus();
 }
 
+// filter modal opens when user clicks filter button
 filterBtn?.addEventListener("click", openFilterModal);
 
 document
