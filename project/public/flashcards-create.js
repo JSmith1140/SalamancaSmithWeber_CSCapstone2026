@@ -8,6 +8,11 @@ const flashcardsErrorMsg = document.getElementById("flashcardsErrorMsg");
 
 let flashcardCount = 0;
 
+/**
+ * Create flashcard function
+ * @param {*} frontText
+ * @param {*} backText
+ */
 function createFlashcard(frontText = "", backText = "") {
   flashcardCount++;
 
@@ -74,22 +79,26 @@ function createFlashcard(frontText = "", backText = "") {
 
   flashcardSection.appendChild(flashcardContainer);
 
+  // remove flashcard btn
   removeFlashcard.addEventListener("click", () => {
     flashcardContainer.remove();
     updateFlashcardNumbers();
   });
 
+  // user starts dragging
   reorderFlashcard.addEventListener("pointerdown", (e) => {
     e.preventDefault();
 
     document.body.style.cursor = "grabbing";
     reorderFlashcard.style.cursor = "grabbing";
 
+    // get the flashcards position
     const rect = flashcardContainer.getBoundingClientRect();
     const offsetY = e.clientY - rect.top;
     let currentClientY = e.clientY;
     let scrollFrameId = null;
 
+    // placeholder flashcard UI
     const placeholder = document.createElement("div");
     placeholder.style.height = `${rect.height}px`;
     placeholder.style.marginBottom = "1.5rem";
@@ -110,6 +119,7 @@ function createFlashcard(frontText = "", backText = "") {
       transform: "scale(1.01)",
     });
 
+    // update placeholder position when user moves flashcard around
     const updatePlaceholderPosition = (y) => {
       const afterElement = getDragAfterElement(flashcardSection, y);
       if (afterElement == null) {
@@ -122,6 +132,7 @@ function createFlashcard(frontText = "", backText = "") {
     const edgeThreshold = 100;
     const maxScrollSpeed = 10;
 
+    // auto scroll so user can go up and down the page easily
     const autoScroll = () => {
       const viewportHeight = window.innerHeight;
       let scrollDelta = 0;
@@ -151,6 +162,7 @@ function createFlashcard(frontText = "", backText = "") {
       updatePlaceholderPosition(currentClientY);
     };
 
+    // Detects when the user lets go of the mouse
     const onPointerUp = () => {
       cancelAnimationFrame(scrollFrameId);
       document.removeEventListener("pointermove", onPointerMove);
@@ -182,7 +194,14 @@ function createFlashcard(frontText = "", backText = "") {
   });
 }
 
+/**
+ *
+ * @param {*} container
+ * @param {*} y
+ * @returns
+ */
 function getDragAfterElement(container, y) {
+  // collect all the cards not being dragged
   const cards = [...container.querySelectorAll("section:not(.dragging)")];
 
   return cards.reduce(
@@ -200,6 +219,10 @@ function getDragAfterElement(container, y) {
   ).element;
 }
 
+/**
+ * Function that updates flashcard numbers on screen
+ * Updates for things like deleting and reordering
+ */
 function updateFlashcardNumbers() {
   const flashcardNumbers = document.querySelectorAll(".flashcard-number");
   flashcardNumbers.forEach((flashcard, index) => {
@@ -212,23 +235,28 @@ addFlashcard.type = "button";
 addFlashcard.textContent = "Add Flashcard";
 addFlashcard.className =
   "mt-6 flex block mx-auto rounded-lg text-green-700 bg-green-100 hover:bg-green-300 px-6 py-3 font-semibold cursor-pointer";
-addFlashcard.addEventListener("click", () => createFlashcard());
+addFlashcard.addEventListener("click", () => createFlashcard()); // add a new flashcard when clicked
 
 const params = new URLSearchParams(window.location.search);
 const editDeckId = params.get("deckId");
 
+/**
+ * Checks whether user is updating a deck or creating a new deck
+ * @returns
+ */
 async function initCreateOrEditPage() {
   if (!editDeckId) {
-    createFlashcard();
+    createFlashcard(); // user is creating a new deck
     return;
   }
 
+  // update text content if user is editing a deck
   flashcardTextId.textContent = "Update your Flashcard Deck";
   createFlashcardDeck.textContent = "Save Changes";
 
   try {
     const response = await fetch(
-      `/api/getUserDecks/${encodeURIComponent(editDeckId)}`,
+      `/api/getUserDecks/${encodeURIComponent(editDeckId)}`, // fetch the users deck from the server to edit
     );
 
     if (response.status === 401) {
@@ -249,11 +277,12 @@ async function initCreateOrEditPage() {
     }
 
     if (data.flashcards && data.flashcards.length > 0) {
+      // place users flashcards on the screen so they can edit them
       data.flashcards.forEach((card) => {
         createFlashcard(card.flashcardFront, card.flashcardBack);
       });
     } else {
-      createFlashcard();
+      createFlashcard(); // if no flashcards are present create one empty one
     }
   } catch (err) {
     console.error("Error loading deck to edit:", err);
@@ -261,6 +290,7 @@ async function initCreateOrEditPage() {
   }
 }
 
+// create flashcard deck logic
 createFlashcardDeck.addEventListener("click", async (e) => {
   e.preventDefault();
 
@@ -291,12 +321,14 @@ createFlashcardDeck.addEventListener("click", async (e) => {
   const originalText = createFlashcardDeck.textContent;
   createFlashcardDeck.textContent = editDeckId ? "Saving..." : "Creating...";
 
+  // edit or create api endpoint based on what user is doing
   const endpoint = editDeckId
     ? `/api/updateUserDeck/${encodeURIComponent(editDeckId)}`
     : "/api/createFlashcards";
   const method = editDeckId ? "PUT" : "POST";
 
   try {
+    // send the information to the server
     const response = await fetch(endpoint, {
       method,
       headers: {
@@ -325,6 +357,12 @@ createFlashcardDeck.addEventListener("click", async (e) => {
   }
 });
 
+/**
+ * Function to show error message
+ * Errors can be no deck title, unfinished flashcards, etc.
+ * @param {*} message
+ * @returns
+ */
 function showDeckError(message) {
   if (!flashcardsErrorMsg) return;
   flashcardsErrorMsg.textContent = message;

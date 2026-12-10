@@ -1,4 +1,4 @@
-// flashcards-home.html javascript
+/* Flashcards Home JS */
 const startFlashcardsButton = document.getElementById("startFlashcardsButton");
 const deleteModal = document.getElementById("deleteModal");
 const deleteModalMessage = document.getElementById("deleteModalMessage");
@@ -15,6 +15,7 @@ if (startFlashcardsButton) {
   let selectedType = null;
   let selectedLimit = "10";
 
+  // change UI for domain cards based on whats selected
   typeButtons.forEach((button) => {
     button.addEventListener("click", () => {
       typeButtons.forEach((btn) => {
@@ -33,6 +34,7 @@ if (startFlashcardsButton) {
     });
   });
 
+  // change pill colors based on whats selected
   limitPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       limitPills.forEach((p) => {
@@ -53,6 +55,7 @@ if (startFlashcardsButton) {
     });
   });
 
+  // start flashcards button event listener
   startFlashcardsButton.addEventListener("click", () => {
     if (!selectedType) {
       if (selectionMessage) {
@@ -60,17 +63,20 @@ if (startFlashcardsButton) {
       }
       return;
     }
-
+    // send user to flashcards.html with selected type and card limit
     window.location.href = `flashcards.html?type=${encodeURIComponent(selectedType)}&limit=${encodeURIComponent(selectedLimit)}`;
   });
 }
 
-// load user decks
+/**
+ * load user decks
+ * @returns
+ */
 async function loadUserDecks() {
   if (!loadUserDecksContainer) return;
 
   try {
-    const response = await fetch("/api/viewUserDecks");
+    const response = await fetch("/api/viewUserDecks"); // fetch user decks from server
 
     if (response.status === 401) {
       window.location.href = "/login.html";
@@ -82,7 +88,7 @@ async function loadUserDecks() {
     }
 
     const decks = await response.json();
-    renderUserDecks(decks);
+    renderUserDecks(decks); // render user decks
   } catch (err) {
     console.error("Error loading user decks:", err);
     loadUserDecksContainer.innerHTML = `
@@ -93,7 +99,11 @@ async function loadUserDecks() {
   }
 }
 
-// render user decks
+/**
+ * render user decks and create the UI for each deck
+ * @param {*} decks
+ * @returns
+ */
 function renderUserDecks(decks) {
   loadUserDecksContainer.innerHTML = "";
 
@@ -106,6 +116,7 @@ function renderUserDecks(decks) {
     return;
   }
 
+  // create the UI for each user deck
   decks.forEach((deck) => {
     const card = document.createElement("div");
     card.className =
@@ -150,6 +161,7 @@ function renderUserDecks(decks) {
       "rounded-lg border border-gray-300 bg-white px-6 py-2 text-sm font-semibold text-gray-800 transition hover:bg-gray-100 cursor-pointer";
     editBtn.textContent = "Edit";
 
+    // edit button moves user to create flashcards page
     editBtn.addEventListener("click", () => {
       window.location.href = `flashcards-create.html?deckId=${encodeURIComponent(deck.deckId)}`;
     });
@@ -160,6 +172,7 @@ function renderUserDecks(decks) {
       "rounded-lg bg-green-700 px-6 py-2 text-sm font-semibold text-white transition hover:bg-green-800 cursor-pointer";
     studyBtn.textContent = "Study";
 
+    // study button moves user to flashcards page
     studyBtn.addEventListener("click", () => {
       window.location.href = `flashcards.html?deckId=${encodeURIComponent(deck.deckId)}`;
     });
@@ -176,6 +189,7 @@ function renderUserDecks(decks) {
   });
 }
 
+// user can close delete modal by clicking outside the box
 if (deleteModal) {
   deleteModal.addEventListener("click", (e) => {
     if (e.target === deleteModal && !confirmDeleteBtn.disabled) {
@@ -184,6 +198,11 @@ if (deleteModal) {
   });
 }
 
+/**
+ * Opens delete modal to confirm deleting a deck
+ * @param {*} deck
+ * @param {*} cardElement
+ */
 function openDeleteModal(deck, cardElement) {
   deleteModalMessage.textContent = `Are you sure you want to delete ${deck.deckTitle}? All flashcards inside it will be permanently removed.`;
   deleteModalError.textContent = "";
@@ -214,7 +233,7 @@ function openDeleteModal(deck, cardElement) {
 
     try {
       const res = await fetch(
-        `/api/deleteUserDeck/${encodeURIComponent(deck.deckId)}`,
+        `/api/deleteUserDeck/${encodeURIComponent(deck.deckId)}`, // fetch deleteUserDeck api from server
         {
           method: "DELETE",
         },
@@ -227,7 +246,6 @@ function openDeleteModal(deck, cardElement) {
       cleanup();
       deleteModal.close();
 
-      // Smooth fade-out before removing from DOM
       cardElement.style.transition = "opacity 200ms ease, transform 200ms ease";
       cardElement.style.opacity = "0";
       cardElement.style.transform = "scale(0.97)";
@@ -253,4 +271,4 @@ function openDeleteModal(deck, cardElement) {
   deleteModal.addEventListener("cancel", onCancel);
 }
 
-loadUserDecks();
+loadUserDecks(); // load user decks upon user entering page

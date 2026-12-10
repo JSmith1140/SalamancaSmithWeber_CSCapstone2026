@@ -1,4 +1,4 @@
-// flashcards.html javascript
+/* Flashcards JS */
 const flashcardsInner = document.getElementById("flashcardsInner");
 
 if (flashcardsInner) {
@@ -15,6 +15,10 @@ if (flashcardsInner) {
   let currentFlashcardIndex = 0;
   let isFlipped = false;
 
+  /**
+   * Get either user decks, random, or domain specific flashcards
+   * @returns
+   */
   function getFlashcardsEndpoint() {
     const params = new URLSearchParams(window.location.search);
     const deckId = params.get("deckId");
@@ -22,16 +26,20 @@ if (flashcardsInner) {
     const limit = params.get("limit") || "10";
 
     if (deckId) {
-      return `/api/getUserDecks/${encodeURIComponent(deckId)}`;
+      return `/api/getUserDecks/${encodeURIComponent(deckId)}`; // fetch user decks from server
     }
 
     if (type && type !== "random") {
-      return `/api/domainFlashcards?domain=${encodeURIComponent(type)}&limit=${encodeURIComponent(limit)}`;
+      return `/api/domainFlashcards?domain=${encodeURIComponent(type)}&limit=${encodeURIComponent(limit)}`; // fetch domain flashcards from server
     }
 
-    return `/api/randomFlashcards?limit=${encodeURIComponent(limit)}`;
+    return `/api/randomFlashcards?limit=${encodeURIComponent(limit)}`; // fetch random flashcards from server
   }
 
+  /**
+   * start flashcards function that gets flashcards and displays them
+   * @returns
+   */
   async function startFlashcards() {
     try {
       const endpoint = getFlashcardsEndpoint();
@@ -58,7 +66,9 @@ if (flashcardsInner) {
     }
   }
 
-  // display the flashcards on the screen
+  /**
+   * UI function that displays flashcards on the screen
+   */
   function displayFlashcards() {
     const flashcard = flashcards[currentFlashcardIndex];
 
@@ -78,7 +88,10 @@ if (flashcardsInner) {
     flashcardsInner.style.transition = "";
   }
 
-  // flips flashcard from front to back
+  /**
+   * flips flashcards and changes text content
+   * @returns
+   */
   function flipFlashcards() {
     if (flashcards.length === 0) return;
 
@@ -87,6 +100,11 @@ if (flashcardsInner) {
     flipFlashcard.textContent = isFlipped ? "Show Front" : "Show Back";
   }
 
+  /**
+   * animates card with a fade in animation when user goes between cards
+   * @param {*} direction
+   * @returns
+   */
   function animateCard(direction) {
     if (!flashcardsArea) return;
     flashcardsArea.classList.remove("fadeInRight", "fadeInLeft");
@@ -96,6 +114,7 @@ if (flashcardsInner) {
     );
   }
 
+  // last flashcard listener
   lastFlashcard.addEventListener("click", () => {
     flashcardsMessage.textContent = "";
 
@@ -106,6 +125,7 @@ if (flashcardsInner) {
     }
   });
 
+  // next flashcard listener
   nextFlashcard.addEventListener("click", () => {
     flashcardsMessage.textContent = "";
 
@@ -118,14 +138,17 @@ if (flashcardsInner) {
 
   // keydown listener
   document.addEventListener("keydown", (event) => {
+    // arrow left key for last flashcard
     if (event.key === "ArrowLeft") {
       lastFlashcard.click();
     }
 
+    // arrow right key for next flashcard
     if (event.key === "ArrowRight") {
       nextFlashcard.click();
     }
 
+    // space bar to flip flashcard
     if (event.code === "Space" && event.target.tagName !== "BUTTON") {
       event.preventDefault();
       flipFlashcards();
@@ -134,5 +157,5 @@ if (flashcardsInner) {
 
   flashcardsInner.addEventListener("click", flipFlashcards);
   flipFlashcard.addEventListener("click", flipFlashcards);
-  startFlashcards();
+  startFlashcards(); // start flashcards when user enters page
 }

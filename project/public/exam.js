@@ -1,5 +1,4 @@
-console.log("exam.js loaded");
-
+/* Exam JS */
 const examArea = document.getElementById("examArea");
 const questionProgress = document.getElementById("questionProgress");
 const questionContainer = document.getElementById("questionContainer");
@@ -16,6 +15,10 @@ let timeLeft = 3 * 60 * 60;
 const timeRemaining = document.getElementById("timeRemaining");
 const timerDisplay = document.getElementById("timer");
 
+/**
+ * Updated the 3 hour timer and showResults when the timer hits 0
+ * @returns
+ */
 function updateTimer() {
   const hours = Math.floor(timeLeft / 3600);
   const minutes = Math.floor((timeLeft % 3600) / 60);
@@ -41,14 +44,16 @@ updateTimer();
 
 const timerInterval = setInterval(updateTimer, 1000);
 
+// Next button to move onto the next question
 nextButton.addEventListener("click", () => {
   examMessage.textContent = "";
 
+  // checks if current question is not last question
   if (currentQuestionIndex < questions.length - 1) {
-    currentQuestionIndex++;
+    currentQuestionIndex++; // move onto the next question and display
     displayQuestion();
   } else {
-    showResults();
+    showResults(); // show results if theres no more questions
   }
 });
 
@@ -58,7 +63,7 @@ async function startExam() {
   examMessage.textContent = "Loading exam questions...";
 
   try {
-    const response = await fetch("/api/exam");
+    const response = await fetch("/api/exam"); // recieve questions from server
 
     if (!response.ok) {
       throw new Error(`Request failed: ${response.status}`);
@@ -71,6 +76,7 @@ async function startExam() {
       return;
     }
 
+    // place every question into an array
     questions.forEach((question) => {
       question.possibleAnswers =
         typeof question.possibleAnswers === "string"
@@ -109,6 +115,7 @@ function displayQuestion() {
   questionProgress.className = "text-base text-xl font-semibold mb-5";
   questionContainer.replaceChildren();
 
+  // Create UI for every quetion
   question.possibleAnswers.forEach((answer, index) => {
     const label = document.createElement("label");
     label.className =
@@ -121,8 +128,9 @@ function displayQuestion() {
     radio.checked = selectedAnswers[currentQuestionIndex] === answer;
     radio.className = "h-4! w-4! p-0! m-0! shrink-0 accent-green-700";
 
+    // listen and save the users answer
     radio.addEventListener("change", () => {
-      selectedAnswers[currentQuestionIndex] = answer;
+      selectedAnswers[currentQuestionIndex] = answer; // place all answers into an array
       examMessage.textContent = "";
 
       updateNextButton();
@@ -210,14 +218,20 @@ function buildReviewCard(question, chosen, number) {
   return card;
 }
 
-//Show exam results and review of missed questions
+/**
+ * Function that shows the results of the exam once submitted
+ * Shows total score
+ * Shows score by domain
+ * Shows missed questions with explanations under each of them
+ * Exit Exam button and Save as PDF button
+ */
 function showResults() {
   clearInterval(timerInterval);
   if (timeRemaining) timeRemaining.style.display = "none";
   if (timerDisplay) timerDisplay.style.display = "none";
 
   if (timerDisplay) {
-    timerDisplay.classList.add("hidden");
+    timerDisplay.classList.add("hidden"); // hide timer
   }
 
   let score = 0;
@@ -231,6 +245,7 @@ function showResults() {
   let domain4Score = 0;
   let domain4Total = 0;
 
+  // check each question and tally up the score for each domain
   questions.forEach((question, i) => {
     const chosen = selectedAnswers[i];
     const isCorrect = normalize(chosen) === normalize(question.questionAnswer);
@@ -257,6 +272,7 @@ function showResults() {
   nextButton.hidden = true;
   questionContainer.replaceChildren();
 
+  // calculate all score percentages
   const percent = Math.round((score / questions.length) * 100);
   const domain1Percent =
     domain1Total > 0 ? Math.round((domain1Score / domain1Total) * 100) : 0;
@@ -287,6 +303,7 @@ function showResults() {
 
   domainCard.appendChild(domainScoreHeading);
 
+  // array containing all needed values for each domain
   const domains = [
     {
       label: "Domain 1",
@@ -314,6 +331,7 @@ function showResults() {
     },
   ];
 
+  // for each domain create the UI and display the scores
   domains.forEach(({ label, score, total, pct }) => {
     const wrapper = document.createElement("div");
     wrapper.style.marginTop = "12px";
@@ -350,6 +368,7 @@ function showResults() {
     const barFill = document.createElement("div");
     barFill.style.height = "100%";
     barFill.style.width = `${pct}%`;
+    // change color based on grade
     if (pct < 50) {
       barFill.style.backgroundColor = "#e11d48";
     } else if (pct < 80) {
@@ -367,6 +386,7 @@ function showResults() {
   questionContainer.appendChild(domainCard);
 
   if (missed.length === 0) {
+    // UI for if user gets a perfect score
     const perfect = document.createElement("p");
     perfect.className = "text-green-700 font-medium";
     perfect.textContent = "Perfect score! No incorrect answers.";
@@ -378,6 +398,7 @@ function showResults() {
     missedHeading.textContent = "Questions You Missed";
     questionCard.appendChild(missedHeading);
 
+    // display each missed question
     missed.forEach(({ question, chosen }) => {
       const number = questions.indexOf(question) + 1;
       questionCard.appendChild(buildReviewCard(question, chosen, number));
@@ -392,21 +413,23 @@ function showResults() {
   buttonRow.style.gap = "12px";
   buttonRow.style.marginTop = "24px";
 
+  // Exit exam button
   const exitExam = document.createElement("button");
   exitExam.type = "button";
   exitExam.className =
     "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
   exitExam.textContent = "Exit Exam";
   exitExam.addEventListener("click", () => {
-    window.location.href = "quiz.html";
+    window.location.href = "quiz.html"; // when clicked bring user back to quiz.html
   });
 
+  // PDF button
   const pdfBtn = document.createElement("button");
   pdfBtn.type = "button";
   pdfBtn.className =
     "mt-4 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800";
   pdfBtn.textContent = "Save as PDF";
-  pdfBtn.addEventListener("click", saveResultsAsPdf);
+  pdfBtn.addEventListener("click", saveResultsAsPdf); // when clicked display call saveResultsAsPdf function
 
   buttonRow.append(exitExam, pdfBtn);
   questionContainer.appendChild(buttonRow);
@@ -425,4 +448,5 @@ function saveResultsAsPdf() {
   document.title = originalTitle;
 }
 
+// start exam when user enters the page
 startExam();
