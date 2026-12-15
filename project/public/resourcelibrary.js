@@ -161,8 +161,10 @@ function renderGrids(resources) {
       link.textContent = "View Video";
     } else if (item.mediaType === "podcast") {
       link.textContent = "View Podcast";
-    } else {
+    } else if (item.mediaType === "guide" || item.mediaType === "worksheet") {
       link.textContent = "View PDF";
+    } else {
+      link.textContent = "View Other";
     }
 
     body.append(domain, title, description, link);
