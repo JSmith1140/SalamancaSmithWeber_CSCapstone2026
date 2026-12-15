@@ -6,6 +6,7 @@
     <title>About</title>
     <link rel="stylesheet" href="styles/output.css" />
     <link rel="stylesheet" href="styles/pulse.css" />
+    <link rel="stylesheet" href="styles/about.css" />
   </head>
   <body>
     <nav class="border-b border-gray-200 bg-white shadow-sm">
@@ -15,8 +16,7 @@
         <div class="flex flex-wrap items-center gap-1 sm:gap-2">
           <a
             href="home.html"
-            aria-current="page"
-            class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
+            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
           >
             Home
           </a>
@@ -58,33 +58,132 @@
     </nav>
     <div class="home-page">
       <div class="page-card">
-        <section class="about">
-          <h1>About Us</h1>
-          <p style="font-weight: bold">Our App</p>
-          <div>
-            <p class="about-text">
-              Our project, PLATE, is a web application developed by our small
-              team under the name "PLATECH", which is designed to help Merrimack
-              Dietician students prepare for the Registered Dietician Exam.
-              Featuring a variety of different study tools, we hope to help our
-              students increase their knowledge and confidence in preparation
-              for the exam. The main appeal of our application is that it offers
-              an accesible way for students to simulate the RD exam experience,
-              allowing for their confidence and knowledge to grow as they study
-              and recieve feedback on their performance.
+        <section class="about-page">
+          <!-- Hero Section -->
+          <div class="about-hero">
+            <span class="about-eyebrow">GET TO KNOW US</span>
+            <h1>About PLATE</h1>
+            <p>Preparing future dietitians, one study session at a time.</p>
+          </div>
+
+          <!-- Mission Section -->
+          <div class="about-mission">
+            <h2>Our Mission</h2>
+            <p>
+              PLATE is an interactive web application designed to help aspiring
+              Registered Dietitians prepare for the RD examination. Our mission
+              is to make exam preparation more accessible, engaging, and
+              organized by providing a variety of study tools within one
+              centralized platform.
+            </p>
+            <p>
+              Through simulated exam experiences, personalized study tools, and
+              performance feedback, PLATE encourages students to strengthen
+              their knowledge and build confidence throughout their exam
+              preparation journey.
             </p>
           </div>
-          <p style="font-weight: bold">Our Team</p>
-          <p class="about-text">
-            We are a small team of three Computer Science students at Merrimack
-            College who were proposed to create a web application to help
-            Dietician students prepare for the Registered Dietician Exam as our
-            Capstone Project. Our team consists of three members: Laura
-            Salamanca, Jacob Smith, and Abbigail Weber. All of us were very
-            excited to work on this project and we hope that our application
-            will be be able to benefit our fellow Merrimack students for years
-            to come.
-          </p>
+
+          <!-- Features Section -->
+          <div class="about-features">
+            <h2>Designed for Your Success</h2>
+            <p class="about-subtitle">
+              Everything you need to support your study journey.
+            </p>
+
+            <div class="about-feature-grid">
+              <div class="about-feature-card">
+                <h3>Practice Quizzes &amp; Exams</h3>
+                <p>
+                  Test your knowledge through domain-specific quizzes,
+                  randomized questions, and simulated practice exams.
+                </p>
+              </div>
+
+              <div class="about-feature-card">
+                <h3>Interactive Flashcards</h3>
+                <p>
+                  Reinforce important concepts using predefined flashcards or
+                  create your own personalized decks.
+                </p>
+              </div>
+
+              <div class="about-feature-card">
+                <h3>Resource Library</h3>
+                <p>
+                  Explore study guides, worksheets, videos, podcasts, and other
+                  educational resources.
+                </p>
+              </div>
+
+              <div class="about-feature-card">
+                <h3>Personalized Study Tools</h3>
+                <p>
+                  Track your quiz performance, manage study notes, and count
+                  down to your scheduled exam date.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Development Team -->
+          <div class="about-team">
+            <h2>The People Behind PLATE</h2>
+
+            <!-- Company Introduction -->
+            <div class="about-team-intro">
+              <div class="about-logo-container">
+                <img
+                  src="images/PLATECHLOGO.png"
+                  alt="PLATECH company logo"
+                  class="about-team-logo"
+                />
+              </div>
+
+              <div class="about-team-description">
+                <h3>Meet PLATECH</h3>
+                <p>
+                  We are a team of three Computer Science students at Merrimack
+                  College who designed and developed PLATE as part of our Senior
+                  Capstone Project. Our goal is to create a meaningful
+                  educational tool that will benefit future dietetics students
+                  for years to come.
+                </p>
+
+                <p class="about-team-affiliation">
+                  Merrimack College &bull; Senior Capstone &bull; 2026
+                </p>
+              </div>
+            </div>
+
+            <!-- Team Members -->
+            <div class="about-team-grid">
+              <div class="about-team-member">
+                <div class="about-avatar">LS</div>
+                <h3>Laura Salamanca</h3>
+                <p>Software Developer</p>
+              </div>
+
+              <div class="about-team-member">
+                <div class="about-avatar">JS</div>
+                <h3>Jacob Smith</h3>
+                <p>Software Developer</p>
+              </div>
+
+              <div class="about-team-member">
+                <div class="about-avatar">AW</div>
+                <h3>Abbigail Weber</h3>
+                <p>Software Developer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Section -->
+          <div class="about-contact">
+            <h2>We'd Love to Hear From You</h2>
+            <p>Have questions, feedback, or suggestions about PLATE?</p>
+            <a href="contact.html" class="about-contact-btn"> Contact Us </a>
+          </div>
         </section>
       </div>
     </div>
@@ -98,7 +197,7 @@
         </nav>
       </div>
     </footer>
-    <script src="app.js"></script>
+
     <script src="welcome.js"></script>
     <script src="logout.js"></script>
   </body>
