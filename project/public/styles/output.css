@@ -1605,7 +1605,7 @@
 
 .load-more-container {
   text-align: center;
-  margin: 30px 0;
+  margin: 15px 0;
 }
 
 #loadMoreBtn {
@@ -1615,6 +1615,8 @@
   color: white;
   border: none;
   border-radius: 6px;
+  margin-top: 24px;
+  margin-bottom: 0;
   cursor: pointer;
 }
 
