@@ -484,10 +484,10 @@ app.post("/api/createFlashcards", requireAuth, async (req, res) => {
     return res.status(400).json({ message: "Deck title is required." });
   }
 
-  if (deckTitle.trim().length > 200) {
+  if (deckTitle.trim().length > 50) {
     return res
       .status(400)
-      .json({ message: "Deck title must be 200 characters or fewer." });
+      .json({ message: "Deck title must be 50 characters or fewer." });
   }
 
   if (!Array.isArray(flashcards) || flashcards.length === 0) {
@@ -508,10 +508,10 @@ app.post("/api/createFlashcards", requireAuth, async (req, res) => {
       });
     }
 
-    if (card.front.trim().length > 500 || card.back.trim().length > 500) {
+    if (card.front.trim().length > 100 || card.back.trim().length > 100) {
       return res.status(400).json({
         message:
-          "Flashcard front and back text must be 500 characters or fewer.",
+          "Flashcard front and back text must be 100 characters or fewer.",
       });
     }
   }
@@ -667,10 +667,10 @@ app.put("/api/updateUserDeck/:deckId", requireAuth, async (req, res) => {
     ? req.body.flashcards
     : [];
 
-  if (!deckTitle || deckTitle.length > 255) {
+  if (!deckTitle || deckTitle.length > 50) {
     return res
       .status(400)
-      .json({ message: "Deck title is required (max 255 characters)." });
+      .json({ message: "Deck title is required (max 50 characters)." });
   }
 
   if (flashcards.length === 0) {
