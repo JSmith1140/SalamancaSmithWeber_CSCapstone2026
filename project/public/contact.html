@@ -6,70 +6,250 @@
     <title>Contact</title>
     <link rel="stylesheet" href="styles/output.css" />
     <link rel="stylesheet" href="styles/pulse.css" />
+    <link rel="stylesheet" href="styles/contact.css" />
   </head>
   <body>
-    <nav class="border-b border-gray-200 bg-white shadow-sm">
-      <div class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6">
-        <a href="home.html" class="text-xl font-bold text-green-800">PLATE</a>
-
-        <div class="flex flex-wrap items-center gap-1 sm:gap-2">
-          <a
-            href="home.html"
-            aria-current="page"
-            class="rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-800"
-          >
-            Home
-          </a>
-          <a
-            href="resourcelibrary.html"
-            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-          >
-            Study materials
-          </a>
-          <a
-            href="quiz-selection.html"
-            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-          >
-            Quizzes
-          </a>
-          <a
-            href="flashcards.html"
-            class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
-          >
-            Flashcards
-          </a>
-        </div>
-
-        <div class="ml-auto flex items-center gap-3">
-          <span
-            id="welcomeUser"
-            class="text-sm font-medium text-gray-700"
-          ></span>
-
-          <button
-            id="logoutButton"
-            type="button"
-            class="flex items-center gap-3 rounded-lg border border-green-700 px-6 py-3 text-sm font-semibold bg-green-700 text-white transition hover:bg-green-800"
-          >
-            <img src="images/logout.png" alt="" class="w-4 h-4" />
-            <span>Sign out</span>
-          </button>
-        </div>
-      </div>
-    </nav>
     <div class="home-page">
-      <div class="page-card"></div>
+      <div class="page-card">
+        <nav class="border-b border-gray-200 bg-white shadow-sm">
+          <div
+            class="flex w-full flex-wrap items-center gap-2 px-6 py-4 sm:gap-6"
+          >
+            <a href="home.html" class="text-xl font-bold text-green-800"
+              >PLATE</a
+            >
+
+            <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+              <a
+                href="home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Home
+              </a>
+              <a
+                href="resourcelibrary.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Study materials
+              </a>
+              <a
+                href="quiz-selection.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Quizzes
+              </a>
+              <a
+                href="flashcards-home.html"
+                class="rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+              >
+                Flashcards
+              </a>
+            </div>
+
+            <div class="ml-auto flex items-center gap-3">
+              <span
+                id="welcomeUser"
+                class="text-sm font-medium text-gray-700"
+              ></span>
+
+              <button
+                id="logoutButton"
+                type="button"
+                class="flex items-center gap-3 rounded-lg border border-green-700 px-6 py-3 text-sm font-semibold bg-green-700 text-white transition hover:bg-green-800"
+              >
+                <img src="images/logout.png" alt="" class="w-4 h-4" />
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+        <section class="contact-page">
+          <!-- Hero Section -->
+          <div class="contact-hero">
+            <span class="contact-eyebrow">LET'S CONNECT</span>
+            <h1>Contact Us</h1>
+            <p>We're here to support your study journey.</p>
+          </div>
+
+          <!-- Introduction -->
+          <div class="contact-intro">
+            <h2>Get in Touch</h2>
+            <p>
+              Have a question, encountered an issue, or have an idea to improve
+              PLATE? Reach out to the appropriate contact below. Your feedback
+              helps us create a better experience for future Registered
+              Dietitians.
+            </p>
+          </div>
+
+          <!-- Contact Cards -->
+          <div class="contact-grid">
+            <!-- Technical Support -->
+            <div class="contact-card">
+              <div class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 14v-3a9 9 0 0 1 18 0v3" />
+                  <rect x="3" y="12" width="4" height="8" rx="2" />
+                  <rect x="17" y="12" width="4" height="8" rx="2" />
+                </svg>
+              </div>
+
+              <h3>Technical Support</h3>
+
+              <h4>PLATECH</h4>
+              <span class="contact-role"> PLATE Development Team </span>
+
+              <p class="contact-description">
+                For technical issues, account assistance, application feedback,
+                and feature suggestions.
+              </p>
+
+              <a
+                href="mailto:platech.support@gmail.com"
+                class="contact-email-address"
+              >
+                platech.support@gmail.com
+              </a>
+
+              <a
+                href="mailto:platech.support@gmail.com?subject=PLATE%20Technical%20Support"
+                class="contact-button"
+              >
+                Contact Support
+              </a>
+            </div>
+
+            <!-- Academic Inquiries -->
+            <div class="contact-card">
+              <div class="contact-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 10 12 5l10 5-10 5-10-5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  <path d="M22 10v6" />
+                </svg>
+              </div>
+
+              <h3>Academic Inquiries</h3>
+
+              <h4>Professor Natale</h4>
+              <span class="contact-role">
+                Project Sponsor &bull; Merrimack College
+              </span>
+
+              <p class="contact-description">
+                For questions regarding educational content, dietetics study
+                materials, and academic resources.
+              </p>
+
+              <a
+                href="mailto:natalee@merrimack.edu"
+                class="contact-email-address"
+              >
+                natalee@merrimack.edu
+              </a>
+
+              <a
+                href="mailto:natalee@merrimack.edu?subject=PLATE%20Academic%20Inquiry"
+                class="contact-button"
+              >
+                Contact Professor
+              </a>
+            </div>
+          </div>
+
+          <!-- Help Section -->
+          <div class="contact-help">
+            <h2>Looking for a Quick Answer?</h2>
+            <p>
+              Visit our Help page for guidance on navigating PLATE and making
+              the most of its study tools.
+            </p>
+
+            <a href="help.html" class="contact-help-button">
+              Visit Help Center
+            </a>
+          </div>
+        </section>
+        <!-- Footer -->
+        <footer class="border-t border-gray-200 bg-white shadow-sm">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              width: 100%;
+              padding: 16px 24px;
+            "
+          >
+            <!-- PLATECH Logo -->
+            <a
+              href="home.html"
+              style="display: flex; align-items: center; flex-shrink: 0"
+            >
+              <img
+                src="images/PLATECHLOGO.png"
+                alt="PLATECH"
+                style="height: 40px; width: auto"
+              />
+            </a>
+
+            <!-- Footer Navigation -->
+            <nav
+              aria-label="Footer navigation"
+              style="
+                display: flex;
+                flex: 1;
+                align-items: center;
+                justify-content: space-evenly;
+              "
+            >
+              <a
+                href="about.html"
+                class="rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                About
+              </a>
+
+              <a
+                href="contact.html"
+                class="rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                Contact
+              </a>
+
+              <a
+                href="help.html"
+                class="rounded-md px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+              >
+                Help
+              </a>
+            </nav>
+          </div>
+        </footer>
+      </div>
     </div>
 
-    <footer class="site-footer">
-      <div class="footer-container">
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-          <a href="help.html">Help</a>
-        </nav>
-      </div>
-    </footer>
     <script src="logout.js"></script>
     <script src="welcome.js"></script>
   </body>

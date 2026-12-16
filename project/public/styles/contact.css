@@ -1,0 +1,223 @@
+/* Contact Page */
+
+.contact-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #374151;
+}
+
+/* Hero Section */
+
+.contact-hero {
+  background: linear-gradient(135deg, #14532d, #15803d);
+  color: white;
+  padding: 55px 24px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.contact-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #bbf7d0;
+}
+
+.contact-hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.contact-hero p {
+  font-size: 18px;
+  color: #dcfce7;
+}
+
+/* Section Headings */
+
+.contact-page h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 14px;
+}
+
+/* Introduction */
+
+.contact-intro {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 30px;
+}
+
+.contact-intro p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+/* Contact Card Layout */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* Contact Icons */
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 50%;
+  margin-bottom: 18px;
+}
+
+/* Card Headings */
+
+.contact-card h3 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 18px;
+}
+
+.contact-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.contact-role {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Card Description */
+
+.contact-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4b5563;
+  margin: 20px 0;
+  max-width: 340px;
+  flex-grow: 1;
+}
+
+/* Email Address */
+
+.contact-email-address {
+  font-size: 16px;
+  font-weight: 600;
+  color: #15803d;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-email-address:hover {
+  text-decoration: underline;
+}
+
+/* Contact Buttons */
+
+.contact-button {
+  display: inline-block;
+  background: #15803d;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 8px;
+  margin-top: 20px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.contact-button:hover {
+  background: #166534;
+}
+
+/* Help Section */
+
+.contact-help {
+  border-top: 1px solid #e5e7eb;
+  padding: 30px 12px 20px;
+  text-align: center;
+}
+
+.contact-help p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.contact-help-button {
+  display: inline-block;
+  border: 1px solid #15803d;
+  border-radius: 8px;
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 26px;
+  margin-top: 18px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.contact-help-button:hover {
+  background: #f0fdf4;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 640px) {
+  .contact-page {
+    padding: 16px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-hero {
+    padding: 40px 16px;
+  }
+
+  .contact-hero h1 {
+    font-size: 32px;
+  }
+
+  .contact-card {
+    padding: 24px 16px;
+  }
+}
